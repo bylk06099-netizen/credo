@@ -332,6 +332,11 @@ nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px
 .dots i.d{background:var(--lv)}
 .mod.here{border-color:color-mix(in srgb,var(--lv) 48%,var(--line-2));box-shadow:0 0 0 3px color-mix(in srgb,var(--lv) 12%,transparent)}
 .lvd{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle;opacity:.9}
+.lv{position:relative}
+.lv::before{content:"";position:absolute;left:-30px;top:-18px;width:250px;height:170px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--lv) 24%,transparent),transparent 72%);filter:blur(9px);pointer-events:none;z-index:0}
+.lv.soon::before{opacity:.45}
+.lv .lvh,.lv .mod,.lv .lvb{position:relative;z-index:1}
+.lv .mod{background:color-mix(in srgb,var(--card) 94%,var(--lv) 6%)}
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0EAIAAADiP00mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRP///////wlY99wAAALeSURBVHja7d0hThxhAIbhbsMNxo3oASYh4QAoLlDBFdb3BggsGkfSEyBrUcgVJBsEhp5hRX0FF+ClG/5M8zwH+PPNiDf/qNlM0zwvyxeAd/s6egCwPsIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejBzDG09P9/fn5sU7bbq8e9vvd7vn2cBj9ZHwGNw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g20zTPC/L6Bnrc9x/rzLW2dnl5ePj6BVr4sYBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejB6zVdnv1sN+PXvFxd3fXF6enxzrt5ubn99dvLy+/f/z5NfrJ+AzC8UG73fPt4TB6xT+5ON5Rb8n4D94J7+RTBciEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8g20zTPyzJ6BrAmbhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9hepdzHUw8k1vAAAAABJRU5ErkJggg==">
 <meta name="description" content="Credo — apprendre la foi chrétienne, cinq minutes par jour.">
