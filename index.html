@@ -3230,7 +3230,7 @@ function viewMe(){
           <button class="pill" style="color:var(--no)" onclick="resetAll()">Effacer</button></div>
       </div>
     </div>
-    <p class="dim center" style="font-size:11px;margin-top:22px;line-height:1.6">Credo · contenu œcuménique<br>Vos données restent sur cet appareil.</p>
+    <p class="dim center" style="font-size:11px;margin-top:22px;line-height:1.6">Credo · contenu œcuménique · v2<br>Vos données restent sur cet appareil.</p>
   </div>`;
 }
 function achievements(){
@@ -3495,7 +3495,7 @@ function viewHome(){
   return `<div class="screen">
     <div class="top">
       <div class="row" style="gap:12px">
-        <div class="avatar">${esc((S.name||'A')[0].toUpperCase())}</div>
+        <button class="avatar" aria-label="Mon compte" onclick="go('compte')" style="border:0;cursor:pointer;padding:0">${esc((S.name||'A')[0].toUpperCase())}</button>
         <div><div class="eyebrow">${esc(dateStr)}</div><div style="font-weight:700;font-size:15px">${hello}, ${esc(S.name||'Ami')}</div></div>
       </div>
       <div class="row" style="gap:7px">
