@@ -268,6 +268,26 @@ nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px
 .verse{text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .pause{margin:12px 0 16px;padding:12px 14px;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--gold-soft) 38%,transparent);font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--ink)}
 .tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- mouvement ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.92);opacity:.4}55%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+@keyframes breathe{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
+@keyframes shine{0%{background-position:-120% 0}100%{background-position:220% 0}}
+.screen{animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+.wrap>.card,.wrap>.hero,.wrap>button.btn{animation:rise .38s cubic-bezier(.2,.7,.3,1) both}
+.wrap>*:nth-child(2){animation-delay:.03s}
+.wrap>*:nth-child(3){animation-delay:.06s}
+.wrap>*:nth-child(4){animation-delay:.09s}
+.wrap>*:nth-child(5){animation-delay:.12s}
+.wrap>*:nth-child(6){animation-delay:.15s}
+.qwrap{animation:rise .3s cubic-bezier(.2,.7,.3,1) both}
+.opt.ok,.opt.correct,.opt.good{animation:pop .34s ease}
+.opt.no,.opt.wrong,.opt.bad{animation:shake .42s ease}
+.medal{animation:breathe 5s ease-in-out infinite}
+.hero .play{animation:breathe 6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0EAIAAADiP00mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRP///////wlY99wAAALeSURBVHja7d0hThxhAIbhbsMNxo3oASYh4QAoLlDBFdb3BggsGkfSEyBrUcgVJBsEhp5hRX0FF+ClG/5M8zwH+PPNiDf/qNlM0zwvyxeAd/s6egCwPsIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejBzDG09P9/fn5sU7bbq8e9vvd7vn2cBj9ZHwGNw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g20zTPC/L6Bnrc9x/rzLW2dnl5ePj6BVr4sYBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejB6zVdnv1sN+PXvFxd3fXF6enxzrt5ubn99dvLy+/f/z5NfrJ+AzC8UG73fPt4TB6xT+5ON5Rb8n4D94J7+RTBciEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8g20zTPyzJ6BrAmbhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9hepdzHUw8k1vAAAAABJRU5ErkJggg==">
 <meta name="description" content="Credo — apprendre la foi chrétienne, cinq minutes par jour.">
@@ -996,9 +1016,11 @@ const coursePct=c=>pct(doneCount(c),courseLessons(c).length);
 /* ---------- sons ---------- */
 let AC=null;
 function beep(f,d=.09,type='sine',vol=.09){ if(!S.sound)return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.type=type;o.frequency.value=f;o.connect(g);g.connect(AC.destination); const t=AC.currentTime; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.start(t);o.stop(t+d+.03);}catch(e){} }
-const sGood=()=>{beep(784,.1);setTimeout(()=>beep(1046,.12),90)};
-const sBad=()=>beep(196,.16,'triangle',.07);
-const sTap=()=>beep(520,.04,'sine',.04);
+const sGood=()=>{beep(784,.09,'sine',.07);setTimeout(()=>beep(988,.09,'sine',.07),80);setTimeout(()=>beep(1319,.15,'sine',.055),160)};
+const sBad=()=>{beep(220,.12,'triangle',.06);setTimeout(()=>beep(165,.17,'triangle',.05),90)};
+const sTap=()=>beep(620,.03,'sine',.03);
+const sWin=()=>{[[523,0],[659,120],[784,240],[1046,380]].forEach(p=>setTimeout(()=>beep(p[0],.22,'triangle',.065),p[1]));setTimeout(()=>beep(1568,.5,'sine',.045),520)};
+const sGem=()=>{beep(1319,.08,'sine',.05);setTimeout(()=>beep(1760,.1,'sine',.045),70);setTimeout(()=>beep(2093,.12,'sine',.04),150)};
 
 /* ---------- cœurs ---------- */
 function refillHearts(){
@@ -1957,7 +1979,7 @@ function checkVerse(n){
   else { msg.innerHTML='<span style="color:var(--no);font-weight:600">Presque. Relisez '+esc(c.verse.ref)+' et réessayez.</span>'; sBad(); }
 }
 function finishChapter(n){
-  if(!S.chapterDone[n]){ S.chapterDone[n]=1; S.gems+=2; save(); toast('Chapitre '+n+' terminé'); }
+  if(!S.chapterDone[n]){ S.chapterDone[n]=1; S.gems+=2; save(); sGem(); sWin(); toast('Chapitre '+n+' terminé'); }
   go('home');
 }
 
