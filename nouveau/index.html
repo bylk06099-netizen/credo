@@ -128,7 +128,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 .seg i b{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
 .seg i.full b{width:100%} .seg i.cur b{width:55%}
 .hearts{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px;color:var(--terra)}
-.qwrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 20px 200px;animation:fadeUp .3s}
+.qwrap{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:14px 20px 40px;animation:fadeUp .3s}
 .qt{font-family:var(--serif);font-size:26px;line-height:1.22;letter-spacing:-.02em;margin:6px 0 18px}
 .qt em{font-style:normal;border-bottom:2.5px solid var(--gold-2);padding-bottom:1px}
 .opts{display:flex;flex-direction:column;gap:10px}
@@ -2895,7 +2895,7 @@ function renderExercise(){
       <div style="height:16px"></div><button class="btn" id="vbtn" onclick="check()" disabled>Valider</button>`;
   } else if(e.t==='tf'){
     wrap.innerHTML=`${head}<div class="qt">${fmtQ(e.q)}</div><div class="tf">
-      <button class="opt" onclick="pick(1)">Vrai</button><button class="opt" onclick="pick(0)">Faux</button></div>
+      <button class="opt" data-v="1" onclick="pick(1)">Vrai</button><button class="opt" data-v="0" onclick="pick(0)">Faux</button></div>
       <div style="height:16px"></div><button class="btn" id="vbtn" onclick="check()" disabled>Valider</button>`;
   } else if(e.t==='multi'){
     wrap.innerHTML=`${head}<div class="qt">${fmtQ(e.q)}</div><div class="opts" id="opts">${e.opts.map((o,i)=>`<button class="opt" onclick="pickMulti(${i})"><span class="k">${'ABCDE'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
@@ -2927,7 +2927,7 @@ function fmtQ(q){ return esc(q).replace(/_{2,}/g,'<em>&nbsp;&nbsp;&nbsp;&nbsp;</
 
 function pick(i){
   const e=L.queue[L.i].ex; L.st.sel=i;
-  $$('#opts .opt,#qwrap .tf .opt').forEach((b,j)=>b.classList.toggle('sel',j===i));
+  $$('#opts .opt,#qwrap .tf .opt').forEach((b,j)=>b.classList.toggle('sel', b.hasAttribute('data-v')?b.getAttribute('data-v')===String(i):j===i));
   const v=$('#vbtn'); if(v)v.disabled=false; sTap();
 }
 function pickMulti(i){
@@ -2964,7 +2964,7 @@ function check(){
     $$('#opts .opt').forEach((b,j)=>{ if(j===e.a)b.classList.add('good'); if(j===L.st.sel&&!ok)b.classList.add('bad'); b.disabled=true; });
   } else if(e.t==='tf'){
     if(L.st.sel===null)return; ok=(L.st.sel===1)===!!e.a; good=e.a?'Vrai':'Faux';
-    $$('#qwrap .tf .opt').forEach((b,j)=>{ if((j===1)===!!e.a)b.classList.add('good'); else if(j===L.st.sel)b.classList.add('bad'); b.disabled=true; });
+    $$('#qwrap .tf .opt').forEach(b=>{ var v=b.getAttribute('data-v'); if((v==='1')===!!e.a)b.classList.add('good'); else if(v===String(L.st.sel))b.classList.add('bad'); b.disabled=true; });
   } else if(e.t==='multi'){
     if(!L.st.multi.size){ toast('Choisissez au moins une réponse'); return; }
     const A=new Set(e.a); ok=A.size===L.st.multi.size&&[...A].every(i=>L.st.multi.has(i));
