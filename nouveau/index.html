@@ -3521,7 +3521,7 @@ let expTab='ess';
 function viewNav(){
   const act=["home","module","chapter","retenir","old"].includes(route.name)?"home":route.name;
   const t=[["home","Parcours",ICON.path],["review","Réviser",ICON.review],["prayers","Prières",ICON.book],["me","Moi",ICON.me]];
-  return "<nav>"+t.map(([k,l,i])=>`<button class="${act===k?"on":""}" onclick="go(\"${k}\")">${i}<span>${l}</span></button>`).join("")+"</nav>";
+  return "<nav>"+t.map(([k,l,i])=>`<button class="${act===k?"on":""}" data-go="${k}">${i}<span>${l}</span></button>`).join("")+"</nav>";
 }
 
 /* ---------- accueil ---------- */
@@ -3890,6 +3890,7 @@ window.__credoErrors=1;
     }catch(e){}
   }
   window.addEventListener('error',function(e){ fatal((e.message||'erreur')+(e.lineno?' ligne '+e.lineno:'')); });
+  document.addEventListener('click',function(e){var n=e.target;while(n&&n!==document){if(n.getAttribute&&n.getAttribute('data-go')){go(n.getAttribute('data-go'));return;}n=n.parentNode;}},true);
   window.addEventListener('unhandledrejection',function(e){ fatal((e.reason&&e.reason.message)||e.reason||'promesse'); });
   try{ if(typeof render==='function'){ render(); var a=document.getElementById('app'); if(a && !a.querySelector('.screen')){ fatal('écran vide : '+(typeof route!=='undefined'&&route.name)); } } }catch(e){ fatal(e.message); }
 })();
