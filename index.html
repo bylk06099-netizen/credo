@@ -344,6 +344,17 @@ nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px
 .chead::before{content:"";position:absolute;inset:-14px -14px -10px -14px;border-radius:32px;background:radial-gradient(120% 165% at 10% 4%,color-mix(in srgb,var(--halo,#B8901F) 46%,transparent),transparent 64%);filter:blur(18px);z-index:-1;pointer-events:none}
 .dark .path-head::before,[data-theme="dark"] .path-head::before{background:radial-gradient(120% 175% at 6% -22%,color-mix(in srgb,var(--halo,#B8901F) 44%,transparent),transparent 64%)}
 .dark .chead::before,[data-theme="dark"] .chead::before{background:radial-gradient(135% 195% at 6% -26%,color-mix(in srgb,var(--halo,#B8901F) 44%,transparent),transparent 64%)}
+.lesson .qwrap{display:flex;flex-direction:column;justify-content:flex-start;min-height:auto;padding:14px 20px calc(100px + env(safe-area-inset-bottom))}
+.lesson .qt{font-size:25px;line-height:1.3;letter-spacing:-.015em;margin:2px 0 22px}
+.lesson .opt{min-height:58px;border-radius:16px}
+.lesson .opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 7%,transparent);font-weight:600;font-size:12.5px;flex:none}
+.lesson .opt.sel{border-color:color-mix(in srgb,var(--gold) 65%,var(--line-2));background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.lesson .opt.sel .k{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1A1508}
+.lesson .qwrap>.btn{margin-top:auto;position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:528px;margin-left:auto;margin-right:auto;z-index:40;box-shadow:0 12px 28px -14px rgba(19,26,42,.5)}
+.lesson .revoir{display:inline-block;align-self:flex-start;font-size:12.5px;color:var(--ink-3);margin:6px 0 16px;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+.rsheet-back{position:fixed;inset:0;background:rgba(12,16,26,.42);backdrop-filter:blur(3px);z-index:90;display:flex;align-items:flex-end;justify-content:center;animation:fadeUp .22s ease}
+.rsheet{background:var(--paper);width:100%;max-width:560px;max-height:82vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -18px 40px -20px rgba(0,0,0,.4)}
+.rsheet .x{border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);width:30px;height:30px;border-radius:50%;color:var(--ink-2)}
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0EAIAAADiP00mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRP///////wlY99wAAALeSURBVHja7d0hThxhAIbhbsMNxo3oASYh4QAoLlDBFdb3BggsGkfSEyBrUcgVJBsEhp5hRX0FF+ClG/5M8zwH+PPNiDf/qNlM0zwvyxeAd/s6egCwPsIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejBzDG09P9/fn5sU7bbq8e9vvd7vn2cBj9ZHwGNw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g20zTPC/L6Bnrc9x/rzLW2dnl5ePj6BVr4sYBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejB6zVdnv1sN+PXvFxd3fXF6enxzrt5ubn99dvLy+/f/z5NfrJ+AzC8UG73fPt4TB6xT+5ON5Rb8n4D94J7+RTBciEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8g20zTPyzJ6BrAmbhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9hepdzHUw8k1vAAAAABJRU5ErkJggg==">
 <meta name="description" content="Credo — apprendre la foi chrétienne, cinq minutes par jour.">
@@ -2511,7 +2522,7 @@ function renderExercise(){
   if(!it){ finish(); return; }
   L.st={sel:null,multi:new Set(),order:[],bank:null,matched:new Set(),left:null,checked:false};
   const e=it.ex;
-  const head=`<div class="eyebrow">${esc(L.mode==='review'?'Révision':(L.lesson.course.title))}</div>`;
+  const head=`<div class="eyebrow">${esc(L.mode==='review'?'Révision':(L.lesson.course.title))}</div>${L.mode==='chapter'?'<button class="revoir" onclick="revoirTexte()">Revoir le texte</button>':''}`;
   if(e.t==='mcq'||e.t==='cloze'){
     wrap.innerHTML=`${head}<div class="qt">${fmtQ(e.q)}</div><div class="opts" id="opts">${e.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})"><span class="k">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
       <div style="height:16px"></div><button class="btn" id="vbtn" onclick="check()" disabled>Valider</button>`;
@@ -3278,6 +3289,19 @@ function finish(){
   save(); route={name:'result'}; render();
 }
 render();
+
+
+function revoirTexte(){
+  try{
+    const raw=String((window.L&&L.lesson&&L.lesson.id)||'').replace(/^ch/,'');
+    const ch=byN(Number(raw)); if(!ch) return;
+    const back=document.createElement('div');
+    back.className='rsheet-back';
+    back.addEventListener('click',ev=>{ if(ev.target===back) back.remove(); });
+    back.innerHTML='<div class="rsheet"><div class="between"><div class="eyebrow">'+esc(ch.ref)+'</div><button class="x" onclick="this.closest(\'.rsheet-back\').remove()">✕</button></div><h3 style="font-family:var(--serif);font-size:20px;margin:8px 0 14px">'+esc(ch.title)+'</h3>'+ch.text.map(([v,t])=>'<p style="margin:0 0 10px"><span class="v">'+v+'</span>'+esc(t)+'</p>').join('')+'</div>';
+    document.body.appendChild(back);
+  }catch(e){}
+}
 </script>
 </body>
 </html>
