@@ -266,6 +266,8 @@ nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px
 .back{background:color-mix(in srgb,var(--card) 80%,transparent)}
 .sheet{box-shadow:0 -30px 80px -30px rgba(19,26,42,.5)}
 .verse{text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.pause{margin:12px 0 16px;padding:12px 14px;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--gold-soft) 38%,transparent);font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--ink)}
+.tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0EAIAAADiP00mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRP///////wlY99wAAALeSURBVHja7d0hThxhAIbhbsMNxo3oASYh4QAoLlDBFdb3BggsGkfSEyBrUcgVJBsEhp5hRX0FF+ClG/5M8zwH+PPNiDf/qNlM0zwvyxeAd/s6egCwPsIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejBzDG09P9/fn5sU7bbq8e9vvd7vn2cBj9ZHwGNw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g20zTPC/L6Bnrc9x/rzLW2dnl5ePj6BVr4sYBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejB6zVdnv1sN+PXvFxd3fXF6enxzrt5ubn99dvLy+/f/z5NfrJ+AzC8UG73fPt4TB6xT+5ON5Rb8n4D94J7+RTBciEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8g20zTPyzJ6BrAmbhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9hepdzHUw8k1vAAAAABJRU5ErkJggg==">
 <meta name="description" content="Credo — apprendre la foi chrétienne, cinq minutes par jour.">
@@ -830,6 +832,139 @@ window.CHAPTERS={levels:[
   {n:60,title:"Témoigner",ref:"Matthieu 28,16–20"}]}
 ]}
 ]};
+/* Chapitres 2 à 4 — contenu */
+(function(){
+var M=window.CHAPTERS.levels[0].modules[0].chapters;
+M[1]={n:2,title:"À l'image de Dieu",ref:"Genèse 1,26–31",ready:true,
+ open:"Le sixième jour, Dieu ne dit plus seulement « que la lumière soit » : il délibère. Et il fait l'être humain à sa ressemblance, homme et femme, avec une charge sur le monde.",
+ text:[["26","Puis Dieu dit : Faisons l'homme à notre image, selon notre ressemblance, et qu'il domine sur les poissons de la mer, sur les oiseaux du ciel, sur le bétail, sur toute la terre, et sur tous les reptiles qui rampent sur la terre."],
+  ["27","Dieu créa l'homme à son image, il le créa à l'image de Dieu, il créa l'homme et la femme."]],
+ pause:"Ce que tu viens de lire : l'être humain n'est pas un animal de plus. Il est fait à l'image de Dieu, homme et femme ensemble, et reçoit une responsabilité sur le monde.",
+ text2:[["28","Dieu les bénit, et Dieu leur dit : Soyez féconds, multipliez, remplissez la terre, et l'assujettissez ; et dominez sur les poissons de la mer, sur les oiseaux du ciel, et sur tout animal qui se meut sur la terre."],
+  ["29","Et Dieu dit : Voici, je vous donne toute herbe qui porte sa semence sur toute la surface de la terre, et tout arbre dont le fruit porte sa semence ; ce sera votre nourriture."],
+  ["30","Et à tout animal de la terre, à tout oiseau du ciel, et à tout ce qui se meut sur la terre, ayant en soi un souffle de vie, je donne toute herbe verte pour nourriture. Et cela fut ainsi."],
+  ["31","Dieu vit tout ce qu'il avait fait et voici, cela était très bon. Ainsi, il y eut un soir, et il y eut un matin : ce fut le sixième jour."]],
+ explain:{
+  ess:["« Faisons » est un pluriel rare. Les chrétiens y ont longtemps lu la Trinité ; les exégètes juifs y voient une délibération de Dieu avec sa cour céleste. Le texte laisse volontairement le mystère ouvert.",
+   "Dans le monde ancien, seul le roi était l'image du dieu sur terre. Ici, la Bible étend ce titre à tous les êtres humains, sans exception.",
+   "L'image n'est pas une chose que l'on possède, c'est une relation : on la porte ensemble, homme et femme, et devant Dieu.",
+   "« Dominez » ne veut pas dire piller : au verset 29, Dieu donne d'abord la nourriture à tout ce qui vit. Gouverner, c'est faire vivre.",
+   "« Très bon » : le mal n'est pas dans la matière ni dans le corps. Ce que Dieu fait est bon avant que l'humain ne choisisse."],
+  mots:[["Image","Ce qui rend Dieu visible et présent, comme une statue le faisait pour un roi."],
+   ["Ressemblance","La parenté avec Dieu : intelligence, volonté, capacité d'aimer."],
+   ["Bénir","Dire du bien et donner la vie. La bénédiction n'est pas un souhait, c'est un don."],
+   ["Assujettir","Mettre en ordre et cultiver, non détruire."],
+   ["Très bon","Le mot qui conclut chaque journée : ce qui correspond pleinement au projet de Dieu."]],
+  ctx:["Le récit est écrit pour des gens qui vivent entourés de récits babyloniens où le roi seul est image du dieu et où l'humain est fabriqué pour servir les dieux. Ici, c'est l'inverse : Dieu travaille, puis il confie le monde à l'humain.",
+   "La Bible reprend cette dignité ailleurs : après le déluge, Dieu protège la vie humaine parce que l'homme est à son image (Gn 9,6) ; Jacques en tire une conséquence très concrète, ne pas maudire son prochain (Jc 3,9).",
+   "Le Nouveau Testament applique le mot au Christ : il est « l'image du Dieu invisible » (Col 1,15). Être à l'image, c'est donc aussi être appelé à ressembler à Jésus."],
+  conf:["Tous les chrétiens confessent que l'être humain est créé à l'image de Dieu, et que cette dignité ne se perd jamais, même chez le plus coupable.",
+   "Catholiques et orthodoxes insistent sur la restauration de cette image par la grâce, et parlent d'une ressemblance à retrouver ; l'Orthodoxie va jusqu'à parler de déification, l'humain devenant par grâce ce que Dieu est par nature.",
+   "Protestants insistent sur le fait que l'image est gravement blessée par le péché mais pas détruite : la raison et la conscience restent, la relation doit être recréée.",
+   "Une divergence pratique en découle : la place des femmes dans le ministère ordonné. Catholiques et orthodoxes réservent le sacerdoce aux hommes ; la plupart des Églises protestantes l'ouvrent aux femmes. Tous affirment l'égale dignité, homme et femme, comme image de Dieu."]},
+ exercises:[
+  {t:"tf",q:"Dans ce récit, l'être humain est créé le sixième jour.",a:true,why:"Gn 1,31 : « ce fut le sixième jour ». Les six jours préparent ce sommet : l'être humain vient en dernier, comme la pièce qui donne son sens à l'ensemble."},
+  {t:"mcq",q:"Que signifie être « à l'image de Dieu » ?",opts:["Représenter Dieu sur la terre et lui ressembler dans la relation","Être un dieu parmi les hommes","Être l'animal le plus fort de la création","Avoir un corps à la forme de Dieu"],a:0,why:"Gn 1,26-27. L'image est une mission de représentation et une parenté relationnelle, pas une puissance ni une apparence."},
+  {t:"cloze",q:"Complétez : « Dieu créa l'homme à son image, il le créa à l'image de Dieu, il créa l'homme et la ___. »",opts:["femme","terre","lumière","bête"],a:0,why:"Gn 1,27. Le verset le plus célèbre sur la dignité humaine se termine par ces mots : homme et femme, ensemble, à l'image de Dieu."},
+  {t:"match",q:"Associez chaque mot du texte à ce qu'il désigne.",pairs:[["Bénir","Dire du bien et donner la vie"],["Assujettir","Cultiver et mettre en ordre"],["Image","Ce qui rend Dieu présent et visible"],["Très bon","Le verdict de Dieu sur son œuvre"]],why:"Ces quatre mots portent tout le chapitre : une dignité reçue, une tâche confiée, un monde déclaré bon."},
+  {t:"order",q:"Remettez le sixième jour dans l'ordre.",a:["Dieu délibère : faisons l'homme à notre image","Dieu crée l'homme et la femme","Dieu les bénit et leur confie la terre","Dieu donne la nourriture verte à tout ce qui vit","Dieu voit que tout est très bon"],why:"Le récit va de la décision au regard final : la bénédiction et la nourriture viennent avant le verdict « très bon »."},
+  {t:"in",q:"Quel verbe du texte signifie gouverner sur les animaux ?",a:["dominer","dominez"],hint:"Sept lettres, au verset 28.",why:"« Dominez » (v.28). Le même verbe revient en Gn 4,7 pour dire qu'il faut maîtriser le péché : gouverner commence par soi."}],
+ verse:{text:"Dieu créa l'homme à son image, il le créa à l'image de Dieu, il créa l'homme et la femme.",ref:"Genèse 1,27",blank:"Dieu créa l'homme à son ___, il le créa à l'image de Dieu, il créa l'homme et la femme.",answer:"image"},
+ question:"Qui, autour de toi, as-tu du mal à regarder comme une image de Dieu ?",
+ prayer:"Seigneur, tu m'as fait à ton image et tu m'as confié le monde. Apprends-moi à voir dans chaque visage la dignité que tu lui donnes, et à gouverner sans écraser. Amen."};
+
+M[2]={n:3,title:"La chute",ref:"Genèse 3,1–13",ready:true,
+ open:"Le mal n'entre pas dans le monde comme une puissance étrangère : il entre par une parole crue, un doute semé, une confiance rompue. Le récit est d'une précision redoutable.",
+ text:[["1","Le serpent était le plus rusé de tous les animaux des champs, que l'Éternel Dieu avait faits. Il dit à la femme : Dieu a-t-il réellement dit : Vous ne mangerez pas de tous les arbres du jardin ?"],
+  ["2","La femme répondit au serpent : Nous mangeons du fruit des arbres du jardin."],
+  ["3","Mais quant au fruit de l'arbre qui est au milieu du jardin, Dieu a dit : Vous n'en mangerez point et vous n'y toucherez point, de peur que vous ne mouriez."],
+  ["4","Alors le serpent dit à la femme : Vous ne mourrez point certainement !"],
+  ["5","Mais Dieu sait que, le jour où vous en mangerez, vos yeux s'ouvriront, et que vous serez comme des dieux, connaissant le bien et le mal."]],
+ pause:"Ce que tu viens de lire : le serpent ne nie pas Dieu, il met sa parole en doute. Le vrai sujet n'est pas le fruit, mais la confiance.",
+ text2:[["6","La femme vit que l'arbre était bon à manger et agréable à la vue, et qu'il était précieux pour ouvrir l'intelligence ; elle prit de son fruit, et en mangea ; elle en donna aussi à son mari, qui était auprès d'elle, et il en mangea."],
+  ["7","Les yeux de l'un et de l'autre s'ouvrirent, ils connurent qu'ils étaient nus, et ayant cousu des feuilles de figuier, ils s'en firent des ceintures."],
+  ["8","Alors ils entendirent la voix de l'Éternel Dieu, qui parcourait le jardin vers le soir, et l'homme et sa femme se cachèrent loin de la face de l'Éternel Dieu, au milieu des arbres du jardin."],
+  ["9","Mais l'Éternel Dieu appela l'homme, et lui dit : Où es-tu ?"],
+  ["10","Il répondit : J'ai entendu ta voix dans le jardin, et j'ai eu peur, parce que je suis nu, et je me suis caché."],
+  ["11","Et l'Éternel Dieu dit : Qui t'a appris que tu es nu ? Est-ce que tu as mangé de l'arbre dont je t'avais défendu de manger ?"],
+  ["12","L'homme répondit : La femme que tu as mise auprès de moi m'a donné de l'arbre, et j'en ai mangé."],
+  ["13","Et l'Éternel Dieu dit à la femme : Pourquoi as-tu fait cela ? La femme répondit : Le serpent m'a séduite, et j'en ai mangé."]],
+ explain:{
+  ess:["Le serpent est une créature, « que l'Éternel Dieu avait faite ». Ce n'est pas un dieu du mal : le texte refuse tout dualisme, le mal n'a pas d'égal.",
+   "Sa ruse tient en une phrase : « Dieu a-t-il réellement dit ? » Le doute porte moins sur le fruit que sur l'intention de Dieu : et s'il te cachait quelque chose ?",
+   "« Vous serez comme des dieux » : le péché n'est pas d'abord une gourmandise, c'est vouloir sortir de sa place et ne plus recevoir de limite.",
+   "Les conséquences sont immédiates et relationnelles : ils se cachent de Dieu, s'accusent entre eux, et l'homme accuse même son Créateur.",
+   "« Où es-tu ? » est la première question de Dieu à l'humain. Ce n'est pas une enquête, c'est un appel : il cherche, il ne chasse pas."],
+  mots:[["Rusé","Habile à tromper. Le mot est employé pour la sagesse, ici retournée en piège."],
+   ["Séduire","Détourner de la vérité en rendant l'erreur désirable."],
+   ["Nu","Sans protection, exposé au regard de l'autre. La honte naît de la relation blessée."],
+   ["Se cacher","La première conséquence du péché : se soustraire à celui qui aime."],
+   ["Connaître","Au sens biblique : faire l'expérience de, pas seulement savoir."]],
+  ctx:["Le récit ouvre la grande question du mal. Il ne l'explique pas comme une fatalité : il la raconte comme un drame de confiance, avec des acteurs, des paroles et des conséquences.",
+   "Paul en tirera une lecture universalisante : « par un seul homme le péché est entré dans le monde » (Rm 5,12), et il oppose Adam, le premier homme, au Christ, le nouvel Adam.",
+   "Le texte n'est pas un compte rendu de laboratoire sur l'origine du mal : c'est une parabole vraie sur ce qui se passe en chacun de nous, chaque fois que nous croyons que Dieu nous prive de quelque chose."],
+  conf:["Tous les chrétiens reconnaissent ici l'entrée du péché dans l'histoire humaine, et la nécessité d'un salut reçu de Dieu.",
+   "Le péché originel : catholiques et orthodoxes parlent d'un état hérité, d'une nature blessée ; les protestants insistent sur une corruption radicale, qui rend l'homme incapable de se sauver lui-même.",
+   "L'Immaculée Conception, définie en 1854 chez les catholiques, concerne Marie préservée du péché originel dès sa conception ; orthodoxes et protestants ne la reçoivent pas, tout en honorant Marie.",
+   "Le baptême des petits enfants est pratiqué par la plupart des Églises, mais pour des raisons différentes : chez les uns, il efface la faute originelle ; chez les autres, il marque l'entrée dans l'alliance avant toute réponse personnelle."]},
+ exercises:[
+  {t:"tf",q:"Le serpent est présenté comme une créature faite par Dieu.",a:true,why:"Gn 3,1 : « le plus rusé de tous les animaux des champs, que l'Éternel Dieu avait faits ». Le mal n'est pas un second dieu."},
+  {t:"mcq",q:"Sur quoi porte d'abord la ruse du serpent ?",opts:["La parole de Dieu et son intention","Le goût du fruit","La beauté du jardin","La présence d'Adam"],a:0,why:"« Dieu a-t-il réellement dit ? » Le doute porte sur ce que Dieu veut pour nous, pas sur un aliment."},
+  {t:"cloze",q:"Complétez : « L'Éternel Dieu appela l'homme, et lui dit : Où ___ ? »",opts:["es-tu","vas-tu","est-il","suis-je"],a:0,why:"Gn 3,9. Cette question est un appel : Dieu cherche l'homme qui se cache, il ne le poursuit pas comme un juge."},
+  {t:"match",q:"Associez chaque mot à son sens dans le récit.",pairs:[["Séduire","Détourner de la vérité"],["Nu","Exposé au regard, sans protection"],["Se cacher","Se soustraire à celui qui aime"],["Connaître","Faire l'expérience de"]],why:"Le vocabulaire du texte décrit une relation qui se défait : tromper, exposer, fuir, éprouver."},
+  {t:"order",q:"Remettez le récit dans l'ordre.",a:["Le serpent met la parole de Dieu en doute","La femme mange du fruit","Elle en donne à son mari","Ils se cachent parmi les arbres","Dieu appelle l'homme : où es-tu ?"],why:"Le récit suit une pente : le doute, l'acte, le partage, la fuite, puis l'appel de Dieu qui interrompt la fuite."},
+  {t:"in",q:"Quel arbre se trouve au milieu du jardin ?",a:["l'arbre de la connaissance du bien et du mal","de la connaissance du bien et du mal","la connaissance du bien et du mal","l'arbre de la connaissance"],hint:"Deux mots après « arbre de la ».",why:"L'arbre de la connaissance du bien et du mal (Gn 2,9 ; 3,3). Ce n'est pas la science qui est interdite, c'est de vouloir décider seul de ce qui est bien."}],
+ verse:{text:"L'Éternel Dieu appela l'homme, et lui dit : Où es-tu ?",ref:"Genèse 3,9",blank:"L'Éternel Dieu appela l'homme, et lui dit : ___ es-tu ?",answer:"Où"},
+ question:"Quelle parole sur Dieu as-tu eu du mal à croire, comme si tu étais certain qu'il te privait de quelque chose ?",
+ prayer:"Seigneur, quand je me cache, tu me cherches encore. Donne-moi de revenir à toi sans peur, et de croire à ton intention avant de douter de ta parole. Amen."};
+
+M[3]={n:4,title:"Caïn et Abel",ref:"Genèse 4,1–16",ready:true,
+ open:"Le mal continue, cette fois entre deux frères. Le récit est bref et il dit tout : un regard refusé, une colère nourrie, un frère tué, et une voix qui monte de la terre.",
+ text:[["1","Adam connut Ève, sa femme ; elle conçut, et enfanta Caïn et elle dit : J'ai formé un homme avec l'aide de l'Éternel."],
+  ["2","Elle enfanta encore son frère Abel. Abel fut berger, et Caïn fut laboureur."],
+  ["3","Au bout de quelque temps, Caïn fit à l'Éternel une offrande des fruits de la terre ;"],
+  ["4","et Abel, de son côté, en fit une des premiers-nés de son troupeau et de leurs graisses. L'Éternel porta un regard favorable sur Abel et sur son offrande ;"],
+  ["5","mais il ne porta pas un regard favorable sur Caïn et sur son offrande. Caïn fut très irrité, et son visage fut abattu."],
+  ["6","Et l'Éternel dit à Caïn : Pourquoi es-tu irrité, et pourquoi ton visage est-il abattu ?"],
+  ["7","Certainement, si tu agis bien, tu relèveras ton visage, et si tu agis mal, le péché se couche à la porte, et ses désirs se portent vers toi : mais toi, domine sur lui."]],
+ pause:"Ce que tu viens de lire : Dieu n'abandonne pas Caïn à sa colère, il lui parle avant l'irréparable, et il lui donne une consigne précise : domine.",
+ text2:[["8","Cependant, Caïn adressa la parole à son frère Abel ; mais, comme ils étaient dans les champs, Caïn se jeta sur son frère Abel, et le tua."],
+  ["9","L'Éternel dit à Caïn : Où est ton frère Abel ? Il répondit : Je ne sais pas ; suis-je le gardien de mon frère ?"],
+  ["10","Et Dieu dit : Qu'as-tu fait ? La voix du sang de ton frère crie de la terre jusqu'à moi."],
+  ["11","Maintenant, tu seras maudit de la terre qui a ouvert sa bouche pour recevoir de ta main le sang de ton frère."],
+  ["12","Quand tu cultiveras le sol, il ne te donnera plus sa richesse. Tu seras errant et vagabond sur la terre."],
+  ["13","Caïn dit à l'Éternel : Mon châtiment est trop grand pour être supporté."],
+  ["14","Voici, tu me chasses aujourd'hui de cette terre ; je serai caché loin de ta face, je serai errant et vagabond sur la terre, et quiconque me trouvera me tuera."],
+  ["15","L'Éternel lui dit : Si quelqu'un tuait Caïn, Caïn serait vengé sept fois. Et l'Éternel mit un signe sur Caïn pour que quiconque le trouverait ne le tuât point."],
+  ["16","Puis, Caïn s'éloigna de la face de l'Éternel, et habita dans la terre de Nod, à l'orient d'Éden."]],
+ explain:{
+  ess:["Le texte ne dit pas pourquoi Dieu regarde Abel avec faveur. Il ne compare pas la qualité des offrandes : il s'intéresse à ce que Caïn fait de ce regard qui ne tombe pas sur lui.",
+   "« Le péché se couche à la porte » : l'image est celle d'un animal tapi, prêt à bondir. Le péché n'est pas encore l'acte, c'est un désir qui monte et réclame.",
+   "« Domine sur lui » : le verbe de la création est repris. Gouverner le monde commence par gouverner sa propre colère.",
+   "« Suis-je le gardien de mon frère ? » : c'est la question qui fonde toute fraternité. La réponse que Dieu lui donne n'est pas une théorie, c'est le cri du sang.",
+   "Le signe sur Caïn est stupéfiant : le meurtrier est protégé. La justice de Dieu ne se confond pas avec la vengeance des hommes."],
+  mots:[["Offrande","Ce que l'on apporte à Dieu ; le texte ne juge pas sa matière, mais le cœur de celui qui l'apporte."],
+   ["Abattu","Le visage tombé, l'attitude de celui qui se sent refusé."],
+   ["Se coucher à la porte","Image d'une bête tapie, prête à sauter : le désir mauvais guette."],
+   ["Gardien","Celui qui veille sur un autre et répond de lui."],
+   ["Signe","Une marque protectrice, qui limite la violence au lieu de l'ajouter."]],
+  ctx:["Ce récit explique des réalités très anciennes : le nomadisme (Caïn errant), la vie des pasteurs et des cultivateurs, et la marque qui protège les siens.",
+   "La Bible y revient plusieurs fois : Hébreux 11,4 fait d'Abel le premier homme de foi, et Jésus évoque « le sang d'Abel » (Mt 23,35). Jean en tire une leçon directe : ne pas être comme Caïn, qui était du malin et tua son frère (1 Jn 3,12).",
+   "Le cri du sang revient au début de l'Apocalypse : le sang des justes crie encore (Ap 6,10). Dieu entend ce que les hommes préfèrent ignorer."],
+  conf:["Toutes les Églises lisent ce récit comme la révélation que la violence fratricide est le péché par excellence, et que Dieu entend la voix des victimes.",
+   "Sur le péché, les accents diffèrent : catholiques distinguent péché mortel et péché véniel selon la gravité et la conscience ; protestants insistent sur la repentance et le pardon gratuit ; orthodoxes parlent surtout de guérison et de retour à la communion.",
+   "Sur la peine de mort, les positions se sont éloignées : l'Église catholique l'a déclarée inadmissible en 2018, tandis que plusieurs Églises protestantes évangéliques la jugent encore légitime. Le signe posé sur Caïn, qui protège sa vie, est souvent cité dans ce débat."]},
+ exercises:[
+  {t:"tf",q:"Dans le texte, Caïn est berger et Abel laboureur.",a:false,why:"Gn 4,2 : c'est l'inverse, « Abel fut berger, et Caïn fut laboureur ». Le détail compte pour la suite : chacun offre ce que son travail produit."},
+  {t:"mcq",q:"Quelle est la première parole de Dieu à Caïn après sa colère ?",opts:["Pourquoi es-tu irrité, et pourquoi ton visage est-il abattu ?","Va-t'en loin de moi","Où est ton frère ?","Tu seras maudit"],a:0,why:"Gn 4,6. Avant de condamner, Dieu interroge et laisse une porte ouverte : si tu agis bien, tu relèveras ton visage."},
+  {t:"cloze",q:"Complétez : « La voix du ___ de ton frère crie de la terre jusqu'à moi. »",opts:["sang","frère","champ","cri"],a:0,why:"Gn 4,10. Le sang versé parle à Dieu : aucune violence ne reste silencieuse devant lui."},
+  {t:"match",q:"Associez chaque expression à ce qu'elle désigne.",pairs:[["Abattu","Le visage tombé de Caïn"],["Se coucher à la porte","Le péché tapi, prêt à bondir"],["Gardien","Celui qui répond de son frère"],["Signe","La marque qui protège Caïn"]],why:"Quatre images qui structurent le récit : la colère, la convoitise, la responsabilité, la protection."},
+  {t:"order",q:"Remettez le récit dans l'ordre.",a:["Caïn offre des fruits de la terre","Dieu regarde Abel et son offrande","Caïn s'irrite et son visage s'abat","Dieu l'avertit : domine sur le péché","Caïn tue son frère dans les champs","Dieu demande : où est ton frère ?"],why:"Le drame avance par étapes : l'offrande, le regard, la colère, l'avertissement, le meurtre, l'interrogatoire."},
+  {t:"in",q:"Dans quelle terre Caïn habite-t-il après son départ ?",a:["nod","terre de nod","la terre de nod"],hint:"Trois lettres, au verset 16.",why:"« Il habita dans la terre de Nod, à l'orient d'Éden. » Nod signifie errance : le nom dit ce que devient sa vie."}],
+ verse:{text:"La voix du sang de ton frère crie de la terre jusqu'à moi.",ref:"Genèse 4,10",blank:"La voix du ___ de ton frère crie de la terre jusqu'à moi.",answer:"sang"},
+ question:"De qui suis-je le gardien sans le savoir, dans ma rue, ma famille, mon travail ?",
+ prayer:"Seigneur, tu entends le cri de ceux que je n'écoute pas. Ouvre mes oreilles, dompte ma colère, et fais de moi un gardien plutôt qu'un juge. Amen."};
+})();
 /* ================= Credo — moteur ================= */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const KEY='credo.v3';
@@ -1130,6 +1265,7 @@ function viewLesson(){
     <div class="lhead">
       <button onclick="quitLesson()" style="color:var(--ink-3);padding:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="seg" id="seg"></div>
+      <div class="dim" id="chline" style="font-size:11px;letter-spacing:.04em;white-space:nowrap"></div>
       <div class="hearts">❤ ${S.hearts}</div>
     </div>
     <div class="qwrap" id="qwrap"></div>
@@ -1139,6 +1275,7 @@ function mountLesson(){ renderExercise(); paintSeg(); }
 function paintSeg(){
   const seg=$('#seg'); if(!seg)return;
   seg.innerHTML=L.queue.map((_,i)=>`<i class="${i<L.i?'full':i===L.i?'cur':''}"><b></b></i>`).join('');
+  const cl=$('#chline'); if(cl){ cl.textContent = (L.mode==='chapter') ? ('Chapitre '+String(L.lesson.id||'').replace(/^ch/,'')+' · '+(Math.min(L.i+1,L.total))+' / '+L.total) : ''; }
 }
 function renderExercise(){
   const it=L.queue[L.i]; const wrap=$('#qwrap');
@@ -1708,6 +1845,7 @@ function openChapter(n){
 function viewChapter(){
   const n=route.param; const c=byN(n); if(!c) return viewHome();
   const fs=S.fs||17;
+  const V=([v,t])=>`<p style="margin:0 0 11px"><span class="v">${v}</span>${esc(t)}</p>`;
   return `<div class="screen">
     <div class="top">
       <button class="back" onclick="go('module','${c.module.id}')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1728,7 +1866,7 @@ function viewChapter(){
           </div>
         </div>
         <div class="verse" style="font-size:${fs}px">
-          ${c.text.map(([v,t])=>`<p style="margin:0 0 11px"><span class="v">${v}</span>${esc(t)}</p>`).join('')}
+          ${c.text.map(V).join('')}${c.pause?`<div class="pause">${esc(c.pause)}</div>`:''}${(c.text2||[]).map(V).join('')}
         </div>
         <div class="dim" style="font-size:11.5px;border-top:1px solid var(--line-2);padding-top:10px;margin-top:4px">Traduction Louis Segond 1910.</div>
       </div>
@@ -1744,9 +1882,11 @@ function setFs(v){ S.fs=Math.max(15,Math.min(22,v)); save(); render(); }
 function explain(n,tab){
   expTab=tab||expTab||'ess';
   const c=byN(n); const e=c.explain;
+  if(expTab==='conf'&&!e.conf) expTab='ess';
   let body='';
   if(expTab==='ess') body=e.ess.map(x=>`<p style="font-size:15px;line-height:1.55;margin:0 0 12px">${esc(x)}</p>`).join('');
   else if(expTab==='mots') body=e.mots.map(([k,v])=>`<div style="margin-bottom:13px"><div style="font-weight:600;font-size:14.5px">${esc(k)}</div><div class="muted" style="font-size:13.5px;line-height:1.5">${esc(v)}</div></div>`).join('');
+  else if(expTab==='conf') body=(e.conf||[]).map(x=>`<p style="font-size:15px;line-height:1.55;margin:0 0 12px">${esc(x)}</p>`).join('');
   else body=e.ctx.map(x=>`<p style="font-size:15px;line-height:1.55;margin:0 0 12px">${esc(x)}</p>`).join('');
   openSheet(`<div>
     <div class="eyebrow">Explication · ${esc(c.ref)}</div>
@@ -1755,6 +1895,7 @@ function explain(n,tab){
       <button class="${expTab==='ess'?'on':''}" onclick="explain(${n},'ess')">L'essentiel</button>
       <button class="${expTab==='mots'?'on':''}" onclick="explain(${n},'mots')">Les mots</button>
       <button class="${expTab==='ctx'?'on':''}" onclick="explain(${n},'ctx')">Le contexte</button>
+      ${e.conf?`<button class="${expTab==='conf'?'on':''}" onclick="explain(${n},'conf')">Confessions</button>`:''}
     </div>
     ${body}
     <div style="height:6px"></div>
