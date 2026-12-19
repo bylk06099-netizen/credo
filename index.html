@@ -376,6 +376,33 @@ nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0EAIAAADiP00mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRP///////wlY99wAAALeSURBVHja7d0hThxhAIbhbsMNxo3oASYh4QAoLlDBFdb3BggsGkfSEyBrUcgVJBsEhp5hRX0FF+ClG/5M8zwH+PPNiDf/qNlM0zwvyxeAd/s6egCwPsIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejBzDG09P9/fn5sU7bbq8e9vvd7vn2cBj9ZHwGNw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g20zTPC/L6Bnrc9x/rzLW2dnl5ePj6BVr4sYBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejB6zVdnv1sN+PXvFxd3fXF6enxzrt5ubn99dvLy+/f/z5NfrJ+AzC8UG73fPt4TB6xT+5ON5Rb8n4D94J7+RTBciEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8g20zTPyzJ6BrAmbhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9hepdzHUw8k1vAAAAABJRU5ErkJggg==">
 <meta name="description" content="Credo — apprendre la foi chrétienne, cinq minutes par jour.">
+<style id="violet">
+:root{
+  --paper:#FBFAFF; --paper-2:#F2F0FB; --card:#FFFFFF;
+  --ink:#1A1630; --ink-2:#43406A; --ink-3:#8B84A8;
+  --accent:#6C63FF; --accent-2:#9A7BFF;
+  --line:rgba(26,22,48,.10); --line-2:rgba(26,22,48,.06);
+  --shadow:0 12px 28px -20px rgba(76,64,180,.5);
+  --shadow-lg:0 24px 48px -24px rgba(76,64,180,.55);
+}
+[data-theme="dark"]{--paper:#0E1020;--paper-2:#161A2E;--card:#171A2E;--ink:#F5F3FF;--ink-2:#C9C4E0;--ink-3:#8E8AB0;--accent:#9A8BFF;--accent-2:#C4B5FF}
+body{background:var(--paper)}
+.btn{background:linear-gradient(140deg,var(--accent),var(--accent-2));color:#fff;border-radius:18px;box-shadow:0 14px 28px -16px rgba(108,99,255,.8)}
+.btn.gold,.btn.gold:hover{background:linear-gradient(140deg,var(--accent),var(--accent-2));color:#fff}
+.hero{background:linear-gradient(140deg,var(--accent),var(--accent-2))!important;border-radius:24px!important;box-shadow:0 22px 40px -20px rgba(90,76,230,.75)!important}
+.hero .eyebrow{color:rgba(255,255,255,.92)!important}
+.hero .play{background:#fff!important}
+.card{box-shadow:0 14px 28px -22px rgba(76,64,180,.55)}
+.avatar{background:linear-gradient(140deg,var(--accent),var(--accent-2))!important;color:#fff!important}
+.course{box-shadow:0 10px 24px -18px rgba(76,64,180,.45)}
+
+body::before{background:radial-gradient(120% 60% at 50% -10%, rgba(124,110,255,.16), transparent 62%),radial-gradient(90% 55% at 50% 115%, rgba(154,123,255,.12), transparent 60%)!important}
+.course,.card:not(.hero){background:#fff!important;border-color:rgba(26,22,48,.07)!important}
+[data-theme="dark"] .course,[data-theme="dark"] .card:not(.hero){background:var(--card)!important;border-color:rgba(255,255,255,.07)!important}
+:root{--gold:#6C63FF;--gold-2:#9A7BFF;--gold-soft:#EEEBFF}
+[data-theme="dark"]{--gold:#9A8BFF;--gold-2:#C4B5FF;--gold-soft:#241F45}
+.bar>i{background:linear-gradient(90deg,var(--accent),var(--accent-2))!important}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -3506,7 +3533,7 @@ function viewMeSafe(){
   }
 }
 function dot(n){return '<i class="lvd" style="background:'+(LV[n]||'#B8901F')+'"></i>';}
-var LV={1:"#B8901F",2:"#B4643C",3:"#2F6B67"};
+var LV={1:"#6C63FF",2:"#8B7BFF",3:"#B49BFF"};
 /* ================= Credo — parcours par chapitres ================= */
 const CHAPTERS=window.CHAPTERS;
 const CH=[];
