@@ -3891,7 +3891,7 @@ window.__credoErrors=1;
   }
   window.addEventListener('error',function(e){ fatal((e.message||'erreur')+(e.lineno?' ligne '+e.lineno:'')); });
   window.addEventListener('unhandledrejection',function(e){ fatal((e.reason&&e.reason.message)||e.reason||'promesse'); });
-  try{ if(typeof render==='function') render(); }catch(e){ fatal(e.message); }
+  try{ if(typeof render==='function'){ render(); var a=document.getElementById('app'); if(a && !a.querySelector('.screen')){ fatal('écran vide : '+(typeof route!=='undefined'&&route.name)); } } }catch(e){ fatal(e.message); }
 })();
 </script>
 
