@@ -3933,6 +3933,19 @@ function achievements(){
     {ic:'bolt',t:'500 XP',on:S.xp>=500},
   ];
 }
+/* ---------- équilibrer la place de la bonne réponse ---------- */
+function balanceChoices(){
+  CHAPTERS.levels.forEach(function(lv){lv.modules.forEach(function(m){m.chapters.forEach(function(c){
+    (c.exercises||[]).forEach(function(e,i){
+      if((e.t==='mcq'||e.t==='cloze')&&e.opts&&typeof e.a==='number'&&e.opts.length>1){
+        var len=e.opts.length, pos=(c.n*3+i)%len;
+        var arr=e.opts.slice(); var ans=arr.splice(e.a,1)[0]; arr.splice(pos,0,ans);
+        e.opts=arr; e.a=pos;
+      }
+    });
+  });});});
+}
+balanceChoices();
 </script>
 <script>
 window.__credoErrors=1;
