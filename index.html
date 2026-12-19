@@ -3873,5 +3873,27 @@ function revoirTexte(){
   }catch(e){}
 }
 </script>
+<script>
+window.__credoErrors=1;
+(function(){
+  function fatal(msg){
+    try{
+      var a=document.getElementById('app'); if(!a) return;
+      var m=String(msg).replace(/</g,'&lt;');
+      a.innerHTML='<div class="screen wrap" style="padding-top:36px">'
+        +'<div class="eyebrow">Diagnostic</div>'
+        +'<h1 style="font-size:29px;margin:8px 0 12px">Cet écran n’a pas pu s’afficher</h1>'
+        +'<p class="dim" style="font-size:12.5px;word-break:break-word">'+m+'</p>'
+        +'<button class="btn btn-gold" style="margin-top:18px" onclick="try{localStorage.clear()}catch(e){};location.reload()">Réinitialiser et recharger</button>'
+        +'<p class="dim center" style="font-size:11px;margin-top:14px">La réinitialisation efface la progression enregistrée sur cet appareil.</p>'
+        +'</div>';
+    }catch(e){}
+  }
+  window.addEventListener('error',function(e){ fatal((e.message||'erreur')+(e.lineno?' ligne '+e.lineno:'')); });
+  window.addEventListener('unhandledrejection',function(e){ fatal((e.reason&&e.reason.message)||e.reason||'promesse'); });
+  try{ if(typeof render==='function') render(); }catch(e){ fatal(e.message); }
+})();
+</script>
+
 </body>
 </html>
