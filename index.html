@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Credo — apprendre la foi</title>
+<meta name="theme-color" content="#FAF7F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Credo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131A2A'/%3E%3Cpath d='M32 14v36M22 24h20' stroke='%23C9A227' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --paper:#FAF7F0; --paper-2:#F3EDE1; --card:#FFFFFF; --ink:#131A2A; --ink-2:#3A455C; --ink-3:#7A849A;
+  --gold:#B8901F; --gold-2:#E3C766; --gold-soft:#F4E8C2;
+  --terra:#A9503A; --sage:#4F6F58; --line:rgba(19,26,42,.10); --line-2:rgba(19,26,42,.06);
+  --ok:#3E7A52; --ok-bg:#E8F2E9; --no:#A8412F; --no-bg:#F8E7E2;
+  --shadow:0 1px 2px rgba(19,26,42,.04),0 12px 32px -16px rgba(19,26,42,.22);
+  --shadow-lg:0 2px 4px rgba(19,26,42,.05),0 30px 60px -24px rgba(19,26,42,.30);
+  --r:22px; --nav-h:74px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#0E1420; --paper-2:#141C2B; --card:#161F2F; --ink:#F4EEE2; --ink-2:#C3CBD9; --ink-3:#8894A8;
+  --gold:#D9B44A; --gold-2:#EBD382; --gold-soft:#2C2A1C;
+  --terra:#D0876F; --sage:#8FB398; --line:rgba(244,238,226,.12); --line-2:rgba(244,238,226,.07);
+  --ok:#7FC08F; --ok-bg:#16281C; --no:#E08B78; --no-bg:#2A1A17;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -18px rgba(0,0,0,.7);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 34px 60px -24px rgba(0,0,0,.8);
+}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:var(--sans); background:var(--paper); color:var(--ink);
+  font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none; text-rendering:optimizeLegibility;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(201,162,39,.10), transparent 60%),
+    radial-gradient(80% 40% at 100% 100%, rgba(79,111,88,.07), transparent 70%);
+}
+[data-theme="dark"] body::before{background:
+    radial-gradient(120% 60% at 50% -10%, rgba(217,180,74,.12), transparent 60%),
+    radial-gradient(80% 40% at 100% 100%, rgba(143,179,152,.08), transparent 70%)}
+#app{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100%;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+.screen{animation:fadeUp .34s cubic-bezier(.22,.9,.24,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.35)}50%{box-shadow:0 0 0 12px rgba(201,162,39,0)}}
+.wrap{padding:calc(18px + env(safe-area-inset-top)) 20px 28px}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;margin:0;line-height:1.1}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.muted{color:var(--ink-2)} .dim{color:var(--ink-3)}
+.center{text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.press{transition:transform .16s cubic-bezier(.3,.8,.3,1),box-shadow .2s,background .2s}
+.press:active{transform:scale(.975)}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:16px 20px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15.5px;letter-spacing:.01em;box-shadow:0 8px 22px -12px rgba(19,26,42,.7)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.gold{background:linear-gradient(180deg,#D9B44A,#B8901F);color:#1A1508;box-shadow:0 10px 24px -14px rgba(184,144,31,.9)}
+.btn:disabled{opacity:1;background:var(--paper-2);color:var(--ink-3);border:1.5px solid var(--line);box-shadow:none}
+.btn.sm{padding:11px 16px;font-size:14px;border-radius:12px;width:auto}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line-2);font-size:13px;font-weight:600;color:var(--ink-2)}
+.pill .n{font-variant-numeric:tabular-nums;color:var(--ink)}
+.bar{height:8px;border-radius:999px;background:var(--paper-2);overflow:hidden;border:1px solid var(--line-2)}
+.bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar.sage>i{background:linear-gradient(90deg,#8FB398,var(--sage))}
+.divider{height:1px;background:var(--line-2);margin:18px 0}
+.sheet-bg{position:fixed;inset:0;background:rgba(10,14,22,.42);backdrop-filter:blur(3px);z-index:40;opacity:0;transition:opacity .25s}
+.sheet-bg.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:26px 26px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;transform:translateY(102%);transition:transform .34s cubic-bezier(.2,.9,.2,1);box-shadow:var(--shadow-lg);max-height:86vh;overflow:auto}
+.sheet.on{transform:none}
+.grab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:6px auto 14px}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 20px 8px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:19px;background:var(--ink);color:var(--gold-2);box-shadow:var(--shadow)}
+.stat{display:flex;align-items:center;gap:5px;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ico{width:20px;height:20px;display:block}
+.em svg{width:27px;height:27px;color:var(--ink)}
+.mi svg{width:22px;height:22px}
+.pill svg{width:15px;height:15px}
+/* home */
+.greet{font-family:var(--serif);font-size:31px;line-height:1.08;letter-spacing:-.025em;margin:2px 0 4px}
+.goal{display:flex;align-items:center;gap:16px;padding:18px;margin-top:16px;background:linear-gradient(150deg,var(--card),var(--paper-2))}
+.ring{position:relative;width:66px;height:66px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:-.02em}
+.sec{margin-top:26px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sec-h h2{font-size:21px}
+.course{display:flex;align-items:center;gap:14px;padding:15px;margin-bottom:11px;background:var(--card)}
+.course .em{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:24px;flex:none;border:1px solid var(--line-2)}
+.course h3{font-size:18.5px;margin-bottom:2px}
+.course p{margin:0;font-size:12.5px;color:var(--ink-3)}
+.course .bar{margin-top:11px;height:6px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px}
+.mini .card{padding:15px;display:flex;flex-direction:column;gap:8px;min-height:104px;justify-content:space-between}
+.mini b{font-family:var(--serif);font-weight:500;font-size:16.5px;line-height:1.2}
+/* path */
+.path-head{padding:0 20px 12px}
+.back{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+.path{position:relative;padding:8px 20px 30px}
+.unit{margin:22px 0 6px;display:flex;align-items:center;gap:10px}
+.unit .lbl{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:700;white-space:nowrap}
+.unit .ln{flex:1;height:1px;background:var(--line)}
+.nodes{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0}
+.nodes::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,var(--line) 0 6px,transparent 6px 12px)}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;z-index:1}
+.node .bub{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow);font-family:var(--serif);font-size:26px;transition:transform .2s}
+.node.done .bub{background:linear-gradient(180deg,#E9D9A0,#D6BB63);border-color:#C9A227;color:#241C04}
+.node.now .bub{background:var(--ink);color:var(--gold-2);border-color:var(--ink);animation:pulse 2.6s infinite}
+.node.lock .bub{opacity:.55}
+.node .nm{font-size:12px;font-weight:600;color:var(--ink-2);max-width:150px;text-align:center;line-height:1.25}
+.node.now .nm{color:var(--ink)}
+/* lesson */
+.lesson{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
+.lhead{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 10px}
+.seg{display:flex;gap:4px;flex:1}
+.seg i{flex:1;height:6px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+.seg i b{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+.seg i.full b{width:100%} .seg i.cur b{width:55%}
+.hearts{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px;color:var(--terra)}
+.qwrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 20px 200px;animation:fadeUp .3s}
+.qt{font-family:var(--serif);font-size:26px;line-height:1.22;letter-spacing:-.02em;margin:6px 0 18px}
+.qt em{font-style:normal;border-bottom:2.5px solid var(--gold-2);padding-bottom:1px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-align:left;font-size:15.5px;font-weight:500;box-shadow:0 1px 0 rgba(19,26,42,.02)}
+.opt .k{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--paper-2);color:var(--ink-3);flex:none;font-family:var(--sans)}
+.opt.sel{border-color:var(--ink);background:var(--paper-2)}
+.opt.sel .k{background:var(--ink);color:var(--paper)}
+.opt.good{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--no);background:var(--no-bg)}
+.opt:disabled{opacity:1}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tf .opt{justify-content:center;font-size:17px;font-weight:600;padding:22px 12px}
+.input{width:100%;padding:16px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);font-size:17px;font-family:inherit;color:var(--ink);outline:none}
+.input:focus{border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:16px;border:1.5px dashed var(--line);background:var(--card)}
+.chip{padding:9px 13px;border-radius:11px;background:var(--paper-2);border:1px solid var(--line);font-size:15px;font-weight:500;box-shadow:0 1px 0 rgba(19,26,42,.04)}
+.chip.used{opacity:0;pointer-events:none}
+.chip.good{border-color:var(--ok);background:var(--ok-bg)} .chip.bad{border-color:var(--no);background:var(--no-bg)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.match .opt{padding:13px 12px;font-size:14px;min-height:58px}
+.match .opt.good{opacity:.45}
+/* feedback */
+.fb{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:16px 20px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;transform:translateY(120%);transition:transform .3s cubic-bezier(.2,.9,.2,1);box-shadow:0 -16px 40px -30px rgba(0,0,0,.5)}
+.fb.on{transform:none}
+.fb .hd{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:20px;margin-bottom:4px}
+.fb.good .hd{color:var(--ok)} .fb.bad .hd{color:var(--no)}
+.fb p{margin:0 0 14px;font-size:14px;color:var(--ink-2);line-height:1.45}
+/* result */
+.result{text-align:center;padding:calc(40px + env(safe-area-inset-top)) 22px 30px}
+.medal{width:132px;height:132px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#F6E7B4,#D9B44A 60%,#B8901F);box-shadow:0 25px 50px -22px rgba(184,144,31,.85);animation:pop .6s cubic-bezier(.2,1.3,.4,1)}
+.medal .xp{font-family:var(--serif);font-size:40px;color:#221A05;line-height:1}
+.medal .lb{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#4A3B08;font-weight:700;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 24px}
+.stats .card{padding:14px 8px}
+.stats b{display:block;font-family:var(--serif);font-size:22px;font-weight:600}
+.stats span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:35;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;justify-content:space-around;align-items:center;background:var(--paper);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid var(--line-2);max-width:560px;margin:0 auto}
+nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:.02em;padding:8px 14px;border-radius:14px;transition:color .2s}
+nav button.on{color:var(--ink)}
+nav button.on .ico{color:var(--gold)}
+nav .ico{width:23px;height:23px}
+/* library */
+.chips-row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips-row::-webkit-scrollbar{display:none}
+.chips-row .pill{white-space:nowrap;background:var(--card)}
+.chips-row .pill.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prayer{padding:16px;margin-bottom:10px;background:var(--card)}
+.prayer h3{font-size:18px}.prayer p{margin:5px 0 0;font-size:13px;color:var(--ink-3)}
+.prayer-text{font-family:var(--serif);font-size:19px;line-height:1.62;letter-spacing:.002em}
+.prayer-text p{margin:0 0 14px}
+.acc{border-bottom:1px solid var(--line-2)}
+.acc>button{width:100%;text-align:left;padding:15px 2px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-weight:600;font-size:14.5px;line-height:1.35}
+.acc .ans{display:none;padding:0 2px 16px;font-size:14px;color:var(--ink-2);line-height:1.5}
+.acc.open .ans{display:block}
+.acc .pm{color:var(--ink-3);flex:none;transition:transform .2s}
+.acc.open .pm{transform:rotate(45deg)}
+.day{display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid var(--line-2)}
+.day .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--paper-2);font-weight:700;font-size:13px;color:var(--ink-2);flex:none}
+.day.done .num{background:var(--ok-bg);color:var(--ok)}
+.day b{font-size:14.5px;display:block}.day span{font-size:12px;color:var(--ink-3)}
+.day .tick{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;color:transparent}
+.day.done .tick{background:var(--ok);border-color:var(--ok);color:#fff}
+/* profile */
+.pf-head{display:flex;align-items:center;gap:15px;padding:18px;background:linear-gradient(150deg,var(--card),var(--paper-2))}
+.pf-av{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--gold-2);display:grid;place-items:center;font-family:var(--serif);font-size:28px;flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .card{padding:16px}
+.badge{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 6px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center;font-size:11px;font-weight:600;color:var(--ink-3);line-height:1.25}
+.badge .em svg{width:23px;height:23px;color:var(--gold);opacity:.28}
+.badge.on .em svg{color:var(--gold);opacity:1}
+.badge.on{color:var(--ink);border-color:var(--gold-2);background:linear-gradient(180deg,var(--card),var(--gold-soft))}
+.seg-ctrl{display:flex;gap:6px;padding:5px;background:var(--paper-2);border-radius:13px;border:1px solid var(--line-2)}
+.seg-ctrl button{flex:1;padding:9px 6px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink-3)}
+.seg-ctrl button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:60;opacity:0;transition:.25s;pointer-events:none;box-shadow:var(--shadow-lg);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+canvas.confetti{position:fixed;inset:0;z-index:50;pointer-events:none}
+.empty{text-align:center;padding:40px 20px;color:var(--ink-3);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.verse{font-family:var(--serif);color:var(--ink)}
+.verse .v{font-family:var(--sans);font-size:10px;color:var(--gold);font-weight:700;vertical-align:super;margin-right:7px}
+.crow{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:14px;margin-bottom:9px}
+.cnum{width:38px;height:38px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink-2);flex:none}
+.cnum svg{width:18px;height:18px;color:var(--ink-2)}
+.crow.done .cnum{background:var(--ok-bg);color:var(--ok)}
+.crow.soon{opacity:.55}
+.tabs{display:flex;gap:6px;padding:5px;background:var(--paper-2);border-radius:12px;border:1px solid var(--line-2)}
+.tabs button{flex:1;padding:9px 6px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+textarea.input{resize:vertical;min-height:100px;font-size:15px;line-height:1.5}
+
+/* ---------- lumière ---------- */
+body::before{
+  background:
+    radial-gradient(58% 34% at 50% -4%, rgba(246,224,154,.62), transparent 74%),
+    radial-gradient(42% 26% at 8% 18%, rgba(219,190,104,.22), transparent 78%),
+    radial-gradient(58% 38% at 96% 62%, rgba(148,178,156,.14), transparent 80%),
+    radial-gradient(70% 42% at 50% 108%, rgba(206,160,120,.12), transparent 82%);
+}
+[data-theme="dark"] body::before{
+  background:
+    radial-gradient(58% 34% at 50% -4%, rgba(217,180,74,.22), transparent 72%),
+    radial-gradient(42% 26% at 8% 18%, rgba(217,180,74,.10), transparent 78%),
+    radial-gradient(58% 38% at 96% 62%, rgba(143,179,152,.12), transparent 80%),
+    radial-gradient(70% 42% at 50% 108%, rgba(208,135,111,.10), transparent 82%);
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(125% 95% at 50% 45%, transparent 58%, rgba(19,26,42,.045) 100%)}
+[data-theme="dark"] body::after{background:radial-gradient(125% 95% at 50% 45%, transparent 58%, rgba(0,0,0,.28) 100%)}
+.card{
+  background:color-mix(in srgb,var(--card) 90%,transparent);
+  border-color:rgba(255,255,255,.55);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.65);
+}
+[data-theme="dark"] .card{border-color:rgba(244,238,226,.10);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.04)}
+.card.goal{background:linear-gradient(150deg,color-mix(in srgb,var(--card) 94%,transparent),color-mix(in srgb,var(--paper-2) 78%,transparent))}
+.hero{
+  box-shadow:0 30px 70px -34px rgba(19,26,42,.8),0 0 90px -32px rgba(227,199,102,.5),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.hero .em{color:var(--gold-2)}
+.btn{box-shadow:0 12px 30px -18px rgba(19,26,42,.65),inset 0 1px 0 rgba(255,255,255,.07)}
+.btn.gold{box-shadow:0 14px 36px -14px rgba(184,144,31,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.ghost{box-shadow:none;background:color-mix(in srgb,var(--card) 55%,transparent)}
+.medal{box-shadow:0 30px 70px -26px rgba(184,144,31,.9),0 0 80px -22px rgba(227,199,102,.75)}
+.ring svg circle:last-child{filter:drop-shadow(0 0 6px rgba(201,162,39,.5))}
+nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px 0 rgba(255,255,255,.65),0 -24px 48px -36px rgba(19,26,42,.45)}
+[data-theme="dark"] nav{background:color-mix(in srgb,var(--paper) 82%,transparent);box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+.play{box-shadow:0 12px 34px -12px rgba(227,199,102,.8),0 0 46px -14px rgba(227,199,102,.65)}
+.avatar{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 30px -14px rgba(201,162,39,.6)}
+.reading{box-shadow:var(--shadow),0 0 90px -46px rgba(201,162,39,.55),inset 0 1px 0 rgba(255,255,255,.7)}
+.card.goal{box-shadow:var(--shadow),0 0 70px -34px rgba(227,199,102,.5),inset 0 1px 0 rgba(255,255,255,.65)}
+.path-head,.top{position:relative}
+.back{background:color-mix(in srgb,var(--card) 80%,transparent)}
+.sheet{box-shadow:0 -30px 80px -30px rgba(19,26,42,.5)}
+.verse{text-shadow:0 1px 0 rgba(255,255,255,.35)}
+</style>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0EAIAAADiP00mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRP///////wlY99wAAALeSURBVHja7d0hThxhAIbhbsMNxo3oASYh4QAoLlDBFdb3BggsGkfSEyBrUcgVJBsEhp5hRX0FF+ClG/5M8zwH+PPNiDf/qNlM0zwvyxeAd/s6egCwPsIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejBzDG09P9/fn5sU7bbq8e9vvd7vn2cBj9ZHwGNw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g20zTPC/L6Bnrc9x/rzLW2dnl5ePj6BVr4sYBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejB6zVdnv1sN+PXvFxd3fXF6enxzrt5ubn99dvLy+/f/z5NfrJ+AzC8UG73fPt4TB6xT+5ON5Rb8n4D94J7+RTBciEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8g20zTPyzJ6BrAmbhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9hepdzHUw8k1vAAAAABJRU5ErkJggg==">
+<meta name="description" content="Credo — apprendre la foi chrétienne, cinq minutes par jour.">
+</head>
+<body>
+<div id="app"></div>
+<div id="fb" class="fb"></div>
+<div id="sheetbg" class="sheet-bg"></div>
+<div id="sheet" class="sheet"></div>
+<div id="toast" class="toast"></div>
+<script>
+window.COURSES=window.COURSES||[];
+window.COURSES.push({
+id:"credo",title:"Le Credo",subtitle:"Ce que les chrétiens croient",icon:"✝️",hue:"linear-gradient(140deg,#EFE3C4,#DCC58C)",
+desc:"Les articles de la foi, un par un, comme l'Église les confesse depuis les premiers siècles.",
+units:[
+{title:"Dieu",lessons:[
+{title:"Un seul Dieu",intro:"La foi chrétienne commence par une confession simple : Dieu est un.",exercises:[
+{t:"mcq",q:"Combien de dieux les chrétiens confessent-ils ?",opts:["Un seul","Trois","Autant que de saints","Aucun"],a:0,why:"Le Credo s'ouvre par « Je crois en un seul Dieu », hérité d'Israël : « Écoute, Israël, le Seigneur notre Dieu est l'unique Seigneur » (Dt 6,4)."},
+{t:"tf",q:"Les chrétiens croient en trois dieux.",a:false,why:"Trois personnes, un seul Dieu. Le mot « Trinité » dit exactement cela : une seule nature divine en trois personnes."},
+{t:"in",q:"Comment appelle-t-on le mystère d'un seul Dieu en trois personnes ?",a:["Trinité","la Trinité","Sainte Trinité"],hint:"Un mot qui commence par T.",why:"Le mot n'est pas dans la Bible, mais la foi qu'il désigne s'y trouve : le Père, le Fils et l'Esprit Saint sont nommés ensemble au baptême (Mt 28,19)."},
+{t:"match",q:"Associez chaque personne et ce que le Credo lui attribue.",pairs:[["Le Père","Créateur du ciel et de la terre"],["Le Fils","Fait homme et ressuscité"],["L'Esprit Saint","Seigneur qui donne la vie"],["La Trinité","Un seul Dieu en trois personnes"]],why:"Le Credo distribue ainsi l'œuvre de Dieu : créer, sauver, sanctifier."},
+{t:"mcq",q:"Quelle phrase exprime le mieux la Trinité ?",opts:["Un seul Dieu en trois personnes","Trois dieux qui s'aiment","Un Dieu qui change de visage selon l'époque","Un Dieu unique et une force à part"],a:0,why:"Les trois personnes ne sont pas trois modes successifs ni trois divinités : elles sont distinctes et éternellement l'une avec l'autre."}
+]},
+{title:"Le Père et la création",intro:"« Au commencement, Dieu créa le ciel et la terre. »",exercises:[
+{t:"mcq",q:"Quel est le premier livre de la Bible ?",opts:["La Genèse","L'Exode","Les Psaumes","L'Évangile de Jean"],a:0,why:"La Genèse ouvre la Bible par le récit de la création, puis celui de la chute et des premiers patriarches."},
+{t:"tf",q:"Pour les chrétiens, le monde est le fruit du hasard.",a:false,why:"La création est un acte libre de Dieu, et le monde est déclaré « très bon » (Gn 1,31). La science décrit comment les choses adviennent, la foi dit pourquoi elles sont."},
+{t:"in",q:"Complétez : « Au commencement, Dieu créa les ___ et la terre. »",a:["cieux","les cieux"],hint:"Le mot est au pluriel.",why:"Gn 1,1. Le « ciel » désigne ici tout ce qui n'est pas la terre, l'ensemble de la création."},
+{t:"order",q:"Remettez dans l'ordre la création de l'homme et de la femme (Gn 2).",a:["Dieu forme l'homme de la poussière","Il lui insuffle un souffle de vie","L'homme devient un être vivant","Dieu forme la femme de la côte de l'homme"],why:"Ce récit dit la dignité de l'être humain : recevoir la vie de Dieu et vivre en relation."},
+{t:"mcq",q:"Que signifie « l'homme est créé à l'image de Dieu » ?",opts:["Il partage quelque chose de Dieu : la raison, la liberté, la capacité d'aimer","Il ressemble physiquement à Dieu","Il est tout-puissant comme Dieu","Il ne peut pas mourir"],a:0,why:"L'image de Dieu est une ressemblance de relation et de responsabilité, blessée par le péché mais restaurée dans le Christ."},
+{t:"multi",q:"Que dit la foi chrétienne de la création ?",opts:["Elle est l'œuvre de Dieu","Elle est bonne","Elle est le fruit du hasard","Elle est confiée à la responsabilité humaine"],a:[0,1,3],why:"Dieu crée, il trouve son œuvre bonne, et il confie la terre à l'homme pour la garder et la cultiver (Gn 2,15)."}
+]},
+{title:"Jésus, vrai Dieu et vrai homme",intro:"Le cœur de la foi : Dieu s'est fait homme en Jésus.",exercises:[
+{t:"mcq",q:"Qui est Jésus pour les chrétiens ?",opts:["Le Fils de Dieu fait homme","Un prophète parmi d'autres","Un sage de l'Antiquité","Un ange envoyé par Dieu"],a:0,why:"Le Credo confesse Jésus « vrai Dieu et vrai homme » : pleinement Dieu, pleinement homme, sans mélange ni confusion."},
+{t:"tf",q:"Jésus n'a souffert qu'en apparence.",a:false,why:"Nier la réalité de la souffrance est une erreur ancienne. L'Église affirme que Jésus a vraiment souffert, avec un vrai corps et une vraie sensibilité."},
+{t:"in",q:"Dans quelle ville Jésus est-il né ?",a:["Bethléem","Bethleem"],hint:"Une petite ville de Judée, citée par le prophète Michée.",why:"Mt 2,1. Bethléem signifie « maison du pain », et le nom de Jésus est associé au pain de la Cène."},
+{t:"match",q:"Associez les noms de Jésus et leur sens.",pairs:[["Christ","L'oint, le Messie"],["Emmanuel","Dieu avec nous"],["Fils de l'homme","Le descendant d'Adam qui vient juger et sauver"],["Verbe","La Parole éternelle de Dieu"]],why:"Chaque titre éclaire un aspect du même mystère : Dieu vient, parle, sauve."},
+{t:"order",q:"Remettez dans l'ordre les affirmations du Credo sur le Fils.",a:["Il est né de la Vierge Marie","Il a souffert sous Ponce Pilate","Il est mort et a été enseveli","Il est ressuscité le troisième jour"],why:"C'est la trame du Symbole des apôtres : incarnation, passion, mort, résurrection."}
+]},
+{title:"La Passion et la Résurrection",intro:"La mort et la résurrection de Jésus sont le centre de tout.",exercises:[
+{t:"mcq",q:"Pourquoi Jésus est-il mort sur la croix ?",opts:["Par amour, pour porter le péché du monde","Parce qu'il avait péché","Parce qu'il voulait devenir célèbre","Par accident"],a:0,why:"« Il n'y a pas de plus grand amour que de donner sa vie pour ses amis » (Jn 15,13). Sa mort est un don libre, pas un échec."},
+{t:"tf",q:"Si le Christ n'est pas ressuscité, la foi chrétienne ne tient pas.",a:true,why:"Paul l'écrit sans détour : « Si Christ n'est pas ressuscité, votre foi est vaine » (1 Co 15,17)."},
+{t:"in",q:"Quel disciple refuse de croire avant de voir les plaies de Jésus ?",a:["Thomas","saint Thomas"],hint:"Son nom est devenu une expression.",why:"Jn 20,24-29. Thomas reconnaît ensuite : « Mon Seigneur et mon Dieu ! »"},
+{t:"order",q:"Remettez dans l'ordre les jours de Pâques.",a:["Jésus est crucifié","Il est mis au tombeau","Le troisième jour, le tombeau est vide","Il apparaît à Marie-Madeleine et aux disciples"],why:"Les évangiles situent la résurrection au premier jour de la semaine, d'où le dimanche chrétien."},
+{t:"mcq",q:"Que fête-t-on à Pâques ?",opts:["La résurrection de Jésus","Sa naissance","Son baptême","La venue de l'Esprit"],a:0,why:"Pâques est « la fête des fêtes » : sans la résurrection, Noël ne serait qu'un anniversaire."}
+]},
+{title:"L'Esprit Saint",intro:"Celui qui donne la vie, l'intelligence de la foi et la force d'aimer.",exercises:[
+{t:"mcq",q:"À quelle fête l'Esprit Saint descend-il sur les apôtres ?",opts:["La Pentecôte","Noël","L'Épiphanie","La Transfiguration"],a:0,why:"Cinquante jours après Pâques, à Jérusalem, dans la chambre haute (Ac 2)."},
+{t:"tf",q:"L'Esprit Saint est une force impersonnelle.",a:false,why:"Il est une personne : il parle, il envoie, il console, il distribue ses dons (Ac 13,2 ; 1 Co 12,11)."},
+{t:"in",q:"Sous quelle forme visible l'Esprit descend-il à la Pentecôte ?",a:["langues de feu","feu","des langues de feu"],hint:"Cela brûle et éclaire.",why:"Ac 2,3 : « des langues, semblables à des langues de feu », qui se partagent. Le feu dit la présence ardente de Dieu."},
+{t:"match",q:"Associez chaque action de l'Esprit.",pairs:[["Il inspire l'Écriture","Les auteurs bibliques parlent au nom de Dieu"],["Il sanctifie","Il rend le chrétien capable d'aimer"],["Il unit","Il fait de plusieurs un seul corps"],["Il éclaire","Il fait comprendre la Parole"]],why:"L'Esprit n'est pas une option spirituelle : il est la vie même de l'Église."},
+{t:"mcq",q:"Combien de jours séparent Pâques de la Pentecôte ?",opts:["Cinquante jours","Sept jours","Quarante jours","Cent jours"],a:0,why:"« Pentecôte » vient du grec pentêkostê, « cinquantième ». Le mot désigne aussi la fête juive des semaines."}
+]},
+{title:"L'Église et les saints",intro:"Une, sainte, catholique et apostolique.",exercises:[
+{t:"mcq",q:"Qu'est-ce que l'Église au sens du Credo ?",opts:["Le peuple que Dieu rassemble","Un bâtiment de pierre","Une association caritative","Le clergé seulement"],a:0,why:"Le mot grec ekklesia signifie « assemblée convoquée ». Le bâtiment est le lieu de l'assemblée, pas l'Église elle-même."},
+{t:"tf",q:"Le mot « catholique » dans le Credo signifie « universel ».",a:true,why:"Il vient du grec katholikos, « selon le tout ». Il désigne l'Église ouverte à tous les peuples et à tous les temps."},
+{t:"match",q:"Associez les quatre notes de l'Église.",pairs:[["Une","Un seul corps, un seul Seigneur"],["Sainte","Sanctifiée par le Christ"],["Catholique","Ouverte à tous les peuples"],["Apostolique","Fondée sur les apôtres"]],why:"Ces quatre notes viennent du Symbole de Nicée-Constantinople."},
+{t:"in",q:"Quel apôtre a renié Jésus trois fois avant le chant du coq ?",a:["Pierre","saint Pierre"],hint:"Il deviendra ensuite le premier à confesser la foi.",why:"Lc 22,54-62. Le récit du pardon de Pierre, au bord du lac, répond à ce triple reniement (Jn 21)."},
+{t:"multi",q:"Quels sont les deux commandements qui résument toute la Loi ?",opts:["Aimer Dieu de tout son cœur","Aimer son prochain comme soi-même","Jeûner chaque semaine","Aller au temple chaque jour"],a:[0,1],why:"Mt 22,37-40. Jésus dit que toute la Loi et les prophètes en dépendent."}
+]},
+{title:"Le pardon et la vie éternelle",intro:"« Je crois à la rémission des péchés, à la résurrection de la chair et à la vie éternelle. »",exercises:[
+{t:"mcq",q:"Que signifie « la résurrection de la chair » ?",opts:["Nous ressusciterons corps et âme","Notre âme survit seule","Notre corps est une illusion","Seuls les saints ressuscitent"],a:0,why:"La foi chrétienne attend la résurrection des corps, comme celle du Christ : le corps n'est pas une prison dont il faudrait s'échapper."},
+{t:"tf",q:"Pour les chrétiens, la mort est la fin de tout.",a:false,why:"La mort est un passage. « La vie n'est pas détruite, elle est transformée », dit la liturgie des funérailles."},
+{t:"in",q:"Complétez : « Je crois au ___ des péchés. »",a:["pardon","pardon des péchés"],hint:"Ce que l'on demande dans le Notre Père.",why:"Le Symbole des apôtres dit « la rémission des péchés » : Dieu pardonne, et il donne de pardonner à son tour."},
+{t:"mcq",q:"Qu'est-ce que la vie éternelle ?",opts:["La communion avec Dieu, qui commence dès maintenant","Une vie très longue sur terre","Un paradis réservé aux parfaits","Une réincarnation"],a:0,why:"Jn 17,3 : « La vie éternelle, c'est qu'ils te connaissent. » Elle commence dans la foi et s'accomplit après la mort."},
+{t:"order",q:"Remettez dans l'ordre les demandes finales du Notre Père.",a:["Pardonne-nous nos offenses","Comme nous pardonnons aussi à ceux qui nous ont offensés","Ne nous laisse pas entrer en tentation","Délivre-nous du mal"],why:"Le pardon reçu et donné ouvre la demande d'être gardé dans l'épreuve."}
+]}
+]}]});
+
+window.COURSES.push({
+id:"bible",title:"La Bible",subtitle:"L'Ancien Testament en six étapes",icon:"📜",hue:"linear-gradient(140deg,#EDE6D6,#D8CBAF)",
+desc:"De la création à la sagesse d'Israël : les grandes étapes d'une histoire qui prépare le Christ.",
+units:[
+{title:"Les origines",lessons:[
+{title:"Création et chute",intro:"Le monde est bon, et l'homme le blessé.",exercises:[
+{t:"mcq",q:"Que font Adam et Ève qui les fait chasser du jardin ?",opts:["Ils mangent du fruit défendu","Ils refusent de travailler","Ils adorent une idole","Ils mentent à leurs enfants"],a:0,why:"Gn 3. Le récit dit la structure du péché : la défiance envers Dieu, puis la désobéissance, puis la honte et le mensonge."},
+{t:"tf",q:"Dans le récit de la Genèse, le serpent représente la tentation.",a:true,why:"Il séduit par une promesse : « Vous serez comme des dieux. » Le doute semé sur la parole de Dieu est le cœur de la tentation."},
+{t:"in",q:"Comment s'appelle le jardin où vivent Adam et Ève ?",a:["Éden","Eden","le jardin d'Éden"],hint:"Un mot de quatre lettres.",why:"Gn 2,8. Le mot évoque le plaisir et l'abondance ; il désigne le lieu de l'amitié originelle avec Dieu."},
+{t:"order",q:"Remettez dans l'ordre la création de la femme (Gn 2,21-22).",a:["Dieu plonge l'homme dans un profond sommeil","Il prend une de ses côtes","Il forme une femme","Il la présente à l'homme"],why:"L'homme reconnaît en elle « os de mes os et chair de ma chair » : l'altérité et l'égalité de dignité."},
+{t:"mcq",q:"Que promet Dieu après la chute ?",opts:["Une descendance qui écrasera le mal","Une punition éternelle pour tous","Un retour immédiat au jardin","Rien, l'histoire s'arrête là"],a:0,why:"Gn 3,15, souvent appelé le « protévangile » : la première annonce d'un sauveur."}
+]},
+{title:"Abraham, la promesse",intro:"Un homme quitte tout sur une parole.",exercises:[
+{t:"mcq",q:"Que demande Dieu à Abraham ?",opts:["Quitter son pays pour une terre qu'il lui montrera","De construire un temple","D'écrire un livre","De partir en guerre"],a:0,why:"Gn 12,1. L'appel d'Abraham est le modèle de toute vocation : partir sur une promesse, sans voir le chemin."},
+{t:"in",q:"Quel est le nom du fils de la promesse, né de Sara ?",a:["Isaac"],hint:"Son nom signifie « il rira ».",why:"Gn 21. Isaac est l'enfant du rire et de l'impossible : Sara était stérile et âgée."},
+{t:"tf",q:"Abraham est appelé « père dans la foi » par saint Paul.",a:true,why:"Rm 4 : Abraham crut avant d'avoir la Loi et avant d'être circoncis ; il est donc le père de tous les croyants."},
+{t:"order",q:"Remettez les patriarches dans l'ordre biblique.",a:["Abraham","Isaac","Jacob","Joseph"],why:"Gn 12 à 50. Joseph, vendu par ses frères, sauvera sa famille de la famine : l'histoire descend en Égypte."},
+{t:"mcq",q:"Que contient l'alliance faite avec Abraham ?",opts:["Une descendance, une terre, et une bénédiction pour toutes les nations","Un temple et un roi","Une loi écrite et un sacerdoce","Un livre et des prophètes"],a:0,why:"Gn 12,2-3 ; 15 ; 17. La promesse est universelle dès le départ : « toutes les familles de la terre seront bénies en toi »."}
+]},
+{title:"Moïse et l'Exode",intro:"Dieu entend le cri de son peuple.",exercises:[
+{t:"mcq",q:"Sur quelle montagne Moïse reçoit-il les tables de la Loi ?",opts:["Le Sinaï","Le Carmel","Le mont des Oliviers","L'Ararat"],a:0,why:"Ex 19-20. Le Sinaï est aussi appelé Horeb. La montagne est le lieu de la rencontre et de l'alliance."},
+{t:"in",q:"Quel est le nom du frère de Moïse, qui parle pour lui ?",a:["Aaron"],hint:"Il sera le premier grand prêtre.",why:"Ex 4,14-16. Aaron est la bouche de Moïse devant Pharaon."},
+{t:"tf",q:"L'Exode raconte la sortie d'Égypte du peuple hébreu.",a:true,why:"Exode signifie « sortie ». Le livre raconte l'esclavage, les plaies, la Pâque, la mer Rouge et le voyage au désert."},
+{t:"order",q:"Remettez dans l'ordre les étapes de l'Exode.",a:["Dieu appelle Moïse au buisson ardent","Moïse demande à Pharaon de laisser partir le peuple","Les plaies frappent l'Égypte","Le peuple traverse la mer Rouge"],why:"Ex 3 à 14. Chaque étape montre que la libération vient de Dieu, non de la force du peuple."},
+{t:"mcq",q:"Que célèbre la Pâque juive ?",opts:["La libération d'Égypte","La création du monde","La fin de l'exil","La construction du Temple"],a:0,why:"La Pâque (Pesah) commémore le passage de la mer Rouge et le sang de l'agneau. C'est le contexte de la dernière Cène."}
+]},
+{title:"Les Dix Commandements",intro:"Une loi de liberté, pas un fardeau.",exercises:[
+{t:"mcq",q:"Combien de commandements Dieu donne-t-il à Moïse ?",opts:["Dix","Sept","Douze","Quarante"],a:0,why:"Ex 20 et Dt 5. Ils sont appelés le Décalogue, littéralement « dix paroles »."},
+{t:"match",q:"Associez chaque commandement à ce qu'il protège.",pairs:[["Tu n'auras pas d'autres dieux","Adorer Dieu seul"],["Tu ne tueras point","Le respect de la vie"],["Tu ne voleras point","Le bien d'autrui"],["Tu ne porteras pas de faux témoignage","La vérité et la réputation"]],why:"Les commandements dessinent deux axes : l'amour de Dieu et le respect du prochain."},
+{t:"in",q:"En un mot : combien y a-t-il de commandements ?",a:["dix","10"],hint:"Un chiffre rond.",why:"Le mot Décalogue vient du grec deka, dix, et logos, parole."},
+{t:"tf",q:"Jésus résume les commandements par l'amour de Dieu et du prochain.",a:true,why:"Mt 22,40 : « De ces deux commandements dépendent toute la Loi et les prophètes. »"},
+{t:"mcq",q:"Où trouve-t-on les Dix Commandements ?",opts:["Dans l'Exode et le Deutéronome","Dans les Psaumes","Dans l'Évangile de Luc","Dans le livre de Job"],a:0,why:"Deux récits, deux insistances : l'Exode fonde la loi sur la libération, le Deutéronome sur l'alliance."}
+]},
+{title:"Rois et prophètes",intro:"Le peuple veut un roi ; Dieu envoie des prophètes.",exercises:[
+{t:"mcq",q:"Qui affronte le géant Goliath ?",opts:["David","Saül","Salomon","Samuel"],a:0,why:"1 S 17. David, le plus jeune, vainc avec une fronde : la force de Dieu n'est pas celle des armes."},
+{t:"in",q:"Quel roi construit le Temple de Jérusalem ?",a:["Salomon"],hint:"Fils de David, réputé pour sa sagesse.",why:"1 R 6. Le Temple devient le cœur de la vie religieuse d'Israël."},
+{t:"tf",q:"Les prophètes parlent au nom de Dieu, pas en leur propre nom.",a:true,why:"Leur formule habituelle est : « Ainsi parle l'Éternel. » Ils interpellent les rois, dénoncent l'injustice et annoncent l'avenir."},
+{t:"match",q:"Associez chaque prophète à son message.",pairs:[["Élie","Le Dieu vivant face aux idoles"],["Isaïe","Le Messie et la consolation"],["Jérémie","L'alliance nouvelle inscrite dans le cœur"],["Amos","La justice et le droit"]],why:"Ces quatre accents traversent toute la prophétie biblique."},
+{t:"mcq",q:"Que reprochent le plus souvent les prophètes ?",opts:["L'infidélité à Dieu et l'injustice envers les pauvres","Le manque de sacrifices","L'ignorance de la loi","La faiblesse militaire"],a:0,why:"Am 5,24 : « Que le droit coule comme de l'eau. » Le culte sans justice est dénoncé comme une insulte à Dieu."}
+]},
+{title:"Psaumes et sagesse",intro:"Prier, penser, souffrir : la Bible parle de tout.",exercises:[
+{t:"mcq",q:"Quel roi est traditionnellement associé aux psaumes ?",opts:["David","Salomon","Josias","Ézéchias"],a:0,why:"Le psautier est appelé « les psaumes de David », même si plusieurs sont plus tardifs."},
+{t:"in",q:"Complétez : « L'Éternel est mon ___, je ne manquerai de rien. »",a:["berger"],hint:"Il garde le troupeau.",why:"Ps 23,1. L'image du berger dit la proximité, la conduite et la protection."},
+{t:"tf",q:"Le livre des Proverbes rassemble des maximes de sagesse.",a:true,why:"C'est une collection de sentences sur la vie quotidienne, la parole, le travail, l'amitié."},
+{t:"match",q:"Associez chaque livre à son genre.",pairs:[["Psaumes","Prière et louange"],["Proverbes","Maximes de sagesse"],["Job","La souffrance du juste"],["Qohélet","Le sens de la vie et sa vanité"]],why:"La Bible ne parle pas d'une seule voix : elle accueille la louange, la sagesse, la révolte et le doute."},
+{t:"mcq",q:"Combien de psaumes compte le psautier ?",opts:["Cent cinquante","Cent","Deux cents","Soixante-dix"],a:0,why:"Le psautier est divisé en cinq livres, comme la Loi. Le Ps 150 est le dernier : « Tout ce qui respire loue l'Éternel ! »"}
+]}]}]});
+window.COURSES=window.COURSES||[];
+window.COURSES.push({
+id:"jesus",title:"La vie de Jésus",subtitle:"De la crèche à l'Ascension",icon:"🕊️",hue:"linear-gradient(140deg,#DFE9DF,#C3D6C4)",
+desc:"Suivre Jésus dans les évangiles : ses paroles, ses gestes, sa Pâque.",
+units:[
+{title:"L'enfance",lessons:[
+{title:"L'Annonciation",intro:"Une jeune fille de Nazareth dit oui à Dieu.",exercises:[
+{t:"mcq",q:"Qui annonce à Marie la naissance de Jésus ?",opts:["L'ange Gabriel","L'ange Michel","Le prophète Élie","Son cousin Zacharie"],a:0,why:"Lc 1,26-38. Gabriel signifie « force de Dieu ». Il annonce aussi la naissance de Jean-Baptiste."},
+{t:"in",q:"Dans quelle ville Jésus naît-il ?",a:["Bethléem","Bethleem"],hint:"La ville de David.",why:"Lc 2,4-7. Le recensement conduit Joseph et Marie à Bethléem, la cité de David."},
+{t:"tf",q:"Marie donne son consentement libre à l'annonce de l'ange.",a:true,why:"« Qu'il me soit fait selon ta parole. » Le oui de Marie est le modèle de la foi."},
+{t:"order",q:"Remettez dans l'ordre le récit de Noël (Lc 2).",a:["L'ange Gabriel apparaît à Marie","Marie accepte la parole de Dieu","Joseph et Marie montent à Bethléem","Jésus naît et est couché dans une crèche"],why:"Luc enracine la naissance dans l'histoire : un recensement, un voyage, une ville précise."},
+{t:"mcq",q:"Que signifie le nom « Emmanuel » ?",opts:["Dieu avec nous","Dieu est fidèle","Prince de la paix","Lumière du monde"],a:0,why:"Mt 1,23, citant Isaïe 7,14. Le nom résume toute l'incarnation : Dieu vient habiter parmi nous."}
+]},
+{title:"Baptême et tentations",intro:"Jésus entre dans sa mission publique.",exercises:[
+{t:"mcq",q:"Qui baptise Jésus ?",opts:["Jean-Baptiste","Pierre","André","Zacharie"],a:0,why:"Mt 3,13-17. Jean baptise dans le Jourdain pour préparer le peuple ; Jésus vient se joindre aux pécheurs."},
+{t:"in",q:"Dans quel fleuve Jésus est-il baptisé ?",a:["Jourdain","le Jourdain"],hint:"Il sépare la Palestine et le pays de Moab.",why:"Le Jourdain est le fleuve de l'entrée en Terre promise : Jésus y inaugure un nouveau passage."},
+{t:"tf",q:"Jésus a été tenté au désert.",a:true,why:"Mt 4,1-11 ; Lc 4,1-13. Trois tentations : le pain, le pouvoir, le miracle spectaculaire."},
+{t:"mcq",q:"Combien de jours Jésus jeûne-t-il au désert ?",opts:["Quarante","Sept","Trente","Cinquante"],a:0,why:"Quarante jours rappellent les quarante ans du désert et les quarante jours de Moïse au Sinaï."},
+{t:"order",q:"Remettez dans l'ordre le récit de la tentation.",a:["Jésus a faim après quarante jours","Le tentateur lui propose de changer les pierres en pain","Jésus répond par l'Écriture","Le tentateur s'éloigne"],why:"Jésus répond par trois citations du Deutéronome : il traverse l'épreuve du peuple, mais sans tomber."}
+]},
+{title:"Les Béatitudes",intro:"Le programme du Royaume, à l'envers des habitudes.",exercises:[
+{t:"mcq",q:"Où Jésus prononce-t-il les Béatitudes ?",opts:["Sur la montagne","Dans le Temple","Au bord du lac","À Nazareth"],a:0,why:"Mt 5,1. Le « sermon sur la montagne » reprend la scène du Sinaï : Jésus enseigne avec autorité."},
+{t:"in",q:"Complétez : « Heureux les ___ de cœur, car ils verront Dieu. »",a:["purs"],hint:"Ceux qui n'ont pas le cœur double.",why:"Mt 5,8. La pureté du cœur est la simplicité du regard, qui cherche Dieu sans arrière-pensée."},
+{t:"tf",q:"Les Béatitudes promettent le bonheur aux puissants.",a:false,why:"Elles le promettent aux pauvres, aux affligés, aux doux, aux miséricordieux : à ceux que le monde ne compte pas."},
+{t:"match",q:"Associez chaque Béatitude à sa promesse (Mt 5).",pairs:[["Heureux les pauvres en esprit","Le royaume des cieux est à eux"],["Heureux les affligés","Ils seront consolés"],["Heureux les miséricordieux","Ils obtiendront miséricorde"],["Heureux les artisans de paix","Ils seront appelés fils de Dieu"]],why:"Chaque béatitude est une promesse au présent et au futur : le Royaume commence déjà."},
+{t:"mcq",q:"Combien de Béatitudes Matthieu énumère-t-il avant le verset sur la persécution ?",opts:["Huit","Trois","Douze","Dix"],a:0,why:"Mt 5,3-10. Le verset 11 ajoute la béatitude des persécutés, d'où les listes à neuf selon les traditions."}
+]},
+{title:"Miracles et paraboles",intro:"Des signes et des histoires qui ouvrent les yeux.",exercises:[
+{t:"mcq",q:"Quel est le premier miracle de Jésus dans l'évangile de Jean ?",opts:["L'eau changée en vin à Cana","La guérison d'un aveugle","La marche sur l'eau","La résurrection de Lazare"],a:0,why:"Jn 2,1-11. Jean appelle les miracles des « signes » : ils révèlent qui est Jésus."},
+{t:"tf",q:"Une parabole est une histoire qui transmet un enseignement.",a:true,why:"Elle part du quotidien, puis retourne la situation pour faire réfléchir. Jésus en tire souvent une question."},
+{t:"match",q:"Associez chaque parabole à son sens.",pairs:[["Le bon Samaritain","Aimer sans condition de frontière"],["Le fils prodigue","Le pardon du père qui attend"],["Le semeur","La Parole qui germe selon le cœur"],["Les talents","Faire fructifier ce qui est confié"]],why:"Les paraboles ne donnent pas une morale abstraite : elles montrent Dieu en acte."},
+{t:"in",q:"Quel miracle Jésus fait-il avec cinq pains et deux poissons ?",a:["multiplication","multiplication des pains","nourrir la foule"],hint:"Un mot en -tion.",why:"Les quatre évangiles racontent ce miracle : il annonce l'eucharistie."},
+{t:"mcq",q:"Qui Jésus ressuscite-t-il après quatre jours de tombeau ?",opts:["Lazare","Jaïre","Naïm","Zachée"],a:0,why:"Jn 11. « Je suis la résurrection et la vie. » Ce signe décide de sa condamnation."}
+]},
+{title:"La Cène et la Passion",intro:"Le don total, jusqu'au bout.",exercises:[
+{t:"mcq",q:"Que fait Jésus pendant la dernière Cène ?",opts:["Il partage le pain et le vin en disant : ceci est mon corps, ceci est mon sang","Il lave les pieds des apôtres seulement","Il annonce son départ sans symbole","Il bénit ses disciples et s'en va"],a:0,why:"Mt 26,26-28 ; 1 Co 11,23-25. Le repas devient le mémorial de sa mort et de sa résurrection."},
+{t:"in",q:"Quel disciple trahit Jésus ?",a:["Judas","Judas Iscariote"],hint:"Il tient la bourse du groupe.",why:"Mt 26,14-16. Trente pièces d'argent, le prix d'un esclave selon l'Exode."},
+{t:"tf",q:"Jésus est condamné à mort par le gouverneur romain Pilate.",a:true,why:"Les évangiles montrent un procès religieux et un procès romain ; la croix est une peine romaine."},
+{t:"order",q:"Remettez dans l'ordre les heures de la Passion.",a:["L'entrée à Jérusalem","La dernière Cène","L'agonie à Gethsémané","La crucifixion","La mise au tombeau"],why:"De la fête des Rameaux au vendredi saint : une semaine qui change l'histoire."},
+{t:"mcq",q:"Quel jour les chrétiens célèbrent-ils la résurrection ?",opts:["Le dimanche, premier jour de la semaine","Le samedi","Le vendredi","Le jeudi"],a:0,why:"Les évangiles situent la découverte du tombeau vide au premier jour de la semaine, d'où le dimanche."}
+]},
+{title:"Pâques et l'Ascension",intro:"Le tombeau vide, les apparitions, l'envoi.",exercises:[
+{t:"mcq",q:"Combien de jours Jésus apparaît-il avant son Ascension ?",opts:["Quarante","Trois","Sept","Cinquante"],a:0,why:"Ac 1,3 : « pendant quarante jours ». Le chiffre rappelle les quarante jours du désert."},
+{t:"tf",q:"L'Ascension signifie que Jésus est désormais absent.",a:false,why:"Il est présent autrement : par son Esprit, dans sa Parole et dans les sacrements. « Je suis avec vous tous les jours » (Mt 28,20)."},
+{t:"in",q:"De quelle montagne Jésus monte-t-il au ciel ?",a:["mont des Oliviers","des Oliviers","Oliviers"],hint:"Le lieu de son agonie, face au Temple.",why:"Ac 1,12 : « la montagne appelée des oliviers », à une distance de sabbat de Jérusalem."},
+{t:"match",q:"Associez chaque apparition à son lieu ou son signe.",pairs:[["Marie-Madeleine","Dans le jardin, près du tombeau"],["Thomas","Les plaies montrées"],["Les disciples d'Emmaüs","La fraction du pain"],["Pierre","Au bord du lac, un repas de poisson"]],why:"Les apparitions ne sont pas des visions privées : elles fondent la mission et la foi de l'Église."},
+{t:"mcq",q:"Que promet Jésus avant de monter au ciel ?",opts:["L'Esprit Saint","Un royaume terrestre","La fin des épreuves","Un temple nouveau"],a:0,why:"Ac 1,8 : « Vous recevrez la puissance de l'Esprit Saint. » L'Ascension prépare la Pentecôte."}
+]}]}]});
+
+window.COURSES.push({
+id:"eglise",title:"L'Église",subtitle:"Communauté, sacrements, année liturgique",icon:"⛪",hue:"linear-gradient(140deg,#E7E1EA,#CFC3D6)",
+desc:"Comment la foi se transmet, se célèbre et se vit ensemble.",
+units:[
+{title:"La communauté",lessons:[
+{title:"Pentecôte et naissance de l'Église",intro:"L'Esprit transforme des peureux en témoins.",exercises:[
+{t:"mcq",q:"Quel jour l'Église est-elle née ?",opts:["La Pentecôte","Noël","Pâques","Le baptême de Jésus"],a:0,why:"Ac 2. Les apôtres reçoivent l'Esprit et annoncent le Christ : trois mille personnes sont baptisées."},
+{t:"in",q:"Combien d'apôtres Jésus a-t-il choisis ?",a:["douze","12"],hint:"Le nombre des tribus d'Israël.",why:"Le chiffre douze dit le peuple nouveau : les douze tribus rassemblées autour des douze apôtres."},
+{t:"tf",q:"À la Pentecôte, chacun entend les apôtres dans sa propre langue.",a:true,why:"Ac 2,6-11. Babel est comme renversé : la diversité des langues devient un moyen de communion."},
+{t:"mcq",q:"Qui prononce le premier discours de la Pentecôte ?",opts:["Pierre","Jean","Jacques","Paul"],a:0,why:"Ac 2,14-41. Pierre, qui avait renié Jésus, devient le premier témoin public de la résurrection."},
+{t:"order",q:"Remettez dans l'ordre les événements de la Pentecôte.",a:["Jésus monte au ciel","Les disciples prient au Cénacle avec Marie","Un bruit comme un vent violent remplit la maison","Des langues de feu se partagent","Pierre prêche et trois mille personnes sont baptisées"],why:"Ac 1-2. La prière précède la mission : l'Église naît dans l'attente et la louange."}
+]},
+{title:"Le baptême",intro:"Entrer dans la vie nouvelle.",exercises:[
+{t:"mcq",q:"Que signifie le baptême ?",opts:["Mourir au péché et naître à la vie nouvelle","Devenir membre d'une association","Recevoir un nom de famille","Promettre de ne jamais pécher"],a:0,why:"Rm 6,3-4. L'immersion dit l'ensevelissement avec le Christ, la sortie de l'eau dit la résurrection."},
+{t:"in",q:"Quel est l'élément matériel du baptême ?",a:["eau","l'eau"],hint:"On y plonge ou on y verse.",why:"L'eau lave et donne la vie : c'est le signe le plus ancien du baptême chrétien."},
+{t:"tf",q:"Dans la plupart des Églises, le baptême n'est donné qu'une seule fois.",a:true,why:"Le Credo dit « je confesse un seul baptême ». Il imprime une appartenance définitive au Christ."},
+{t:"match",q:"Associez les signes du baptême à leur sens.",pairs:[["L'eau","Lavage et vie nouvelle"],["L'onction d'huile","La force de l'Esprit"],["La lumière","La foi qui éclaire"],["Le vêtement blanc","La dignité de fils de Dieu"]],why:"Le rituel parle par les sens : chaque geste dit une réalité invisible."},
+{t:"mcq",q:"Au nom de qui le baptême est-il donné ?",opts:["Du Père, du Fils et de l'Esprit Saint","Du Père seulement","De Jésus seulement","De l'Église"],a:0,why:"Mt 28,19. La formule trinitaire est attestée dès les premiers siècles."}
+]},
+{title:"La Cène et l'eucharistie",intro:"Le repas où le Christ se donne.",exercises:[
+{t:"mcq",q:"Que commémore la Cène ?",opts:["Le dernier repas de Jésus avec ses disciples","Son baptême","Sa naissance","Son ascension"],a:0,why:"La Cène est le repas d'adieu, la veille de sa mort : il en fait le mémorial de sa Pâque."},
+{t:"tf",q:"Les chrétiens sont divisés sur la manière de comprendre la présence du Christ dans la Cène.",a:true,why:"Catholiques et orthodoxes parlent de présence réelle et de transsubstantiation ; luthériens de présence dans, avec et sous le pain ; réformés de présence spirituelle. Tous célèbrent le même repas."},
+{t:"in",q:"Complétez : « Faites ceci en ___ de moi. »",a:["mémoire"],hint:"Un mot proche de « souvenir ».",why:"Lc 22,19 ; 1 Co 11,24. « Mémorial » ne veut pas dire souvenir vague, mais rendre présent l'acte sauveur."},
+{t:"match",q:"Associez les éléments de la célébration.",pairs:[["Le pain","Le corps du Christ"],["Le vin","Le sang de l'alliance"],["La fraction du pain","Le partage entre les baptisés"],["L'assemblée","Le corps du Christ rassemblé"]],why:"La communion dit deux choses : le Christ se donne, et nous devenons un seul corps."},
+{t:"mcq",q:"Combien de sacrements reconnaissent les Églises catholique et orthodoxe ?",opts:["Sept","Deux","Trois","Douze"],a:0,why:"Baptême, confirmation, eucharistie, réconciliation, onction des malades, ordre, mariage. Les Églises issues de la Réforme en reconnaissent deux, baptême et Cène, comme sacrements institués par le Christ."}
+]},
+{title:"Une Église, des familles",intro:"L'unité n'est pas l'uniformité.",exercises:[
+{t:"mcq",q:"Quelles sont les quatre notes de l'Église dans le Credo ?",opts:["Une, sainte, catholique et apostolique","Une, belle, ancienne et romaine","Sainte, pauvre, missionnaire et libre","Apostolique, romaine, grecque et réformée"],a:0,why:"Le Symbole de Nicée-Constantinople confesse l'Église « une, sainte, catholique et apostolique »."},
+{t:"tf",q:"Dans le Credo, « catholique » veut dire « romain ».",a:false,why:"Le mot signifie universel. L'Église catholique romaine est une partie de cette catholicité, pas sa définition."},
+{t:"match",q:"Associez chaque ministère à sa fonction principale.",pairs:[["L'évêque","Successeur des apôtres, il veille sur l'Église locale"],["Le prêtre","Il préside la célébration"],["Le diacre","Il est ordonné pour le service"],["Le laïc","Il porte la mission dans le monde"]],why:"Les ministères sont divers, mais ordonnés au même corps."},
+{t:"in",q:"Quel mot désigne l'assemblée des chrétiens ?",a:["Église","église"],hint:"Le mot vient du grec ekklesia.",why:"Le mot est plus ancien que les bâtiments : il désigne d'abord les baptisés convoqués par Dieu."},
+{t:"mcq",q:"Qu'est-ce que l'œcuménisme ?",opts:["La recherche de l'unité entre les chrétiens séparés","Le dialogue avec les autres religions","L'étude des religions","L'évangélisation des villes"],a:0,why:"Le mot vient du grec oikoumene, la terre habitée. Le dialogue avec les autres religions porte un autre nom : interreligieux."}
+]},
+{title:"L'année liturgique",intro:"Le temps devient une catéchèse.",exercises:[
+{t:"mcq",q:"Quel est le temps liturgique avant Noël ?",opts:["L'Avent","Le Carême","Le temps pascal","Le temps ordinaire"],a:0,why:"Avent vient de adventus, « venue ». Quatre semaines pendant lesquelles on attend Noël et la venue finale du Christ."},
+{t:"in",q:"Combien de jours dure le Carême jusqu'à Pâques ?",a:["quarante","40"],hint:"Le chiffre du désert.",why:"Quarante jours, du mercredi des Cendres à Pâques, en souvenir des quarante jours du Christ au désert."},
+{t:"tf",q:"Pâques ne tombe pas à date fixe dans le calendrier civil.",a:true,why:"Pâques suit le calendrier lunaire : le premier dimanche après la première pleine lune de printemps."},
+{t:"order",q:"Remettez les temps de l'année dans l'ordre.",a:["L'Avent","Noël","Le Carême","Pâques","La Pentecôte"],why:"L'année liturgique fait vivre le mystère du Christ, semaine après semaine."},
+{t:"match",q:"Associez les couleurs liturgiques à leur sens.",pairs:[["Violet","Attente et conversion"],["Blanc","Fête et joie"],["Vert","Temps ordinaire et croissance"],["Rouge","Passion, sang et Esprit"]],why:"Les couleurs ne décorent pas : elles enseignent l'état du peuple de Dieu en ce temps-là."}
+]},
+{title:"Les saints et la communion",intro:"Une même famille, par-delà la mort.",exercises:[
+{t:"mcq",q:"Qu'est-ce qu'un saint ?",opts:["Un chrétien dont la vie est transformée par Dieu","Une personne qui fait des miracles","Un membre du clergé","Une statue dans une église"],a:0,why:"Saint veut dire « mis à part pour Dieu ». Tous les baptisés sont appelés à la sainteté ; l'Église en reconnaît certains comme modèles."},
+{t:"tf",q:"Les chrétiens prient les saints comme on prie Dieu.",a:false,why:"On demande leur intercession : leur prière pour nous. Catholiques et orthodoxes la pratiquent ; les Églises de la Réforme la refusent, mais toutes confessent la communion des saints."},
+{t:"in",q:"Quelle fête célèbre tous les saints, le 1er novembre ?",a:["Toussaint","la Toussaint"],hint:"Un mot qui contient « tous ».",why:"La Toussaint honore tous les saints, connus ou inconnus."},
+{t:"mcq",q:"Que signifie « la communion des saints » ?",opts:["La solidarité entre tous les chrétiens, vivants et morts","Le partage des biens entre les saints","Une réunion de prière","La distribution de la communion"],a:0,why:"Tous les membres du Christ sont liés : la prière des uns porte les autres."},
+{t:"match",q:"Associez chaque saint à ce qu'il a vécu.",pairs:[["François d'Assise","La pauvreté et la louange de la création"],["Thérèse de Lisieux","La « petite voie » du quotidien"],["Augustin","Une conversion tardive"],["Jean-Baptiste","Préparer le chemin du Christ"]],why:"Les saints ne sont pas des copies : chacun a suivi l'Évangile avec sa propre histoire."}
+]}]}]});
+window.COURSES=window.COURSES||[];
+window.COURSES.push({
+id:"priere",title:"La prière",subtitle:"Parler à Dieu, simplement",icon:"🕯️",hue:"linear-gradient(140deg,#F2E6D4,#DCC7A8)",
+desc:"Prier ne s'improvise pas tout à fait : cela s'apprend, comme on apprend à parler.",
+units:[
+{title:"Les bases",lessons:[
+{title:"Pourquoi prier",intro:"La prière n'est pas un exercice de style.",exercises:[
+{t:"mcq",q:"Qu'est-ce que la prière ?",opts:["Une relation vivante avec Dieu","Une récitation obligatoire","Une technique de relaxation","Un discours pour les autres"],a:0,why:"La prière est une rencontre : on parle, on écoute, on se tait. Les mots ne sont que la surface."},
+{t:"tf",q:"Il faut des mots savants pour bien prier.",a:false,why:"Jésus nous laisse une prière très simple, le Notre Père. Une phrase vraie vaut mieux qu'un discours."},
+{t:"in",q:"Qui demande à Jésus : « Seigneur, enseigne-nous à prier » ?",a:["les disciples","disciples","ses disciples"],hint:"Ceux qui le suivent.",why:"Lc 11,1. La demande des disciples est aussi la nôtre : prier s'apprend."},
+{t:"match",q:"Associez chaque forme de prière à son mouvement.",pairs:[["Louange","Dire la grandeur de Dieu"],["Action de grâce","Remercier pour un don reçu"],["Demande","Présenter un besoin"],["Intercession","Prier pour quelqu'un d'autre"]],why:"Ces quatre formes traversent les psaumes et la liturgie."},
+{t:"mcq",q:"Où Jésus se retirait-il pour prier ?",opts:["À l'écart, souvent la nuit","Dans le Temple uniquement","Sur la place publique","Chez les prêtres"],a:0,why:"Lc 5,16 : « Il se retirait dans les déserts et priait. » La solitude n'est pas une fuite, c'est une disponibilité."}
+]},
+{title:"Le Notre Père",intro:"La prière que Jésus a enseignée.",exercises:[
+{t:"order",q:"Remettez dans l'ordre le début du Notre Père.",a:["Notre Père qui es aux cieux","Que ton nom soit sanctifié","Que ton règne vienne","Que ta volonté soit faite sur la terre comme au ciel"],why:"Les trois premières demandes concernent Dieu ; les suivantes, nous."},
+{t:"in",q:"Combien de demandes contient le Notre Père ?",a:["sept","7"],hint:"Trois pour Dieu, quatre pour nous.",why:"Trois demandes tournées vers Dieu, quatre vers nos besoins : pain, pardon, épreuve, délivrance."},
+{t:"match",q:"Associez chaque demande à son sens.",pairs:[["Notre pain de ce jour","Les besoins du corps et du quotidien"],["Pardonne-nous nos offenses","Le pardon reçu et donné"],["Ne nous laisse pas entrer en tentation","La vigilance dans l'épreuve"],["Délivre-nous du mal","La libération du Malin"]],why:"Le Notre Père couvre tout : la gloire de Dieu et le plus concret de nos vies."},
+{t:"mcq",q:"Que signifie l'araméen « Abba » ?",opts:["Papa, Père","Seigneur","Maître","Roi"],a:0,why:"Jésus emploie ce mot de la vie familiale. Il autorise une proximité que l'on n'osait pas imaginer avec Dieu."},
+{t:"tf",q:"Le Notre Père est commun à toutes les confessions chrétiennes.",a:true,why:"Catholiques, orthodoxes et protestants le prient, chacun selon sa traduction. C'est le cœur de la prière chrétienne."}
+]},
+{title:"Les psaumes",intro:"Cent cinquante prières qui n'ont pas peur de tout dire.",exercises:[
+{t:"mcq",q:"Combien de psaumes compte le psautier ?",opts:["Cent cinquante","Cent","Deux cents","Soixante-dix"],a:0,why:"Le psautier est le livre de prière de la Bible, divisé en cinq parties."},
+{t:"in",q:"Quel psaume commence par « L'Éternel est mon berger » ?",a:["23","le 23","psaume 23"],hint:"Un nombre à deux chiffres.",why:"Ps 23. C'est le psaume de la confiance, lu aux malades et aux mourants."},
+{t:"tf",q:"Les psaumes expriment aussi la colère, la plainte et le doute.",a:true,why:"Ils ne sont pas édifiants à tout prix : ils disent la vie devant Dieu, y compris ce qui est dur. C'est une école de vérité."},
+{t:"match",q:"Associez chaque psaume à son thème.",pairs:[["Psaume 23","La confiance du berger"],["Psaume 51","Le pardon et la contrition"],["Psaume 150","La louange de toute la création"],["Psaume 137","L'exil et les larmes de Sion"]],why:"Ces quatre psaumes donnent le ton de tout le psautier : confiance, repentance, louange, plainte."},
+{t:"mcq",q:"Qui prie les psaumes chaque jour dans l'Église ?",opts:["Les moines et les prêtres, dans la liturgie des heures","Seulement le pape","Seulement les enfants","Personne, ils ne sont plus utilisés"],a:0,why:"La liturgie des heures répartit les psaumes sur quatre semaines. Les laïcs peuvent s'y joindre."}
+]},
+{title:"Prier au quotidien",intro:"Cinq minutes tenues valent mieux qu'une heure rêvée.",exercises:[
+{t:"mcq",q:"Quel est le meilleur moment pour prier ?",opts:["Un moment régulier que l'on tient","Le dimanche seulement","Quand on se sent inspiré","La nuit uniquement"],a:0,why:"La régularité crée l'habitude et l'habitude creuse la profondeur. Mieux vaut peu, mais fidèlement."},
+{t:"in",q:"Comment appelle-t-on la lecture priante de l'Écriture ?",a:["lectio divina","la lectio divina"],hint:"Deux mots latins.",why:"Lire, méditer, prier, contempler : quatre étapes pour laisser la Parole nous habiter."},
+{t:"tf",q:"Le silence peut être une forme de prière.",a:true,why:"« Dieu parle dans le silence », disait Élie au mont Horeb (1 R 19). Se taire, c'est se rendre disponible."},
+{t:"match",q:"Associez chaque prière à son moment.",pairs:[["Prières du matin","Offrir la journée"],["Prières du soir","Relire sa journée et remercier"],["Bénédicité","Avant le repas"],["Angélus","Trois fois par jour, au son de la cloche"]],why:"La journée chrétienne est ponctuée de rappels : le temps n'est pas neutre."},
+{t:"mcq",q:"Que faire quand on n'a pas envie de prier ?",opts:["Prier brièvement quand même : la fidélité compte plus que le sentiment","Attendre l'envie","Forcer pendant une heure","Abandonner la prière"],a:0,why:"La prière est une relation, pas une performance. Les saints connaissent aussi la sécheresse."}
+]},
+{title:"Jeûne, aumône, charité",intro:"Trois gestes qui libèrent.",exercises:[
+{t:"mcq",q:"Quels sont les trois piliers du Carême ?",opts:["Prière, jeûne et aumône","Travail, repos et sport","Lecture, chant et silence","Messe, confession et pèlerinage"],a:0,why:"Mt 6,1-18. Jésus y met en garde contre la mise en scène : ces actes se font devant Dieu, pas pour être vus."},
+{t:"tf",q:"Le jeûne consiste seulement à ne pas manger.",a:false,why:"Jeûner, c'est se priver pour se rendre disponible : de nourriture, d'écrans, de confort, de bruit. Le but est la liberté intérieure."},
+{t:"in",q:"Quel jour commence le Carême ?",a:["mercredi des cendres","mercredi des Cendres","les cendres"],hint:"Un mercredi où l'on reçoit un peu de cendre.",why:"Le mercredi des Cendres ouvre quarante jours de conversion avant Pâques."},
+{t:"match",q:"Associez chaque geste à son but.",pairs:[["Le jeûne","Se libérer du superflu"],["L'aumône","Partager et faire justice"],["La prière","Se tourner vers Dieu"],["La miséricorde","Pardonner et réconcilier"]],why:"Ces gestes se tiennent ensemble : sans les autres, chacun peut devenir une coquille vide."},
+{t:"mcq",q:"Pourquoi jeûner ?",opts:["Pour libérer le cœur et se rendre disponible à Dieu et aux autres","Pour perdre du poids","Pour mériter le salut","Par obligation légale"],a:0,why:"Le jeûne n'achète rien : il ouvre un espace. Ce qui manque à la table peut nourrir une relation."}
+]}]}]});
+
+window.COURSES.push({
+id:"vie",title:"Vivre en chrétien",subtitle:"L'Évangile dans les jours ordinaires",icon:"🌿",hue:"linear-gradient(140deg,#E0EBDF,#C6DAC8)",
+desc:"Aimer, pardonner, travailler, partager : la foi se vérifie dans la vie réelle.",
+units:[
+{title:"L'amour",lessons:[
+{title:"Aimer Dieu et son prochain",intro:"Le double commandement.",exercises:[
+{t:"mcq",q:"Quel est le plus grand commandement ?",opts:["Aimer Dieu de tout son cœur, de toute son âme et de toute sa pensée","Ne pas tuer","Pri uniquement","Jeûner souvent"],a:0,why:"Mt 22,37, citant Dt 6,5. Jésus ajoute aussitôt le second, qui lui est semblable."},
+{t:"tf",q:"Aimer son prochain comme soi-même, c'est le second commandement.",a:true,why:"Mt 22,39. S'aimer soi-même n'est pas de l'égoïsme : c'est la mesure juste pour aimer l'autre."},
+{t:"in",q:"Dans la parabole de Jésus, qui s'arrête pour secourir le blessé ?",a:["le samaritain","un samaritain","samaritain"],hint:"Un habitant de Samarie.",why:"Lc 10,30-37. Jésus retourne la question : ce n'est pas « qui est mon prochain ? » mais « de qui suis-je le prochain ? »"},
+{t:"multi",q:"Quels gestes sont des œuvres de miséricorde corporelle ?",opts:["Nourrir ceux qui ont faim","Visiter les malades","Prier pour les défunts","Donner à boire à ceux qui ont soif"],a:[0,1,3],why:"Prier pour les défunts est une œuvre de miséricorde spirituelle. Les sept œuvres corporelles touchent le corps et les conditions de vie."},
+{t:"mcq",q:"Comment reconnaît-on un chrétien ?",opts:["À l'amour qu'il porte","À ses diplômes","À ses pratiques visibles","À son argent"],a:0,why:"Jn 13,35 : « À ceci tous connaîtront que vous êtes mes disciples, si vous avez de l'amour les uns pour les autres. »"}
+]},
+{title:"Les œuvres de miséricorde",intro:"La charité a des mains.",exercises:[
+{t:"mcq",q:"Combien d'œuvres de miséricorde corporelles la tradition en compte-t-elle ?",opts:["Sept","Trois","Dix","Douze"],a:0,why:"Nourrir, donner à boire, vêtir, accueillir, visiter les malades, visiter les prisonniers, ensevelir les morts. Elles sont tirées de Mt 25."},
+{t:"in",q:"Complétez : « J'ai eu faim, et vous m'avez donné à ___ »",a:["manger"],hint:"Le verbe qui suit « donner à ».",why:"Mt 25,35. Jésus s'identifie lui-même aux plus petits."},
+{t:"match",q:"Corporelle ou spirituelle ?",pairs:[["Nourrir les affamés","Œuvre corporelle"],["Conseiller celui qui doute","Œuvre spirituelle"],["Vêtir ceux qui sont nus","Œuvre corporelle"],["Pardonner les offenses","Œuvre spirituelle"]],why:"Les deux séries se complètent : l'homme n'est pas que corps, ni que esprit."},
+{t:"tf",q:"Visiter les prisonniers fait partie des œuvres de miséricorde.",a:true,why:"Mt 25,36. Cela ne veut pas dire approuver le mal, mais ne jamais abandonner une personne."},
+{t:"mcq",q:"À qui Jésus s'identifie-t-il dans le jugement dernier ?",opts:["Aux plus petits, aux malades, aux étrangers","Aux puissants","Aux savants","Aux prêtres"],a:0,why:"« Ce que vous avez fait à l'un de ces plus petits, c'est à moi que vous l'avez fait » (Mt 25,40)."}
+]},
+{title:"Le pardon",intro:"Le seul chemin qui libère vraiment.",exercises:[
+{t:"mcq",q:"Combien de fois Jésus dit-il de pardonner ?",opts:["Soixante-dix fois sept fois","Trois fois","Une fois","Jamais sans excuse"],a:0,why:"Mt 18,22. Le chiffre signifie « sans compter ». Il ne s'agit pas d'un calcul, mais d'une disposition."},
+{t:"in",q:"Complétez : « Pardonne-nous nos offenses, comme nous pardonnons à ceux qui nous ont ___ »",a:["offensés","offenses"],hint:"Le même mot que « offenses ».",why:"Mt 6,12. La demande est redoutable : nous demandons d'être pardonnés à la mesure de notre propre pardon."},
+{t:"tf",q:"Pardonner signifie oublier et excuser.",a:false,why:"Pardonner n'est pas nier le mal ni s'exposer à nouveau. C'est renoncer à la vengeance et remettre la dette, parfois sans oubli."},
+{t:"match",q:"Associez chaque étape du pardon à ce qu'elle implique.",pairs:[["Reconnaître","Nommer le mal subi ou commis"],["Demander pardon","Sans se justifier ni négocier"],["Réparer","Autant que possible"],["Pardonner","Renoncer à la vengeance"]],why:"Le pardon n'excuse pas : il libère. La justice et la vérité en sont les conditions."},
+{t:"mcq",q:"Quel sacrement célèbre le pardon des péchés ?",opts:["La réconciliation, appelée aussi confession","Le baptême seulement","L'eucharistie seulement","L'onction des malades"],a:0,why:"Catholiques et orthodoxes conheissent ce sacrement ; les Églises de la Réforme pratiquent la confession à Dieu et l'absolution communautaire."}
+]},
+{title:"Famille, travail, repos",intro:"La sainteté au milieu des horaires.",exercises:[
+{t:"mcq",q:"Que demande le quatrième commandement ?",opts:["Honorer son père et sa mère","Aimer son pays","Travailler six jours","Jeûner le vendredi"],a:0,why:"Ex 20,12. Il ouvre la seconde table de la Loi : après Dieu, la famille et la transmission de la vie."},
+{t:"tf",q:"Le dimanche est un jour de repos et de culte.",a:true,why:"Il prolonge le sabbat et célèbre la résurrection. Le repos est un droit et un acte de confiance."},
+{t:"in",q:"Quel jour Dieu se repose-t-il dans le récit de la création ?",a:["septième","le septième","7"],hint:"Après six jours.",why:"Gn 2,2. Le repos de Dieu n'est pas de la fatigue : c'est la contemplation de son œuvre, offerte à l'homme."},
+{t:"match",q:"Associez chaque réalité à sa valeur chrétienne.",pairs:[["Le travail","Collaborer à la création et servir"],["Le repos","Reconnaître que tout ne dépend pas de nous"],["La famille","Première école d'amour et de transmission"],["L'hospitalité","Accueillir le Christ dans l'étranger"]],why:"Rien de la vie ordinaire n'est étranger à l'Évangile."},
+{t:"mcq",q:"Comment le travail peut-il devenir une prière ?",opts:["En étant offert et fait avec soin","En étant le plus rentable possible","En étant caché","En étant réservé aux chrétiens"],a:0,why:"Le travail bien fait est une forme de charité : il sert des personnes concrètes."}
+]},
+{title:"Argent et générosité",intro:"Un serviteur exigeant ou un maître ?",exercises:[
+{t:"mcq",q:"Que dit Jésus de l'argent ?",opts:["On ne peut servir Dieu et Mammon","L'argent est toujours mauvais","Il faut être riche pour aider","L'argent n'a aucune importance"],a:0,why:"Mt 6,24. Mammon désigne l'argent devenu idole. Ce n'est pas la richesse en soi qui est condamnée, mais le cœur qui s'y attache."},
+{t:"in",q:"Quel mot araméen désigne l'argent comme idole dans l'Évangile ?",a:["Mammon","mammon"],hint:"Deux syllabes.",why:"Mt 6,24 ; Lc 16,13. Le mot est devenu le symbole de toute richesse divinisée."},
+{t:"tf",q:"L'esprit de pauvreté évangélique concerne tous les chrétiens.",a:true,why:"« Heureux les pauvres en esprit. » Il ne s'agit pas de tout vendre, mais de ne pas laisser l'avoir décider de notre valeur."},
+{t:"match",q:"Associez chaque pratique à son sens.",pairs:[["La dîme","Donner une part régulière"],["L'aumône","Secourir le pauvre"],["Le partage","Mettre en commun"],["La sobriété","Consommer moins pour donner plus"]],why:"La générosité se mesure à la liberté du cœur, pas au montant."},
+{t:"mcq",q:"Quel est le principal risque de la richesse ?",opts:["Elle enferme le cœur et donne l'illusion de suffire","Elle rend malade","Elle empêche de travailler","Elle attire les ennuis"],a:0,why:"Mc 10,25. Le jeune homme riche s'en va triste : il possédait beaucoup, mais c'est sa richesse qui le possédait."}
+]},
+{title:"Témoigner et servir",intro:"Annoncer par la vie, avant les mots.",exercises:[
+{t:"mcq",q:"Que demande Jésus à ses disciples avant de monter au ciel ?",opts:["Allez, faites de toutes les nations des disciples","Restez à Jérusalem","Attendez son retour sans rien faire","Écrivez tout ce qu'il a dit"],a:0,why:"Mt 28,19. La mission est un envoi, pas une initiative personnelle."},
+{t:"in",q:"Quel mot signifie « bonne nouvelle » ?",a:["évangile","evangile"],hint:"Le nom des quatre premiers livres du Nouveau Testament.",why:"Du grec euangelion. L'Évangile n'est pas d'abord un livre, mais une nouvelle : Dieu a visité son peuple."},
+{t:"tf",q:"Témoigner demande d'abord de vivre ce que l'on annonce.",a:true,why:"« Que votre lumière brille devant les hommes » (Mt 5,16). Le témoignage crédible est une vie cohérente."},
+{t:"match",q:"Associez chaque mot grec à sa mission.",pairs:[["Diaconie","Le service des pauvres"],["Liturgie","La prière publique de l'Église"],["Catéchèse","La transmission de la foi"],["Mission","L'annonce aux non-chrétiens"]],why:"Ces quatre dimensions structurent la vie de l'Église depuis les origines (Ac 2,42)."},
+{t:"mcq",q:"Quel geste Jésus donne-t-il comme modèle du service ?",opts:["Laver les pieds de ses disciples","Bénir la foule","Prier au Temple","Chasser les marchands"],a:0,why:"Jn 13,14-15. Le maître prend la place de l'esclave : c'est la révolution chrétienne du pouvoir."}
+]}]}]});
+window.PRAYERS=[
+{title:"Notre Père",cat:"Prières de base",sub:"La prière enseignée par Jésus",body:[
+"Notre Père qui es aux cieux,",
+"que ton nom soit sanctifié,",
+"que ton règne vienne,",
+"que ta volonté soit faite sur la terre comme au ciel.",
+"Donne-nous aujourd'hui notre pain de ce jour.",
+"Pardonne-nous nos offenses, comme nous pardonnons aussi à ceux qui nous ont offensés.",
+"Et ne nous laisse pas entrer en tentation, mais délivre-nous du Mal.",
+"Amen."],note:"Mt 6,9-13. La traduction varie selon les confessions ; le texte est le même."},
+{title:"Je vous salue, Marie",cat:"Prières de base",sub:"Tradition catholique et orthodoxe",body:[
+"Je vous salue, Marie, pleine de grâce, le Seigneur est avec vous.",
+"Vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni.",
+"Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l'heure de notre mort.",
+"Amen."],note:"Les Églises de la Réforme ne l'incluent pas dans leur prière publique, tout en confessant la virginité de Marie et son rôle dans l'incarnation."},
+{title:"Symbole des apôtres",cat:"Credo",sub:"La foi des premiers siècles",body:[
+"Je crois en Dieu, le Père tout-puissant, créateur du ciel et de la terre.",
+"Et en Jésus-Christ, son Fils unique, notre Seigneur, qui a été conçu du Saint-Esprit, est né de la Vierge Marie, a souffert sous Ponce Pilate, a été crucifié, est mort et a été enseveli, est descendu aux enfers ; le troisième jour est ressuscité des morts, est monté aux cieux, est assis à la droite de Dieu, le Père tout-puissant, d'où il viendra juger les vivants et les morts.",
+"Je crois au Saint-Esprit, à la sainte Église catholique, à la communion des saints, à la rémission des péchés, à la résurrection de la chair et à la vie éternelle.",
+"Amen."],note:"Le plus ancien résumé de la foi chrétienne, utilisé au baptême."},
+{title:"Gloire au Père",cat:"Prières de base",sub:"Doxologie trinitaire",body:[
+"Gloire au Père, et au Fils, et au Saint-Esprit,",
+"comme il était au commencement, maintenant et toujours,",
+"et dans les siècles des siècles.",
+"Amen."],note:"Une formule très ancienne, qui conclut souvent les psaumes."},
+{title:"Prière du matin",cat:"Quotidien",sub:"Offrir sa journée",body:[
+"Seigneur, au début de cette journée, je te reçois tout ce que je suis et tout ce que j'ai.",
+"Donne-moi de voir ce qui est beau, de faire ce qui est juste, et de ne pas passer à côté de ceux que tu mettras sur ma route.",
+"Que mon travail serve à quelque chose de bon, et que ma parole apporte la paix.",
+"Amen."],note:"Une prière courte, à dire avant de consulter son téléphone."},
+{title:"Prière du soir",cat:"Quotidien",sub:"Relire sa journée",body:[
+"Seigneur, avant de dormir, je repense à cette journée.",
+"Merci pour ce qui a été bon, pour les visages rencontrés, pour les aides reçues.",
+"Pardon pour ce que j'ai manqué, pour les paroles trop rapides, pour les occasions laissées.",
+"Garde ceux que j'aime, et donne-moi de recommencer demain.",
+"Amen."],note:"L'examen de conscience du soir : merci, pardon, demain."},
+{title:"Bénédicité",cat:"Quotidien",sub:"Avant le repas",body:[
+"Seigneur, bénis ce repas et ceux qui l'ont préparé.",
+"Donne du pain à ceux qui n'en ont pas, et un cœur reconnaissant à ceux qui en ont.",
+"Amen."],note:"La tradition connaît de nombreuses formules ; celle-ci est courte et œcuménique."},
+{title:"Viens, Esprit Saint",cat:"Prières de base",sub:"Demander l'Esprit",body:[
+"Viens, Esprit Saint, remplis le cœur de tes fidèles,",
+"et allume en eux le feu de ton amour.",
+"Envoie ton Esprit, et tout sera créé,",
+"et tu renouvelleras la face de la terre.",
+"Amen."],note:"Inspirée du Ps 104,30 et de la liturgie de la Pentecôte."},
+{title:"Psaume 23",cat:"Bible",sub:"Le psaume de la confiance",body:[
+"L'Éternel est mon berger : je ne manquerai de rien.",
+"Il me fait reposer dans de verts pâturages, il me dirige près des eaux paisibles.",
+"Il restaure mon âme, il me conduit dans les sentiers de la justice, à cause de son nom.",
+"Quand je marche dans la vallée de l'ombre de la mort, je ne crains aucun mal, car tu es avec moi : ta houlette et ton bâton me rassurent.",
+"Tu dresses devant moi une table, en face de mes adversaires ; tu oins d'huile ma tête, et ma coupe déborde.",
+"Oui, le bonheur et la grâce m'accompagneront tous les jours de ma vie, et j'habiterai dans la maison de l'Éternel jusqu'à la fin de mes jours."],note:"Traduction Louis Segond 1910, dans le domaine public."},
+{title:"Acte de contrition",cat:"Pardon",sub:"Tradition catholique",body:[
+"Mon Dieu, j'ai un extrême regret de t'avoir offensé, parce que tu es infiniment bon, et que le péché te déplaît.",
+"Je prends la ferme résolution, avec le secours de ta sainte grâce, de ne plus t'offenser et de faire pénitence.",
+"Amen."],note:"Prière de contrition. Dans les Églises de la Réforme, le pardon est demandé directement à Dieu, sans formule fixe."},
+{title:"Instrument de ta paix",cat:"Paix",sub:"Attribuée à saint François",body:[
+"Seigneur, fais de moi un instrument de ta paix.",
+"Là où il y a la haine, que je mette l'amour.",
+"Là où il y a l'offense, que je mette le pardon.",
+"Là où il y a la discorde, que je mette l'union.",
+"Là où il y a l'erreur, que je mette la vérité.",
+"Là où il y a le doute, que je mette la foi.",
+"Là où il y a le désespoir, que je mette l'espérance.",
+"Là où il y a les ténèbres, que je mette la lumière.",
+"Là où il y a la tristesse, que je mette la joie."],note:"Texte du début du XXe siècle attribué à saint François d'Assise, très prié dans toutes les confessions."},
+{title:"Prière pour ceux qui souffrent",cat:"Épreuve",sub:"Quand les mots manquent",body:[
+"Seigneur, je ne comprends pas la souffrance, et je n'ai pas de réponse toute faite.",
+"Je te confie ceux qui souffrent, ceux que j'aime et ceux que personne ne voit.",
+"Donne-leur la force de tenir, un visage qui les écoute, et la certitude que tu ne les abandonnes pas.",
+"Et donne-moi de ne pas passer à côté.",
+"Amen."],note:"Une prière honnête vaut mieux qu'une explication."}
+];
+
+window.CATECHISM=[
+{q:"Qui est Dieu pour les chrétiens ?",a:"Un seul Dieu, éternel, tout-puissant, créateur, qui est Père, Fils et Esprit Saint : trois personnes, une seule nature divine. Il n'est pas une force impersonnelle mais quelqu'un qui parle, qui aime et qui se donne."},
+{q:"Comment savoir ce que Dieu a révélé ?",a:"Par l'Écriture sainte et la Tradition vivante de l'Église, résumées dans le Credo. La Bible est la parole de Dieu écrite ; l'Église la lit et la transmet depuis les apôtres."},
+{q:"Qu'est-ce que la Bible ?",a:"Une bibliothèque de livres écrits sur plus d'un millénaire : l'Ancien Testament (la Loi, les prophètes, la sagesse) et le Nouveau Testament (les évangiles, les Actes, les lettres, l'Apocalypse). Le canon compte 66 livres dans la Bible protestante, 73 dans la catholique ; les Églises orthodoxes en reçoivent davantage."},
+{q:"Qu'est-ce que l'Évangile ?",a:"Le mot signifie « bonne nouvelle ». C'est l'annonce que Dieu s'est approché en Jésus-Christ, qu'il est mort et ressuscité pour nous. Les quatre évangiles de Matthieu, Marc, Luc et Jean en sont le témoignage écrit."},
+{q:"Qui est Jésus-Christ ?",a:"Le Fils de Dieu fait homme, vrai Dieu et vrai homme, né de la Vierge Marie. Il a annoncé le Royaume, guéri, pardonné, souffert, est mort sur la croix et est ressuscité le troisième jour."},
+{q:"Pourquoi Dieu s'est-il fait homme ?",a:"Par amour, pour rejoindre l'homme là où il est, lui révéler qui est Dieu, le libérer du péché et de la mort, et le rendre capable d'aimer comme Dieu aime."},
+{q:"Qu'est-ce que le péché ?",a:"Un acte, une parole ou un désir qui blesse la relation avec Dieu, avec les autres et avec soi-même. Le péché n'est pas d'abord une infraction à un règlement, mais un refus d'aimer."},
+{q:"Qu'est-ce que le péché originel ?",a:"La blessure héritée de la première désobéissance humaine : nous naissons dans un monde et une condition marqués par le mal, avant même d'avoir choisi. Le baptême guérit cette blessure, sans supprimer la fragilité."},
+{q:"Qu'est-ce que la grâce ?",a:"Le don gratuit de Dieu qui nous rend capables de croire, d'espérer et d'aimer. Elle n'est pas un mérite : elle est offerte, et elle transforme celui qui l'accueille."},
+{q:"Qu'est-ce que la foi ?",a:"Un assentiment de l'intelligence et un engagement de la vie. Croire, c'est se fier à quelqu'un, pas seulement tenir une opinion. La foi cherche à comprendre, disait Augustin."},
+{q:"Qu'est-ce que l'espérance ?",a:"La certitude que Dieu tiendra sa promesse, malgré les échecs et la mort. Elle n'est pas l'optimisme, qui compte sur les circonstances ; elle compte sur Dieu."},
+{q:"Qu'est-ce que la charité ?",a:"L'amour de Dieu et du prochain, reçu de Dieu et rendu possible par lui. C'est la plus grande des vertus, parce qu'elle demeure quand tout le reste passe."},
+{q:"Qu'est-ce qu'un sacrement ?",a:"Un signe visible et efficace de la grâce, institué par le Christ, par lequel Dieu donne sa vie. L'eau, le pain, le vin, l'huile : la matière devient porteuse d'une rencontre."},
+{q:"Combien y a-t-il de sacrements ?",a:"Catholiques et orthodoxes en reconnaissent sept : baptême, confirmation, eucharistie, réconciliation, onction des malades, ordre et mariage. Les Églises issues de la Réforme en reconnaissent deux, le baptême et la Cène, comme institués par le Christ, et les autres comme rites ecclésiaux."},
+{q:"Qu'est-ce que le baptême ?",a:"L'entrée dans la vie chrétienne : lavé par l'eau et l'Esprit, le baptisé est uni au Christ, mort et ressuscité, et devient membre de son corps. Il est donné une seule fois."},
+{q:"Qu'est-ce que la confirmation ?",a:"Le don de l'Esprit Saint qui affermit le baptême et rend capable de témoigner. Dans les Églises de tradition réformée, la confirmation est souvent la profession de foi personnelle."},
+{q:"Qu'est-ce que l'eucharistie ?",a:"Le repas du Seigneur : le pain et le vin deviennent, selon la foi de l'Église, le corps et le sang du Christ, offerts pour la vie du monde. Les confessions diffèrent sur la manière de le dire, non sur le fait de le célébrer."},
+{q:"Qui peut communier ?",a:"Les règles varient : dans l'Église catholique, les baptisés en état de grâce, dans la plupart des cas membres de l'Église catholique ; les Églises orthodoxes pratiquent l'hospitalité eucharistique de façon limitée ; les Églises de la Réforme accueillent généralement tout baptisé qui croit."},
+{q:"Qu'est-ce que la réconciliation ?",a:"Le sacrement du pardon : on reconnaît son péché, on le confesse, on reçoit l'absolution et une pénitence. Les Églises de la Réforme pratiquent la confession à Dieu et la déclaration du pardon dans la communauté."},
+{q:"Qu'est-ce que le mariage chrétien ?",a:"Une alliance entre un homme et une femme, vécue devant Dieu, où l'amour devient un signe de l'amour du Christ pour l'Église. L'Église y voit une vocation et un sacrement dans la tradition catholique et orthodoxe."},
+{q:"Qu'est-ce que la messe ?",a:"La célébration de l'eucharistie, composée de la liturgie de la Parole et de la liturgie eucharistique. Les Églises de la Réforme parlent de culte ou de sainte cène, avec une structure proche."},
+{q:"Qu'est-ce que le Notre Père ?",a:"La prière que Jésus a enseignée, commune à toutes les confessions. Trois demandes concernent Dieu (son nom, son règne, sa volonté) et quatre nos besoins (pain, pardon, épreuve, délivrance)."},
+{q:"Comment prier ?",a:"Simplement, régulièrement, avec des mots à soi ou ceux de l'Église. La prière peut être d'adoration, de demande, de remerciement ou simplement d'écoute. Le silence en fait partie."},
+{q:"Qu'est-ce que le Carême ?",a:"Quarante jours de conversion avant Pâques, marqués par la prière, le jeûne et l'aumône. Il commence le mercredi des Cendres et prépare la fête de la résurrection."},
+{q:"Qu'est-ce que Pâques ?",a:"La fête de la résurrection du Christ, centre de la foi chrétienne. Elle est célébrée le premier dimanche après la première pleine lune du printemps, et prolongée par cinquante jours jusqu'à la Pentecôte."},
+{q:"Qu'est-ce que la Pentecôte ?",a:"La fête de la descente de l'Esprit Saint sur les apôtres, cinquante jours après Pâques. Elle est considérée comme la naissance de l'Église envoyée en mission."},
+{q:"Qu'est-ce que la Trinité ?",a:"Le mystère d'un seul Dieu en trois personnes : le Père, le Fils et l'Esprit Saint, distinctes et inséparables, égales en dignité. Ce n'est pas trois dieux, ni un Dieu qui joue trois rôles."},
+{q:"Qui est Marie ?",a:"La mère de Jésus, celle qui a dit oui à Dieu. Catholiques et orthodoxes l'honorent d'un culte particulier et la prient comme intercesseuse ; les Églises de la Réforme la respectent comme modèle de foi, sans lui adresser de prière."},
+{q:"Qui sont les saints ?",a:"Tous les baptisés sont appelés à la sainteté. L'Église reconnaît certains d'entre eux comme des modèles accomplis. Les catholiques et les orthodoxes demandent leur intercession ; les protestants insistent sur le Christ seul médiateur."},
+{q:"Qu'est-ce que le purgatoire ?",a:"Dans la doctrine catholique, un état de purification finale pour ceux qui meurent en paix avec Dieu mais imparfaitement purifiés. Les orthodoxes prient pour les défunts sans définir cet état ; les Églises de la Réforme ne le retiennent pas."},
+{q:"Qu'est-ce que l'enfer ?",a:"La possibilité réelle d'un refus définitif de Dieu, choisi librement et maintenu jusqu'au bout. L'Église n'affirme de personne qu'il y est, et prie pour tous."},
+{q:"Qu'est-ce que la vie éternelle ?",a:"La communion avec Dieu, commencée dès maintenant dans la foi et accomplie après la mort. Elle n'est pas une prolongation du temps, mais une entrée dans la vie même de Dieu."},
+{q:"Qu'est-ce que la résurrection des corps ?",a:"La foi que notre corps, transfiguré, sera associé à la vie éternelle, comme le corps du Christ ressuscité. Le corps n'est pas une enveloppe provisoire : il fait partie de ce que Dieu sauve."},
+{q:"Qu'est-ce que le Royaume de Dieu ?",a:"La souveraineté de Dieu qui advient en Jésus : justice, paix, pardon, guérison. Il est déjà là et pas encore pleinement : les chrétiens prient « que ton règne vienne » et travaillent à le préparer."},
+{q:"Qu'est-ce que l'Église ?",a:"Le peuple que Dieu rassemble par son Esprit, le corps du Christ dont les baptisés sont les membres. Elle est une, sainte, catholique et apostolique, et elle est toujours en conversion."},
+{q:"Pourquoi tant de confessions chrétiennes ?",a:"À cause des séparations historiques : 1054 entre Orient et Occident, XVIe siècle pour la Réforme. Elles partagent le Credo, le baptême et l'Écriture, et diffèrent sur des points réels : ministères, sacrements, autorité, morale."},
+{q:"Qu'est-ce que l'œcuménisme ?",a:"La recherche de l'unité visible entre chrétiens séparés, par le dialogue, la prière commune et la conversion. Le dialogue avec les autres religions s'appelle interreligieux."},
+{q:"Comment lire la Bible ?",a:"En demandant l'Esprit, en lisant le texte dans son contexte, en le comparant aux autres passages, et en se demandant ce qu'il change dans ma vie. Un guide ou une communauté aident à ne pas se tromper."},
+{q:"Qu'est-ce que la conscience ?",a:"Le jugement intérieur qui distingue le bien du mal et pousse à agir. Elle doit être formée par l'Écriture, la prière et le conseil ; une conscience droite peut se tromper, elle reste la dernière instance de décision."},
+{q:"Qu'est-ce que la dignité humaine ?",a:"La valeur inconditionnelle de toute personne, créée à l'image de Dieu, indépendamment de son utilité, de sa santé, de son âge ou de son origine. C'est le fondement des droits de l'homme."},
+{q:"La foi est-elle contraire à la science ?",a:"Non, si chacune reste à sa place : la science décrit les mécanismes du monde, la foi répond au sens et à l'origine dernière. Les conflits viennent souvent d'un malentendu entre les deux registres."},
+{q:"Que dire à quelqu'un qui souffre ?",a:"D'abord écouter, sans se presser de répondre. La souffrance n'est pas une punition à expliquer. On peut prier avec lui, l'aider concrètement, et rester présent : c'est la meilleure théologie."},
+{q:"Comment parler de Dieu à un enfant ?",a:"Par des récits, des images et des gestes plus que par des définitions. La prière du soir, le récit de Noël et de Pâques, la beauté du monde, l'attention aux autres en disent plus qu'un catéchisme abstrait."},
+{q:"Qu'est-ce que la mission ?",a:"Annoncer l'Évangile par la parole et par la vie, sans contrainte ni mépris. Elle commence par le témoignage ordinaire : une vie cohérente, un service rendu, une parole de consolation. Le Christ envoie, l'Esprit ouvre les cœurs."}
+];
+
+window.PLAN=[
+{ref:"Genèse 1–2",theme:"La création et la dignité de l'homme"},
+{ref:"Genèse 3",theme:"La chute et la promesse"},
+{ref:"Genèse 12",theme:"L'appel d'Abraham"},
+{ref:"Genèse 22",theme:"Le sacrifice d'Isaac"},
+{ref:"Exode 3",theme:"Le buisson ardent"},
+{ref:"Exode 14",theme:"La mer Rouge"},
+{ref:"Exode 20",theme:"Les Dix Commandements"},
+{ref:"Deutéronome 6",theme:"Écoute, Israël"},
+{ref:"Josué 1",theme:"Fortifie-toi et prends courage"},
+{ref:"1 Samuel 3",theme:"L'appel de Samuel"},
+{ref:"1 Samuel 17",theme:"David et Goliath"},
+{ref:"1 Rois 19",theme:"Élie et le silence"},
+{ref:"Psaume 23",theme:"Le berger"},
+{ref:"Psaume 51",theme:"Le pardon"},
+{ref:"Psaume 139",theme:"Tu me connais"},
+{ref:"Proverbes 3",theme:"Confiance et sagesse"},
+{ref:"Isaïe 53",theme:"Le serviteur souffrant"},
+{ref:"Jérémie 31",theme:"L'alliance nouvelle"},
+{ref:"Michée 6,8",theme:"Ce que Dieu demande"},
+{ref:"Luc 1",theme:"L'Annonciation et le Magnificat"},
+{ref:"Luc 2",theme:"La Nativité"},
+{ref:"Matthieu 5",theme:"Les Béatitudes"},
+{ref:"Matthieu 6",theme:"Le Notre Père"},
+{ref:"Matthieu 13",theme:"Les paraboles du Royaume"},
+{ref:"Luc 10",theme:"Le bon Samaritain"},
+{ref:"Luc 15",theme:"Le fils prodigue"},
+{ref:"Jean 2",theme:"Cana, premier signe"},
+{ref:"Jean 11",theme:"Lazare"},
+{ref:"Jean 13",theme:"Le lavement des pieds"},
+{ref:"Jean 20",theme:"Le tombeau vide"}
+];
+
+window.VERSES=[
+{text:"L'Éternel est mon berger : je ne manquerai de rien.",ref:"Psaume 23,1"},
+{text:"Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.",ref:"Jean 3,16"},
+{text:"Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.",ref:"Matthieu 11,28"},
+{text:"L'Éternel est ma lumière et mon salut : de qui aurais-je crainte ?",ref:"Psaume 27,1"},
+{text:"Ta parole est une lampe à mes pieds, et une lumière sur mon sentier.",ref:"Psaume 119,105"},
+{text:"Confie-toi en l'Éternel de tout ton cœur, et ne t'appuie pas sur ta sagesse.",ref:"Proverbes 3,5"},
+{text:"Réjouissez-vous toujours dans le Seigneur ; je le répète, réjouissez-vous.",ref:"Philippiens 4,4"},
+{text:"Heureux ceux qui procurent la paix, car ils seront appelés fils de Dieu !",ref:"Matthieu 5,9"},
+{text:"Je puis tout par celui qui me fortifie.",ref:"Philippiens 4,13"},
+{text:"Fortifie-toi et prends courage ; ne t'effraie point et ne t'épouvante point, car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.",ref:"Josué 1,9"},
+{text:"Que la lumière soit ! Et la lumière fut.",ref:"Genèse 1,3"},
+{text:"Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu.",ref:"Romains 8,28"}
+];
+window.CHAPTERS={levels:[
+{n:1,name:"Fondations",sub:"Les textes qui posent tout",modules:[
+ {id:"m1",name:"Les commencements",ref:"Genèse 1–4",chapters:[
+  {n:1,title:"Au commencement",ref:"Genèse 1,1–5",ready:true,
+   open:"Avant tout, il n'y a rien : ni forme, ni lumière, ni temps utile. Une voix parle, et ce qui n'existait pas existe. C'est le premier geste de Dieu dans la Bible.",
+   text:[["1","Au commencement, Dieu créa les cieux et la terre."],["2","La terre était informe et vide : il y avait des ténèbres à la surface de l'abîme, et l'esprit de Dieu se mouvait au-dessus des eaux."],["3","Dieu dit : Que la lumière soit ! Et la lumière fut."],["4","Dieu vit que la lumière était bonne ; et Dieu sépara la lumière d'avec les ténèbres."],["5","Dieu appela la lumière jour, et il appela les ténèbres nuit. Ainsi, il y eut un soir, et il y eut un matin : ce fut le premier jour."]],
+   explain:{
+    ess:["Dieu ne fabrique pas le monde à partir d'une matière qui lui résiste : il parle, et cela existe. Le monde est une œuvre, pas un accident.","« Informe et vide » ne décrit pas un mal, mais un chaos : Dieu commence par mettre de l'ordre et de la place.","La lumière est créée avant le soleil. L'auteur veut dire que la lumière vient de Dieu avant de venir des astres."],
+    mots:[["Commencement","Le début de l'histoire que la Bible raconte, pas une datation scientifique."],["Créer","Dans l'Ancien Testament, ce verbe a Dieu pour seul sujet : personne ne crée à sa place."],["Abîme","Les eaux profondes et obscures. Elles ne sont pas un dieu adverse : Dieu les maîtrise."],["Esprit","Le souffle de Dieu qui plane sur les eaux, comme une présence qui couve."],["Bon","Ce qui correspond au projet de Dieu, et non seulement ce qui plaît."]],
+    ctx:["Le texte a été mis par écrit pour des habitants de Juda revenus d'exil à Babylone, entourés de récits où le monde naît d'un combat entre dieux. Ici, un seul Dieu, sans adversaire, crée par sa parole.","Le récit est construit comme une liturgie en sept jours, avec le refrain « il y eut un soir, et il y eut un matin ».","« Au commencement » reprend exactement les premiers mots de l'évangile de Jean : « Au commencement était la Parole. »"]},
+   exercises:[
+    {t:"mcq",q:"Que crée Dieu au premier verset ?",opts:["Les cieux et la terre","La lumière","Les étoiles","L'être humain"],a:0,why:"Gn 1,1 pose le tout : les cieux et la terre, c'est-à-dire l'univers entier. La lumière vient seulement au verset 3."},
+    {t:"match",q:"Associez chaque mot du texte à ce qu'il désigne.",pairs:[["Informe et vide","L'état de la terre avant la parole"],["Ténèbres","Ce qui couvre l'abîme"],["Esprit de Dieu","La présence qui se meut sur les eaux"],["Abîme","Les eaux profondes"]],why:"Le texte oppose deux mondes : le chaos, décrit par quatre mots, et la parole de Dieu qui vient le mettre en ordre."},
+    {t:"cloze",q:"Complétez le verset : « Dieu dit : Que la ___ soit ! Et la lumière fut. »",opts:["lumière","terre","nuit","vie"],a:0,why:"Gn 1,3. La phrase est devenue la formule même de la création par la parole : Dieu dit, et cela est."},
+    {t:"order",q:"Remettez les étapes du récit dans l'ordre.",a:["Dieu crée les cieux et la terre","La terre est informe et vide","Dieu dit : Que la lumière soit","Dieu sépare la lumière d'avec les ténèbres","Dieu appelle la lumière jour"],why:"Le récit avance du tout vers le détail, puis nomme ce qu'il a séparé."},
+    {t:"tf",q:"Dans ce chapitre, la lumière est créée après le soleil.",a:false,why:"Le soleil n'apparaît qu'au quatrième jour (v.14-19). L'auteur place la lumière avant les astres : elle vient de Dieu, pas d'abord du ciel."},
+    {t:"in",q:"Quel mot du texte désigne les eaux profondes ?",a:["abîme","l'abîme"],hint:"Cinq lettres, au verset 2.",why:"« Les ténèbres à la surface de l'abîme. » Le mot évoque une profondeur inquiétante, que Dieu ne craint pas."}],
+   verse:{text:"Au commencement, Dieu créa les cieux et la terre.",ref:"Genèse 1,1",blank:"Au ___, Dieu créa les cieux et la terre.",answer:"commencement"},
+   question:"Où, dans votre vie, avez-vous besoin que Dieu mette de l'ordre ?",
+   prayer:"Seigneur, tu parles et la lumière vient. Donne-moi de te faire confiance là où je ne vois encore rien. Amen."},
+  {n:2,title:"À l'image de Dieu",ref:"Genèse 1,26–31"},
+  {n:3,title:"La chute",ref:"Genèse 3,1–13"},
+  {n:4,title:"Caïn et Abel",ref:"Genèse 4,1–16"}]},
+ {id:"m2",name:"La Bible",ref:"2 Tm 3 · Lc 24 · Ne 8 · Is 55",chapters:[
+  {n:5,title:"Un livre, une bibliothèque",ref:"2 Timothée 3,14–17"},
+  {n:6,title:"Une histoire en deux Testaments",ref:"Luc 24,13–35"},
+  {n:7,title:"Lire un texte ancien",ref:"Néhémie 8,1–8"},
+  {n:8,title:"La Bible, parole de Dieu",ref:"Isaïe 55,10–11"}]},
+ {id:"m3",name:"Jésus",ref:"Lc 1–2 · Mc 1 · Mt 4",chapters:[
+  {n:9,title:"L'annonce à Marie",ref:"Luc 1,26–38"},
+  {n:10,title:"La naissance",ref:"Luc 2,1–20"},
+  {n:11,title:"Le baptême",ref:"Marc 1,1–11"},
+  {n:12,title:"Les tentations",ref:"Matthieu 4,1–11"}]},
+ {id:"m4",name:"La prière",ref:"Lc 11 · Mt 6 · Ps 23",chapters:[
+  {n:13,title:"Pourquoi prier",ref:"Luc 11,1–4"},
+  {n:14,title:"Notre Père, première partie",ref:"Matthieu 6,9–10"},
+  {n:15,title:"Notre Père, seconde partie",ref:"Matthieu 6,11–13"},
+  {n:16,title:"Prier les psaumes",ref:"Psaume 23"}]}
+]},
+{n:2,name:"Le récit biblique",sub:"D'Abraham aux prophètes",modules:[
+ {id:"m5",name:"Abraham à Joseph",ref:"Genèse 12–50",chapters:[
+  {n:17,title:"L'appel d'Abraham",ref:"Genèse 12,1–9"},
+  {n:18,title:"La promesse et l'alliance",ref:"Genèse 15"},
+  {n:19,title:"Le rire de Sara",ref:"Genèse 18,1–15"},
+  {n:20,title:"Le sacrifice d'Isaac",ref:"Genèse 22,1–19"},
+  {n:21,title:"Jacob et Ésaü",ref:"Genèse 27"},
+  {n:22,title:"L'échelle de Jacob",ref:"Genèse 28,10–22"},
+  {n:23,title:"Joseph vendu",ref:"Genèse 37"},
+  {n:24,title:"Joseph et ses frères",ref:"Genèse 45,1–15"}]},
+ {id:"m6",name:"Moïse et l'Exode",ref:"Exode 1–34",chapters:[
+  {n:25,title:"Le buisson ardent",ref:"Exode 3"},
+  {n:26,title:"Les plaies d'Égypte",ref:"Exode 7–11"},
+  {n:27,title:"La Pâque",ref:"Exode 12"},
+  {n:28,title:"La mer Rouge",ref:"Exode 14"},
+  {n:29,title:"Le Sinaï",ref:"Exode 19"},
+  {n:30,title:"Les Dix Commandements",ref:"Exode 20"},
+  {n:31,title:"Le veau d'or",ref:"Exode 32"},
+  {n:32,title:"L'alliance renouvelée",ref:"Exode 34"}]},
+ {id:"m7",name:"David et les prophètes",ref:"1–2 S · 1 R · Is",chapters:[
+  {n:33,title:"Samuel écoute",ref:"1 Samuel 3"},
+  {n:34,title:"David et Goliath",ref:"1 Samuel 17"},
+  {n:35,title:"David épargne Saül",ref:"1 Samuel 24"},
+  {n:36,title:"La promesse à David",ref:"2 Samuel 7"},
+  {n:37,title:"Nathan et le pardon",ref:"2 Samuel 12"},
+  {n:38,title:"Élie au Carmel",ref:"1 Rois 18"},
+  {n:39,title:"Élie au silence",ref:"1 Rois 19"},
+  {n:40,title:"Le serviteur souffrant",ref:"Isaïe 53"}]}
+]},
+{n:3,name:"La foi de l'Église",sub:"Credo, sacrements, vie chrétienne",modules:[
+ {id:"m8",name:"Le Credo",ref:"Symbole des apôtres",chapters:[
+  {n:41,title:"Je crois en Dieu",ref:"Symbole des apôtres"},
+  {n:42,title:"Le Père créateur",ref:"Gn 1 · Credo"},
+  {n:43,title:"Vrai Dieu et vrai homme",ref:"Jn 1,1–18"},
+  {n:44,title:"Passion et résurrection",ref:"Lc 24,1–12"},
+  {n:45,title:"L'Esprit Saint",ref:"Ac 2,1–13"},
+  {n:46,title:"L'Église",ref:"Ac 2,42–47"},
+  {n:47,title:"Le pardon des péchés",ref:"Mt 18,21–35"},
+  {n:48,title:"La vie éternelle",ref:"1 Co 15,12–28"}]},
+ {id:"m9",name:"Sacrements et liturgie",ref:"Baptême · Cène · Année",chapters:[
+  {n:49,title:"Le baptême",ref:"Rm 6,1–11"},
+  {n:50,title:"La confirmation",ref:"Ac 8,14–17"},
+  {n:51,title:"L'eucharistie",ref:"1 Co 11,23–29"},
+  {n:52,title:"La réconciliation",ref:"Jn 20,19–23"},
+  {n:53,title:"L'année liturgique",ref:"Lc 2 · Ac 2"},
+  {n:54,title:"Pâques et Pentecôte",ref:"Jn 20 · Ac 2"}]},
+ {id:"m10",name:"Vivre en chrétien",ref:"Mt 5–25",chapters:[
+  {n:55,title:"Les Béatitudes",ref:"Matthieu 5,1–12"},
+  {n:56,title:"Les œuvres de miséricorde",ref:"Matthieu 25,31–46"},
+  {n:57,title:"Le pardon",ref:"Matthieu 18,21–35"},
+  {n:58,title:"L'argent",ref:"Matthieu 6,19–34"},
+  {n:59,title:"Famille et travail",ref:"Colossiens 3,18–25"},
+  {n:60,title:"Témoigner",ref:"Matthieu 28,16–20"}]}
+]}
+]};
+/* ================= Credo — moteur ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='credo.v3';
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const now=()=>Date.now();
+const DEF={name:'',goal:30,xp:0,gems:20,hearts:5,heartsAt:0,streak:0,best:0,lastDay:'',done:{},srs:{},days:{},theme:'light',sound:true,onboarded:false,prayed:{},planDone:{},reviews:0};
+let S=Object.assign({},DEF);
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- données ---------- */
+const COURSES=window.COURSES||[], PRAYERS=window.PRAYERS||[], CATECHISM=window.CATECHISM||[], PLAN=window.PLAN||[], VERSES=window.VERSES||[];
+const LESSONS=[], UIDX={};
+COURSES.forEach(c=>c.units.forEach((u,ui)=>u.lessons.forEach((l,li)=>{
+  l.id=c.id+'-'+ui+'-'+li; l.course=c; l.unit=u; l.n=li+1;
+  l.exercises.forEach((e,i)=>{e.uid=l.id+'#'+i; UIDX[e.uid]={lesson:l,ex:e};});
+  LESSONS.push(l);
+})));
+const courseLessons=c=>c.units.flatMap(u=>u.lessons);
+const doneCount=c=>courseLessons(c).filter(l=>S.done[l.id]).length;
+const totalDone=()=>LESSONS.filter(l=>S.done[l.id]).length;
+const pct=(a,b)=>b?Math.min(1,a/b):0;
+const coursePct=c=>pct(doneCount(c),courseLessons(c).length);
+
+/* ---------- sons ---------- */
+let AC=null;
+function beep(f,d=.09,type='sine',vol=.09){ if(!S.sound)return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.type=type;o.frequency.value=f;o.connect(g);g.connect(AC.destination); const t=AC.currentTime; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.start(t);o.stop(t+d+.03);}catch(e){} }
+const sGood=()=>{beep(784,.1);setTimeout(()=>beep(1046,.12),90)};
+const sBad=()=>beep(196,.16,'triangle',.07);
+const sTap=()=>beep(520,.04,'sine',.04);
+
+/* ---------- cœurs ---------- */
+function refillHearts(){
+  const step=18*60*1000;
+  if(S.hearts<5){
+    const base=S.heartsAt||now();
+    const gained=Math.floor((now()-base)/step);
+    if(gained>0){ S.hearts=Math.min(5,S.hearts+gained); S.heartsAt=base+gained*step; if(S.hearts>=5)S.heartsAt=0; save(); }
+  } else S.heartsAt=0;
+}
+function heartLabel(){return S.hearts+' / 5'}
+
+/* ---------- routeur ---------- */
+let route={name:'home'};
+function go(name,param){
+  route={name,param};
+  document.getElementById('fb').className='fb';
+  closeSheet(true);
+  window.scrollTo(0,0);
+  render();
+}
+function render(){
+  refillHearts();
+  document.documentElement.setAttribute('data-theme',S.theme);
+  const nav=S.onboarded&&['home','review','prayers','me'].includes(route.name);
+  const app=document.getElementById('app');
+  let html='';
+  if(!S.onboarded){ html=viewOnboard(); }
+  else if(route.name==='home') html=viewHome();
+  else if(route.name==='course') html=viewCourse(route.param);
+  else if(route.name==='lesson') html=viewLesson();
+  else if(route.name==='result') html=viewResult();
+  else if(route.name==='review') html=viewReview();
+  else if(route.name==='prayers') html=viewPrayers();
+  else if(route.name==='me') html=viewMe();
+  else if(route.name==='catechism') html=viewCatechism();
+  else if(route.name==='plan') html=viewPlan();
+  app.innerHTML=html+(nav?viewNav():'');
+  if(route.name==='lesson') mountLesson();
+  if(route.name==='result') confetti();
+}
+
+/* ---------- nav ---------- */
+const ICON={
+  path:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v16H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M8 4v16"/></svg>',
+  review:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
+  book:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5S9.5 4 5 4v14c4.5 0 7 2.5 7 2.5S14.5 18 19 18V4c-4.5 0-7 2.5-7 2.5z"/><path d="M12 6.5v14"/></svg>',
+  me:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.2 7.5-5.2S18.3 16.4 19.5 20"/></svg>'
+};
+const SV={
+cross:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3.5v17M6 9.5h12"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 7S9.6 4.6 5 4.6v13.6c4.6 0 7 2.2 7 2.2s2.4-2.2 7-2.2V4.6C14.4 4.6 12 7 12 7z"/><path d="M12 7v13"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.2l2.1 6.4 6.7 2.1-6.7 2.1L12 20.2l-2.1-6.4-6.7-2.1 6.7-2.1z"/></svg>',
+church:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3v4M9.6 5h4.8"/><path d="M4 20.5v-8l8-5.2 8 5.2v8z"/><path d="M10 20.5v-4a2 2 0 0 1 4 0v4"/></svg>',
+candle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8.5" y="9.5" width="7" height="10.5" rx="1.4"/><path d="M12 3.2c1.5 2 2 3.1 2 4.2a2 2 0 1 1-4 0c0-1.1.5-2.2 2-4.2z"/></svg>',
+leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 19.5C5 11.5 10 6.2 20 5.2c0 9.8-5 15-15 14.3z"/><path d="M5.5 19.2c2.8-3.8 6-6.2 10-8.2"/></svg>',
+flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c3.4 3.4 5.2 6.1 5.2 8.8A5.2 5.2 0 0 1 12 17a5.2 5.2 0 0 1-5.2-5.2C6.8 9.1 8.6 6.4 12 3z"/><path d="M12 11.4c1.2 1.2 1.8 2.2 1.8 3.2a1.8 1.8 0 1 1-3.6 0c0-1 .6-2 1.8-3.2z"/></svg>',
+gem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 4h10l3 5-8 11L4 9z"/><path d="M4 9h16M9 4l-2 5 5 11 5-11-2-5"/></svg>',
+calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.2"/><path d="M8 3v5M16 3v5M4 10.5h16"/></svg>',
+refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 12.5c0 4-3.6 7-8 7-1 0-2-.2-2.9-.5L4 20.5l1.3-3.4A6.7 6.7 0 0 1 4 12.5c0-4 3.6-7 8-7s8 3 8 7z"/></svg>',
+medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.4L7 21l5-2.6L17 21l-1.5-7.6"/></svg>',
+sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>',
+bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2.5L4.5 14H11l-1 7.5L19 10h-6.5z"/></svg>',
+crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 18.5h16M4 18.5L3 8l5.5 4L12 4.5l3.5 7.5L21 8l-1 10.5"/></svg>'
+};
+const CSVG={credo:'cross',bible:'book',jesus:'star',eglise:'church',priere:'flame',vie:'leaf'};
+function viewNav(){
+  const t=[['home','Parcours',ICON.path],['review','Réviser',ICON.review],['prayers','Prières',ICON.book],['me','Moi',ICON.me]];
+  return '<nav>'+t.map(([k,l,i])=>`<button class="${route.name===k?'on':''}" onclick="go('${k}')">${i}<span>${l}</span></button>`).join('')+'</nav>';
+}
+
+/* ---------- onboarding ---------- */
+let ob={step:0,name:''};
+function viewOnboard(){
+  if(ob.step===0){
+    return `<div class="screen wrap" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center">
+      <div class="center" style="margin-bottom:26px">
+        <div style="width:86px;height:86px;margin:0 auto 22px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow-lg)">
+          <svg width="42" height="42" viewBox="0 0 64 64"><path d="M32 10v44M20 24h24" stroke="#E3C766" stroke-width="6" stroke-linecap="round"/></svg>
+        </div>
+        <div class="eyebrow">Credo</div>
+        <h1 style="font-size:38px;margin:10px 0 12px">La foi,<br>un jour à la fois.</h1>
+        <p class="muted" style="max-width:310px;margin:0 auto;font-size:15px">Des leçons courtes, des exercices variés, et une progression qui tient dans la poche. Cinq minutes par jour suffisent.</p>
+      </div>
+      <button class="btn gold" onclick="obNext()">Commencer</button>
+      <p class="dim center" style="font-size:12px;margin-top:14px">Contenu œcuménique · fonctionne hors ligne</p>
+    </div>`;
+  }
+  if(ob.step===1){
+    return `<div class="screen wrap" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center">
+      <div class="eyebrow">Étape 1 sur 2</div>
+      <h1 style="font-size:30px;margin:10px 0 8px">Comment vous appelez-vous ?</h1>
+      <p class="muted" style="font-size:14px;margin:0 0 22px">Juste pour vous saluer. Rien ne quitte votre téléphone.</p>
+      <input id="obname" class="input" placeholder="Votre prénom" value="${esc(ob.name)}" autocomplete="given-name" oninput="ob.name=this.value">
+      <div style="height:14px"></div>
+      <button class="btn" onclick="obNext()">Continuer</button>
+    </div>`;
+  }
+  const goals=[[20,'Curieux','2 min par jour'],[30,'Régulier','5 min par jour'],[60,'Passionné','10 min par jour']];
+  return `<div class="screen wrap" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center">
+    <div class="eyebrow">Étape 2 sur 2</div>
+    <h1 style="font-size:30px;margin:10px 0 8px">Votre objectif quotidien</h1>
+    <p class="muted" style="font-size:14px;margin:0 0 20px">Vous pourrez le changer à tout moment.</p>
+    <div style="display:flex;flex-direction:column;gap:11px">
+    ${goals.map(([g,t,s])=>`<button class="opt ${S.goal===g?'sel':''}" onclick="S.goal=${g};save();render()">
+      <div class="k">${g}</div><div style="flex:1"><b>${t}</b><div class="dim" style="font-size:12px;font-weight:500">${s} · ${g} XP</div></div>
+      <div style="color:${S.goal===g?'var(--ink)':'var(--line)'};font-size:18px">✓</div></button>`).join('')}
+    </div>
+    <div style="height:18px"></div>
+    <button class="btn gold" onclick="finishOnboard()">Entrer dans Credo</button>
+  </div>`;
+}
+function obNext(){
+  if(ob.step===0){ob.step=1;render();return}
+  if(ob.step===1){ const v=($('#obname')||{}).value; if(v!==undefined) ob.name=v.trim(); ob.step=2; render(); }
+}
+function finishOnboard(){
+  S.name=ob.name||'Ami'; S.onboarded=true; save(); go('home');
+}
+
+/* ---------- accueil ---------- */
+function nextLesson(){
+  for(const c of COURSES){ const ls=courseLessons(c); for(const l of ls){ if(!S.done[l.id]) return l; } }
+  return null;
+}
+function dueCount(){
+  const t=now(); return Object.keys(S.srs).filter(k=>S.srs[k].due<=t&&UIDX[k]).length;
+}
+function ring(p,size=66){
+  const r=(size-8)/2, c=2*Math.PI*r, off=c*(1-Math.min(1,p));
+  return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--paper-2)" stroke-width="6"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><div class="val">${Math.round(p*100)}<span style="font-size:9px">%</span></div></div>`;
+}
+function viewHome(){
+  const today=S.days[dayKey()]||0, p=pct(today,S.goal);
+  const nl=nextLesson(); const h=new Date().getHours();
+  const hello=h<6?'Bonne nuit':h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir';
+  const dateStr=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const v=VERSES[Math.floor((new Date().setHours(0,0,0,0))/864e5)%VERSES.length];
+  const due=dueCount();
+  return `<div class="screen">
+    <div class="top">
+      <div class="row" style="gap:12px">
+        <div class="avatar">${esc((S.name||'A')[0].toUpperCase())}</div>
+        <div><div class="eyebrow">${esc(dateStr)}</div><div style="font-weight:700;font-size:15px">${hello}, ${esc(S.name||'Ami')}</div></div>
+      </div>
+      <div class="row" style="gap:7px">
+        <div class="pill">${SV.flame}<span class="n">${S.streak}</span></div>
+        <div class="pill">${SV.gem}<span class="n">${S.gems}</span></div>
+      </div>
+    </div>
+    <div class="wrap" style="padding-top:8px">
+      <div class="card goal">
+        ${ring(p)}
+        <div style="flex:1">
+          <div class="eyebrow">Objectif du jour</div>
+          <div style="font-family:var(--serif);font-size:21px;margin:2px 0 2px">${today} / ${S.goal} XP</div>
+          <div class="dim" style="font-size:12.5px">${p>=1?'Objectif atteint, bravo.':'Encore '+(S.goal-today)+' XP pour la série.'}</div>
+        </div>
+      </div>
+      ${nl?`<button class="card press" style="width:100%;margin-top:14px;padding:18px;text-align:left;background:var(--ink);border:none" onclick="startLessonById('${nl.id}')">
+        <div class="between">
+          <div>
+            <div class="eyebrow" style="color:var(--gold-2)">Reprendre · ${esc(nl.course.title)}</div>
+            <div style="font-family:var(--serif);font-size:22px;color:#FAF7F0;margin-top:3px;line-height:1.15">${esc(nl.title)}</div>
+            <div style="color:rgba(250,247,240,.65);font-size:12.5px;margin-top:5px">${nl.exercises.length} exercices · ${Math.max(2,Math.round(nl.exercises.length*.7))} min</div>
+          </div>
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#E3C766,#B8901F);display:grid;place-items:center;flex:none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#1A1508"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </button>`:`<div class="card" style="margin-top:14px;padding:18px;text-align:center"><div class="serif" style="font-size:20px">Tous les parcours sont terminés.</div><p class="dim" style="font-size:13px;margin:6px 0 12px">La révision garde tout en mémoire.</p><button class="btn sm gold" onclick="go('review')" style="margin:0 auto">Réviser</button></div>`}
+      <div class="sec">
+        <div class="sec-h"><h2>Vos parcours</h2><span class="dim" style="font-size:12px">${totalDone()}/${LESSONS.length} leçons</span></div>
+        ${COURSES.map(c=>`<button class="card press course" style="width:100%;text-align:left" onclick="go('course','${c.id}')">
+          <div class="em" style="background:${c.hue}">${SV[CSVG[c.id]]||c.icon}</div>
+          <div style="flex:1;min-width:0">
+            <div class="between" style="gap:8px"><h3>${esc(c.title)}</h3><span class="dim" style="font-size:11.5px">${doneCount(c)}/${courseLessons(c).length}</span></div>
+            <p>${esc(c.subtitle)}</p>
+            <div class="bar"><i style="width:${coursePct(c)*100}%"></i></div>
+          </div>
+        </button>`).join('')}
+      </div>
+      <div class="sec">
+        <div class="sec-h"><h2>Un peu plus</h2></div>
+        <div class="mini">
+          <button class="card press" onclick="go('catechism')" style="text-align:left"><span class="mi">${SV.book}</span><div><b>Catéchisme</b><div class="dim" style="font-size:11.5px">${CATECHISM.length} questions</div></div></button>
+          <button class="card press" onclick="go('plan')" style="text-align:left"><span class="mi">${SV.calendar}</span><div><b>Lecture</b><div class="dim" style="font-size:11.5px">${Object.keys(S.planDone).length}/${PLAN.length} jours</div></div></button>
+          <button class="card press" onclick="go('review')" style="text-align:left"><span class="mi">${SV.refresh}</span><div><b>Révision</b><div class="dim" style="font-size:11.5px">${due?due+' à revoir':'à jour'}</div></div></button>
+          <button class="card press" onclick="go('prayers')" style="text-align:left"><span class="mi">${SV.candle}</span><div><b>Prières</b><div class="dim" style="font-size:11.5px">${PRAYERS.length} textes</div></div></button>
+        </div>
+      </div>
+      ${v?`<div class="sec"><div class="card" style="padding:20px;background:linear-gradient(160deg,var(--card),var(--paper-2))">
+        <div class="eyebrow">Verset du jour</div>
+        <p class="serif" style="font-size:19px;line-height:1.45;margin:8px 0 8px;font-style:italic">« ${esc(v.text)} »</p>
+        <div class="dim" style="font-size:12px;letter-spacing:.04em">${esc(v.ref)}</div>
+      </div></div>`:''}
+      <div style="height:10px"></div>
+    </div>
+  </div>`;
+}
+
+/* ---------- parcours ---------- */
+function viewCourse(cid){
+  const c=COURSES.find(x=>x.id===cid); if(!c) return viewHome();
+  const ls=courseLessons(c); const done=doneCount(c);
+  let idx=0;
+  return `<div class="screen">
+    <div class="top"><button class="back" onclick="go('home')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="pill">${done}/${ls.length} · ${Math.round(coursePct(c)*100)}%</div></div>
+    <div class="path-head">
+      <div class="eyebrow">Parcours</div>
+      <h1 style="font-size:33px;margin:7px 0 6px">${esc(c.title)}</h1>
+      <p class="muted" style="font-size:14px;margin:0">${esc(c.desc)}</p>
+      <div class="bar" style="margin-top:14px"><i style="width:${coursePct(c)*100}%"></i></div>
+    </div>
+    <div class="path">
+      ${c.units.map(u=>`<div class="unit"><span class="lbl">${esc(u.title)}</span><span class="ln"></span></div>
+        <div class="nodes">
+          ${u.lessons.map(l=>{
+            const i=idx++; const isDone=!!S.done[l.id];
+            const prevDone=i===0||!!S.done[ls[i-1].id];
+            const state=isDone?'done':prevDone?'now':'lock';
+            return `<div class="node ${state}">
+              <button class="bub" onclick="nodeTap('${l.id}','${state}')">${isDone?'✓':l.icon||(i+1)}</button>
+              <div class="nm">${esc(l.title)}</div>
+            </div>`;
+          }).join('')}
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+function nodeTap(id,state){
+  if(state==='lock'){ toast('Terminez la leçon précédente'); return; }
+  sTap(); openLessonSheet(id);
+}
+function openLessonSheet(id){
+  const l=LESSONS.find(x=>x.id===id); if(!l)return;
+  const d=S.done[id];
+  openSheet(`<div class="center" style="padding:4px 6px 6px">
+    <div style="width:64px;height:64px;border-radius:20px;background:${l.course.hue};display:grid;place-items:center;color:var(--ink);margin:0 auto 14px">${SV[CSVG[l.course.id]]||'✦'}</div>
+    <div class="eyebrow">${esc(l.course.title)}</div>
+    <h2 style="font-size:26px;margin:6px 0 8px">${esc(l.title)}</h2>
+    <p class="muted" style="font-size:14px;margin:0 0 16px">${esc(l.intro||'')}</p>
+    <div class="row" style="justify-content:center;gap:8px;margin-bottom:18px">
+      <span class="pill">${l.exercises.length} exercices</span><span class="pill">${Math.max(2,Math.round(l.exercises.length*.7))} min</span>${d?`<span class="pill" style="color:var(--ok)">${d.best}%</span>`:''}
+    </div>
+    <button class="btn ${d?'ghost':'gold'}" onclick="closeSheet();startLessonById('${id}')">${d?'Refaire la leçon':'Commencer'}</button>
+    ${d?`<div class="dim" style="font-size:11.5px;margin-top:10px">Meilleur score : ${d.best}%</div>`:''}
+  </div>`);
+}
+
+/* ---------- leçon ---------- */
+let L=null;
+function startLessonById(id){ const l=LESSONS.find(x=>x.id===id); if(l) startLesson(l,'lesson'); }
+function startLesson(lesson,mode,items){
+  const list=items||lesson.exercises.map(e=>({ex:e,retry:0}));
+  L={lesson,mode,queue:shuffle(list),i:0,ok:0,nok:0,xp:0,lost:0,st:{},locked:false,total:list.length,answered:0};
+  go('lesson');
+}
+function viewLesson(){
+  if(!L) return viewHome();
+  return `<div class="screen lesson">
+    <div class="lhead">
+      <button onclick="quitLesson()" style="color:var(--ink-3);padding:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="seg" id="seg"></div>
+      <div class="hearts">❤ ${S.hearts}</div>
+    </div>
+    <div class="qwrap" id="qwrap"></div>
+  </div>`;
+}
+function mountLesson(){ renderExercise(); paintSeg(); }
+function paintSeg(){
+  const seg=$('#seg'); if(!seg)return;
+  seg.innerHTML=L.queue.map((_,i)=>`<i class="${i<L.i?'full':i===L.i?'cur':''}"><b></b></i>`).join('');
+}
+function renderExercise(){
+  const it=L.queue[L.i]; const wrap=$('#qwrap');
+  if(!it){ finish(); return; }
+  L.st={sel:null,multi:new Set(),order:[],bank:null,matched:new Set(),left:null,checked:false};
+  const e=it.ex;
+  const head=`<div class="eyebrow">${esc(L.mode==='review'?'Révision':(L.lesson.course.title))}</div>`;
+  if(e.t==='mcq'||e.t==='cloze'){
+    wrap.innerHTML=`${head}<div class="qt">${fmtQ(e.q)}</div><div class="opts" id="opts">${e.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})"><span class="k">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div style="height:16px"></div><button class="btn" id="vbtn" onclick="check()" disabled>Valider</button>`;
+  } else if(e.t==='tf'){
+    wrap.innerHTML=`${head}<div class="qt">${fmtQ(e.q)}</div><div class="tf">
+      <button class="opt" onclick="pick(1)">Vrai</button><button class="opt" onclick="pick(0)">Faux</button></div>
+      <div style="height:16px"></div><button class="btn" id="vbtn" onclick="check()" disabled>Valider</button>`;
+  } else if(e.t==='multi'){
+    wrap.innerHTML=`${head}<div class="qt">${fmtQ(e.q)}</div><div class="opts" id="opts">${e.opts.map((o,i)=>`<button class="opt" onclick="pickMulti(${i})"><span class="k">${'ABCDE'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div style="height:16px"></div><button class="btn" id="vbtn" onclick="check()" disabled>Valider</button>`;
+  } else if(e.t==='in'){
+    wrap.innerHTML=`${head}<div class="qt">${fmtQ(e.q)}</div>
+      <input class="input" id="inp" placeholder="Votre réponse" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')check()">
+      ${e.hint?`<div class="dim" style="font-size:12.5px;margin-top:10px">Indice : ${esc(e.hint)}</div>`:''}
+      <div style="height:16px"></div><button class="btn" onclick="check()">Valider</button>`;
+    setTimeout(()=>{const i=$('#inp'); if(i)i.focus()},120);
+  } else if(e.t==='order'){
+    const keys=e.a.map((w,i)=>({w,i})); L.st.bank=shuffle(keys);
+    wrap.innerHTML=`${head}<div class="qt">${fmtQ(e.q)}</div>
+      <div class="chips" id="slot"></div><div style="height:14px"></div>
+      <div class="chips" id="bank" style="border-style:solid"></div>
+      <div style="height:16px"></div><button class="btn" onclick="check()">Valider</button>`;
+    paintOrder();
+  } else if(e.t==='match'){
+    const rights=shuffle(e.pairs.map((p,i)=>({t:p[1],i})));
+    L.st.pairs=e.pairs; L.st.rights=rights;
+    wrap.innerHTML=`${head}<div class="qt">${fmtQ(e.q)}</div>
+      <div class="match"><div class="col" id="colL">${e.pairs.map((p,i)=>`<button class="opt" data-i="${i}" onclick="mLeft(${i})">${esc(p[0])}</button>`).join('')}</div>
+      <div class="col" id="colR">${rights.map((r,j)=>`<button class="opt" data-j="${j}" onclick="mRight(${j})">${esc(r.t)}</button>`).join('')}</div></div>
+      <div style="height:16px"></div><button class="btn" onclick="check()">Valider</button>`;
+  }
+  paintSeg();
+}
+function fmtQ(q){ return esc(q).replace(/_{2,}/g,'<em>&nbsp;&nbsp;&nbsp;&nbsp;</em>'); }
+
+function pick(i){
+  const e=L.queue[L.i].ex; L.st.sel=i;
+  $$('#opts .opt,#qwrap .tf .opt').forEach((b,j)=>b.classList.toggle('sel',j===i));
+  const v=$('#vbtn'); if(v)v.disabled=false; sTap();
+}
+function pickMulti(i){
+  if(L.st.multi.has(i))L.st.multi.delete(i); else L.st.multi.add(i);
+  $$('#opts .opt').forEach((b,j)=>b.classList.toggle('sel',L.st.multi.has(j)));
+  const v=$('#vbtn'); if(v)v.disabled=L.st.multi.size===0; sTap();
+}
+function paintOrder(){
+  const e=L.queue[L.i].ex;
+  $('#slot').innerHTML=L.st.order.map((k,pos)=>`<button class="chip" onclick="unorder(${pos})">${esc(e.a[k])}</button>`).join('');
+  $('#bank').innerHTML=L.st.bank.filter(k=>!L.st.order.includes(k.i)).map(k=>`<button class="chip" onclick="order(${k.i})">${esc(e.a[k.i])}</button>`).join('');
+}
+function order(i){ L.st.order.push(i); paintOrder(); sTap(); }
+function unorder(p){ L.st.order.splice(p,1); paintOrder(); sTap(); }
+function mLeft(i){ L.st.left=i; $$('#colL .opt').forEach((b,j)=>b.classList.toggle('sel',j===i)); sTap(); }
+function mRight(j){
+  if(L.st.left===null){ toast('Choisissez un élément à gauche'); return; }
+  const e=L.queue[L.i].ex; const left=L.st.left, right=L.st.rights[j];
+  const btnL=$(`#colL .opt[data-i="${left}"]`), btnR=$(`#colR .opt[data-j="${j}"]`);
+  if(left===right.i){
+    btnL.classList.add('good'); btnR.classList.add('good');
+    btnL.disabled=btnR.disabled=true; L.st.matched.add(left); L.st.left=null; sGood();
+    if(L.st.matched.size===e.pairs.length){ const v=$('#vbtn'); if(v){v.textContent='Terminer';} }
+  } else {
+    btnL.classList.add('bad'); btnR.classList.add('bad'); sBad();
+    setTimeout(()=>{btnL.classList.remove('bad');btnR.classList.remove('bad')},420);
+  }
+}
+function check(){
+  const it=L.queue[L.i], e=it.ex; if(!e)return;
+  let ok=false, good='';
+  if(e.t==='mcq'||e.t==='cloze'){
+    if(L.st.sel===null)return; ok=L.st.sel===e.a; good=e.opts[e.a];
+    $$('#opts .opt').forEach((b,j)=>{ if(j===e.a)b.classList.add('good'); if(j===L.st.sel&&!ok)b.classList.add('bad'); b.disabled=true; });
+  } else if(e.t==='tf'){
+    if(L.st.sel===null)return; ok=(L.st.sel===1)===!!e.a; good=e.a?'Vrai':'Faux';
+    $$('#qwrap .tf .opt').forEach((b,j)=>{ if((j===1)===!!e.a)b.classList.add('good'); else if(j===L.st.sel)b.classList.add('bad'); b.disabled=true; });
+  } else if(e.t==='multi'){
+    if(!L.st.multi.size){ toast('Choisissez au moins une réponse'); return; }
+    const A=new Set(e.a); ok=A.size===L.st.multi.size&&[...A].every(i=>L.st.multi.has(i));
+    good=e.a.map(i=>e.opts[i]).join(', ');
+    $$('#opts .opt').forEach((b,j)=>{ if(A.has(j))b.classList.add('good'); else if(L.st.multi.has(j))b.classList.add('bad'); b.disabled=true; });
+  } else if(e.t==='in'){
+    const v=($('#inp')||{}).value||''; if(!v.trim())return;
+    ok=e.a.some(a=>norm(a)===norm(v)); good=e.a[0];
+    $('#inp').classList.add(ok?'good':'bad'); $('#inp').style.borderColor=ok?'var(--ok)':'var(--no)'; $('#inp').disabled=true;
+  } else if(e.t==='order'){
+    if(L.st.order.length!==e.a.length){ toast('Placez tous les mots'); return; } ok=L.st.order.every((k,i)=>k===i); good=e.a.join(' ');
+    $$('#slot .chip').forEach((c,i)=>c.classList.add(i===L.st.order[i]?'good':'bad'));
+  } else if(e.t==='match'){
+    if(L.st.matched.size!==e.pairs.length){ toast('Associez toutes les paires'); return; }
+    ok=true; good=e.pairs.map(p=>p[0]+' → '+p[1]).join(' · ');
+    if(document.getElementById('vbtn'))document.getElementById('vbtn').disabled=true;
+  }
+  if(!ok){ L.nok++; L.lost++; S.hearts=Math.max(0,S.hearts-1); if(S.hearts<5&&!S.heartsAt)S.heartsAt=now(); }
+  else { L.ok++; L.answered++; L.xp+=Math.max(1,3-it.retry); }
+  save(); if(L.lesson) {/* noop */}
+  const hearts=$('.hearts'); if(hearts)hearts.textContent='❤ '+S.hearts;
+  ok?sGood():sBad();
+  showFb(ok,e,good,it);
+}
+function showFb(ok,e,good,it){
+  const fb=document.getElementById('fb');
+  fb.className='fb on '+(ok?'good':'bad');
+  fb.innerHTML=`<div class="hd">${ok?'Exact.':'Pas tout à fait.'}</div>
+    <p>${ok?'':`Réponse : <b>${esc(good)}</b>.<br>`}${esc(e.why||'')}</p>
+    <button class="btn ${ok?'gold':''}" onclick="nextQ(${ok})">${L.i+1>=L.queue.length?'Terminer':'Continuer'}</button>`;
+}
+function nextQ(ok){
+  const it=L.queue[L.i];
+  document.getElementById('fb').className='fb';
+  if(!ok){ it.retry++; if(it.retry<=2 && S.hearts>0){ L.queue.push({ex:it.ex,retry:it.retry}); } }
+  L.i++;
+  if(S.hearts<=0){ noHearts(); return; }
+  renderExercise();
+}
+function noHearts(){
+  openSheet(`<div class="center" style="padding:6px 4px">
+    <div style="font-size:34px;margin-bottom:8px">🤍</div>
+    <h2 style="font-size:24px;margin-bottom:8px">Plus de cœurs</h2>
+    <p class="muted" style="font-size:14px;margin:0 0 18px">Un cœur revient toutes les 18 minutes. Une révision en rend un immédiatement.</p>
+    <button class="btn gold" onclick="closeSheet();go('review')">Réviser pour un cœur</button>
+    <div style="height:9px"></div>
+    <button class="btn ghost" onclick="buyHeart()">Échanger 30 gemmes · ${S.gems} 💎</button>
+    <div style="height:9px"></div>
+    <button class="btn ghost" onclick="closeSheet();quitLesson()">Quitter la leçon</button>
+  </div>`);
+}
+function buyHeart(){
+  if(S.gems<30){ toast('Pas assez de gemmes'); return; }
+  S.gems-=30; S.hearts=5; S.heartsAt=0; save(); closeSheet(); renderExercise(); toast('Cœurs restaurés');
+}
+function quitLesson(){
+  openSheet(`<div class="center" style="padding:6px 4px"><h2 style="font-size:23px;margin-bottom:8px">Quitter la leçon ?</h2><p class="muted" style="font-size:14px;margin:0 0 18px">Votre progression sur cette leçon ne sera pas enregistrée.</p>
+  <button class="btn" onclick="closeSheet();go('home')">Oui, quitter</button><div style="height:9px"></div><button class="btn ghost" onclick="closeSheet()">Continuer la leçon</button></div>`);
+}
+function finish(){
+  if(L.mode==='review'){ S.reviews=(S.reviews||0)+1; save(); route={name:'result'}; render(); return; }
+  const acc=L.total?Math.round(100*(L.total-Math.min(L.total,L.nok))/(L.total)):100;
+  const id=L.lesson.id, prev=S.done[id];
+  const gain=Math.max(10,L.xp+10);
+  S.done[id]={best:Math.max(acc,prev?prev.best:0),date:dayKey(),xp:gain};
+  S.xp+=gain; S.gems+=4;
+  const t=dayKey();
+  if(S.lastDay!==t){
+    const y=new Date(); y.setDate(y.getDate()-1);
+    S.streak=(S.lastDay===dayKey(y))?S.streak+1:1;
+    S.lastDay=t;
+  }
+  S.best=Math.max(S.best||0,S.streak);
+  S.days[t]=(S.days[t]||0)+gain;
+  L.gain=gain; L.acc=acc;
+  save(); route={name:'result'}; render();
+}
+function viewResult(){
+  if(!L) return viewHome();
+  const rev=L.mode==='review';
+  return `<div class="screen result">
+    <div class="medal"><div><div class="xp">${rev?'OK':'+'+L.gain}</div><div class="lb">${rev?'révisé':'XP'}</div></div></div>
+    <div class="eyebrow">${rev?'Révision terminée':'Leçon terminée'}</div>
+    <h1 style="font-size:31px;margin:8px 0 6px">${rev?'Mémoire entretenue.':'Bien joué.'}</h1>
+    <p class="muted" style="font-size:14px;margin:0">${esc(L.lesson?L.lesson.title:'')}</p>
+    <div class="stats">
+      <div class="card"><b>${L.acc}%</b><span>réussite</span></div>
+      <div class="card"><b>${L.ok}</b><span>bonnes</span></div>
+      <div class="card"><b>${S.streak}</b><span>série</span></div>
+    </div>
+    <button class="btn gold" onclick="go('home')">Continuer</button>
+    <div style="height:9px"></div>
+    <button class="btn ghost" onclick="go('course','${L.lesson.course.id}')">Retour au parcours</button>
+  </div>`;
+}
+
+/* ---------- révision ---------- */
+function viewReview(){
+  const t=now();
+  const due=Object.keys(S.srs).filter(k=>S.srs[k].due<=t&&UIDX[k]);
+  const learned=Object.keys(S.srs).length;
+  const upcoming=Object.keys(S.srs).filter(k=>S.srs[k].due>t&&UIDX[k]).length;
+  return `<div class="screen wrap">
+    <div class="eyebrow">Mémoire</div>
+    <h1 style="font-size:33px;margin:8px 0 8px">Réviser</h1>
+    <p class="muted" style="font-size:14px;margin:0 0 20px">Credo replace chaque question au bon moment, juste avant que vous ne l'oubliiez.</p>
+    <div class="card" style="padding:22px;text-align:center;background:linear-gradient(160deg,var(--card),var(--paper-2))">
+      <div style="font-family:var(--serif);font-size:52px;line-height:1">${due.length}</div>
+      <div class="eyebrow" style="margin:4px 0 14px">question${due.length>1?'s':''} à revoir</div>
+      ${due.length?`<button class="btn gold" onclick="startReview()">Réviser maintenant</button>`:`<button class="btn ghost" onclick="toast('Rien à revoir pour le moment')">Tout est à jour</button>`}
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card"><div class="eyebrow">En mémoire</div><div style="font-family:var(--serif);font-size:26px;margin-top:4px">${learned}</div><div class="dim" style="font-size:11.5px">questions suivies</div></div>
+      <div class="card"><div class="eyebrow">À venir</div><div style="font-family:var(--serif);font-size:26px;margin-top:4px">${upcoming}</div><div class="dim" style="font-size:11.5px">dans les prochains jours</div></div>
+    </div>
+    <div class="card" style="padding:18px;margin-top:12px">
+      <div class="row" style="align-items:flex-start;gap:10px"><span style="color:var(--gold);font-size:17px">✦</span><p class="muted" style="font-size:13px;margin:0;line-height:1.5">Une bonne réponse repousse la question : 1 jour, 3 jours, une semaine, puis un mois. Une erreur la ramène au lendemain.</p></div>
+    </div>
+    <div class="sec"><div class="sec-h"><h2>Par thème</h2></div>
+      ${COURSES.map(c=>{const ls=courseLessons(c);const d=ls.filter(l=>S.done[l.id]).length;return `<div class="between" style="padding:11px 2px;border-bottom:1px solid var(--line-2)"><span class="row" style="font-size:14px;gap:7px">${SV[CSVG[c.id]]||''} ${esc(c.title)}</span><span class="dim" style="font-size:12px">${d}/${ls.length}</span></div>`}).join('')}
+    </div>
+  </div>`;
+}
+function startReview(){
+  const t=now();
+  let due=Object.keys(S.srs).filter(k=>S.srs[k].due<=t&&UIDX[k]);
+  if(!due.length){ toast('Rien à revoir'); return; }
+  due=shuffle(due).slice(0,12);
+  const items=due.map(k=>({ex:UIDX[k].ex,retry:0}));
+  S.hearts=Math.min(5,S.hearts+1); save();
+  const fake={id:'review',title:'Révision',course:{id:'review',title:'Révision'},exercises:[]};
+  L={lesson:fake,mode:'review',queue:items,i:0,ok:0,nok:0,xp:0,lost:0,st:{},total:items.length,answered:0};
+  go('lesson');
+}
+
+/* ---------- prières ---------- */
+let prayCat='Toutes';
+function viewPrayers(){
+  const cats=['Toutes',...new Set(PRAYERS.map(p=>p.cat))];
+  const list=PRAYERS.filter(p=>prayCat==='Toutes'||p.cat===prayCat);
+  return `<div class="screen wrap">
+    <div class="eyebrow">Bibliothèque</div>
+    <h1 style="font-size:33px;margin:8px 0 6px">Prières</h1>
+    <p class="muted" style="font-size:14px;margin:0 0 14px">Les textes essentiels, et de quoi prier en silence.</p>
+    <div class="chips-row">${cats.map(c=>`<button class="pill ${c===prayCat?'on':''}" onclick="prayCat='${esc(c)}';render()">${esc(c)}</button>`).join('')}</div>
+    ${list.map((p,i)=>`<button class="card press prayer" style="width:100%;text-align:left" onclick="openPrayer(${PRAYERS.indexOf(p)})">
+      <div class="between"><h3>${esc(p.title)}</h3><span class="dim" style="font-size:15px">›</span></div>
+      <p>${esc(p.cat)} · ${esc(p.sub)}</p></button>`).join('')}
+    <div class="card" style="padding:18px;margin-top:6px">
+      <div class="between"><div><div class="eyebrow">Silence</div><div class="serif" style="font-size:19px;margin-top:3px">Cinq minutes avec Dieu</div></div>
+      <button class="btn sm" id="timerBtn" onclick="startTimer()">Démarrer</button></div>
+      <div class="bar" style="margin-top:14px"><i id="timerBar" style="width:0%"></i></div>
+      <div class="dim" id="timerTxt" style="font-size:12px;margin-top:8px;text-align:center">5:00</div>
+    </div>
+  </div>`;
+}
+function openPrayer(i){
+  const p=PRAYERS[i];
+  openSheet(`<div style="padding:2px 2px 6px">
+    <div class="eyebrow">${esc(p.cat)}</div>
+    <h2 style="font-size:27px;margin:6px 0 4px">${esc(p.title)}</h2>
+    <div class="dim" style="font-size:12.5px;margin-bottom:16px">${esc(p.sub)}</div>
+    <div class="prayer-text">${p.body.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+    ${p.note?`<p class="dim" style="font-size:12px;line-height:1.5;border-top:1px solid var(--line-2);padding-top:12px">${esc(p.note)}</p>`:''}
+    <div style="height:8px"></div>
+    <button class="btn gold" onclick="markPrayed(${i})">${S.prayed[i]?'Priée à nouveau':'J\'ai prié'}</button>
+  </div>`);
+}
+function markPrayed(i){ S.prayed[i]=dayKey(); S.gems+=1; save(); closeSheet(); toast('+1 gemme'); render(); }
+let timerId=null;
+function startTimer(){
+  if(timerId){ clearInterval(timerId); timerId=null; $('#timerBtn').textContent='Démarrer'; return; }
+  let left=300; const total=300;
+  $('#timerBtn').textContent='Pause';
+  timerId=setInterval(()=>{
+    left--; const b=$('#timerBar'), t=$('#timerTxt');
+    if(!b||!t){clearInterval(timerId);timerId=null;return}
+    b.style.width=((total-left)/total*100)+'%'; t.textContent=Math.floor(left/60)+':'+pad(left%60);
+    if(left<=0){clearInterval(timerId);timerId=null; sGood(); toast('Cinq minutes de silence'); if($('#timerBtn'))$('#timerBtn').textContent='Démarrer';}
+  },1000);
+}
+
+/* ---------- catéchisme ---------- */
+let catQ='';
+function viewCatechism(){
+  const list=CATECHISM.filter(c=>!catQ||norm(c.q+' '+c.a).includes(norm(catQ)));
+  return `<div class="screen wrap">
+    <button class="back" onclick="go('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="eyebrow">Bibliothèque</div>
+    <h1 style="font-size:33px;margin:8px 0 6px">Catéchisme</h1>
+    <p class="muted" style="font-size:14px;margin:0 0 16px">Les grandes questions de la foi, en réponses courtes.</p>
+    <input id="cats" class="input" placeholder="Chercher : baptême, Esprit, pardon…" value="${esc(catQ)}" oninput="catQ=this.value;render();const el=document.getElementById('cats');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}" style="margin-bottom:8px">
+    <div style="margin-top:8px">${list.map((c,i)=>`<div class="acc" onclick="this.classList.toggle('open')">
+      <button><span>${esc(c.q)}</span><span class="pm">+</span></button>
+      <div class="ans">${esc(c.a)}${c.free?`<div class="dim" style="font-size:11.5px;margin-top:8px;font-style:italic">${esc(c.free)}</div>`:''}</div>
+    </div>`).join('')||'<div class="empty">Aucun résultat.</div>'}</div>
+  </div>`;
+}
+
+/* ---------- plan de lecture ---------- */
+function viewPlan(){
+  const done=Object.keys(S.planDone).length;
+  return `<div class="screen wrap">
+    <button class="back" onclick="go('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="eyebrow">Bibliothèque</div>
+    <h1 style="font-size:33px;margin:8px 0 6px">Lecture</h1>
+    <p class="muted" style="font-size:14px;margin:0 0 14px">Trente jours pour traverser la Bible, un passage à la fois.</p>
+    <div class="card" style="padding:16px;margin-bottom:10px"><div class="between"><span style="font-size:13px;font-weight:600">${done} / ${PLAN.length} jours</span><span class="dim" style="font-size:12px">${Math.round(pct(done,PLAN.length)*100)}%</span></div><div class="bar" style="margin-top:10px"><i style="width:${pct(done,PLAN.length)*100}%"></i></div></div>
+    ${PLAN.map((d,i)=>`<div class="day ${S.planDone[i]?'done':''}" onclick="togglePlan(${i})">
+      <div class="num">${S.planDone[i]?'✓':i+1}</div>
+      <div style="flex:1"><b>${esc(d.ref)}</b><span>${esc(d.theme)}</span></div>
+      <div class="tick">${S.planDone[i]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>':''}</div>
+    </div>`).join('')}
+  </div>`;
+}
+function togglePlan(i){ if(S.planDone[i])delete S.planDone[i]; else {S.planDone[i]=1;S.gems+=1;} save(); render(); }
+
+/* ---------- profil ---------- */
+function viewMe(){
+  const badges=achievements();
+  const days=S.days||{};
+  const last7=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-(6-k));return {k:dayKey(d),v:days[dayKey(d)]||0}});
+  const max=Math.max(1,...last7.map(x=>x.v));
+  return `<div class="screen wrap">
+    <div class="eyebrow">Compte</div>
+    <h1 style="font-size:33px;margin:8px 0 16px">Moi</h1>
+    <div class="card pf-head">
+      <div class="pf-av">${esc((S.name||'A')[0].toUpperCase())}</div>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px">${esc(S.name||'Ami')}</div><div class="dim" style="font-size:12.5px">Objectif ${S.goal} XP · ${totalDone()} leçons</div></div>
+      <button class="pill" onclick="editName()">Modifier</button>
+    </div>
+    <div class="grid2" style="margin-top:11px">
+      <div class="card"><div class="eyebrow">XP total</div><div style="font-family:var(--serif);font-size:26px">${S.xp}</div></div>
+      <div class="card"><div class="eyebrow">Série</div><div style="font-family:var(--serif);font-size:26px">${S.streak} <span style="font-size:13px;color:var(--ink-3)">j</span></div></div>
+      <div class="card"><div class="eyebrow">Meilleure série</div><div style="font-family:var(--serif);font-size:26px">${S.best||S.streak}</div></div>
+      <div class="card"><div class="eyebrow">Gemmes</div><div style="font-family:var(--serif);font-size:26px">${S.gems}</div></div>
+    </div>
+    <div class="sec"><div class="sec-h"><h2>Sept derniers jours</h2></div>
+      <div class="card" style="padding:18px 16px 12px">
+        <div style="display:flex;align-items:flex-end;gap:9px;height:96px">
+          ${last7.map(x=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%">
+            <div style="width:100%;border-radius:7px 7px 3px 3px;background:${x.v?'linear-gradient(180deg,var(--gold-2),var(--gold))':'var(--paper-2)'};height:${Math.max(6,x.v/max*100)}%"></div>
+            <span class="dim" style="font-size:10px">${['L','M','M','J','V','S','D'][new Date(x.k).getDay()===0?6:new Date(x.k).getDay()-1]}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-h"><h2>Distinctions</h2><span class="dim" style="font-size:12px">${badges.filter(b=>b.on).length}/${badges.length}</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px">
+        ${badges.map(b=>`<div class="badge ${b.on?'on':''}"><div class="em">${SV[b.ic]}</div><div>${esc(b.t)}</div></div>`).join('')}
+      </div>
+    </div>
+    <div class="sec"><div class="sec-h"><h2>Réglages</h2></div>
+      <div class="card" style="padding:6px 16px">
+        <div class="between" style="padding:13px 0;border-bottom:1px solid var(--line-2)"><span style="font-size:14.5px;font-weight:600">Objectif quotidien</span>
+          <div class="seg-ctrl" style="width:170px">${[20,30,60].map(g=>`<button class="${S.goal===g?'on':''}" onclick="S.goal=${g};save();render()">${g}</button>`).join('')}</div></div>
+        <div class="between" style="padding:13px 0;border-bottom:1px solid var(--line-2)"><span style="font-size:14.5px;font-weight:600">Thème sombre</span>
+          <button class="pill" onclick="S.theme=S.theme==='dark'?'light':'dark';save();render()">${S.theme==='dark'?'Activé':'Désactivé'}</button></div>
+        <div class="between" style="padding:13px 0;border-bottom:1px solid var(--line-2)"><span style="font-size:14.5px;font-weight:600">Sons</span>
+          <button class="pill" onclick="S.sound=!S.sound;save();render()">${S.sound?'Activés':'Coupés'}</button></div>
+        <div class="between" style="padding:13px 0"><span style="font-size:14.5px;font-weight:600">Recommencer</span>
+          <button class="pill" style="color:var(--no)" onclick="resetAll()">Effacer</button></div>
+      </div>
+    </div>
+    <p class="dim center" style="font-size:11px;margin-top:22px;line-height:1.6">Credo · contenu œcuménique<br>Vos données restent sur cet appareil.</p>
+  </div>`;
+}
+function achievements(){
+  const t=totalDone();
+  return [
+    {ic:'star',t:'Premier pas',on:t>=1},
+    {ic:'book',t:'Cinq leçons',on:t>=5},
+    {ic:'crown',t:'Quinze leçons',on:t>=15},
+    {ic:'medal',t:'Parcours fini',on:COURSES.some(c=>doneCount(c)===courseLessons(c).length)},
+    {ic:'flame',t:'3 jours',on:(S.best||0)>=3},
+    {ic:'flame',t:'7 jours',on:(S.best||0)>=7},
+    {ic:'sun',t:'30 jours',on:(S.best||0)>=30},
+    {ic:'bolt',t:'500 XP',on:S.xp>=500},
+  ];
+}
+function editName(){
+  openSheet(`<div style="padding:4px"><h2 style="font-size:23px;margin-bottom:12px">Votre prénom</h2>
+    <input class="input" id="nm" value="${esc(S.name||'')}" placeholder="Prénom">
+    <div style="height:12px"></div><button class="btn" onclick="S.name=($('#nm').value||'Ami').trim();save();closeSheet();render()">Enregistrer</button></div>`);
+}
+function resetAll(){
+  openSheet(`<div class="center" style="padding:6px 4px"><h2 style="font-size:22px;margin-bottom:8px">Tout effacer ?</h2><p class="muted" style="font-size:14px;margin:0 0 18px">XP, série, progression et révisions seront perdus.</p>
+  <button class="btn" style="background:var(--no);color:#fff" onclick="localStorage.removeItem('${KEY}');location.reload()">Effacer définitivement</button><div style="height:9px"></div><button class="btn ghost" onclick="closeSheet()">Annuler</button></div>`);
+}
+
+/* ---------- srs ---------- */
+const BOX=[0,1,3,7,16,35];
+const GPAY={};
+function srsUpdate(uid,ok){
+  const cur=S.srs[uid]||{box:0,due:0,lapses:0};
+  const box=ok?Math.min(5,(cur.box||0)+1):0;
+  const days=BOX[box];
+  S.srs[uid]={box,due:now()+days*864e5,lapses:(cur.lapses||0)+(ok?0:1)};
+}
+/* enregistrer le srs à chaque réponse */
+const _showFb=showFb;
+showFb=function(ok,e,good,it){ try{srsUpdate(it.ex.uid,ok)}catch(err){} _showFb(ok,e,good,it); };
+
+/* ---------- sheet / toast / confetti ---------- */
+function openSheet(html){
+  const s=document.getElementById('sheet'), b=document.getElementById('sheetbg');
+  s.innerHTML='<div class="grab"></div>'+html; b.style.display='block'; requestAnimationFrame(()=>{b.classList.add('on');s.classList.add('on')});
+}
+function closeSheet(silent){
+  const s=document.getElementById('sheet'), b=document.getElementById('sheetbg');
+  s.classList.remove('on'); b.classList.remove('on');
+  setTimeout(()=>{ if(!s.classList.contains('on')) b.style.display='none'; },silent?0:300);
+}
+document.getElementById('sheetbg').addEventListener('click',()=>closeSheet());
+let tId=null;
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(tId); tId=setTimeout(()=>t.classList.remove('on'),1800);
+}
+function confetti(){
+  const c=document.createElement('canvas'); c.className='confetti'; c.width=innerWidth*2; c.height=innerHeight*2;
+  c.style.width='100%'; c.style.height='100%'; document.body.appendChild(c);
+  const x=c.getContext('2d'); x.scale(2,2);
+  const cols=['#C9A227','#E3C766','#131A2A','#A9503A','#4F6F58'];
+  const ps=[...Array(70)].map(()=>({x:innerWidth/2+(Math.random()-.5)*180,y:innerHeight*.32,vx:(Math.random()-.5)*7,vy:-Math.random()*9-3,r:Math.random()*6+3,a:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;
+  (function loop(){
+    f++; x.clearRect(0,0,innerWidth,innerHeight);
+    ps.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.a+=.12;
+      x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=Math.max(0,1-f/120);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore();});
+    if(f<120)requestAnimationFrame(loop); else c.remove();
+  })();
+}
+
+/* ---------- clavier ---------- */
+document.addEventListener('keydown',e=>{
+  if(route.name!=='lesson')return;
+  if(e.key>='1'&&e.key<='4'){ const i=+e.key-1; if($$('#opts .opt').length>i) pick(i); }
+  if(e.key==='Enter'){ const fb=document.getElementById('fb'); if(fb.classList.contains('on')){ const b=fb.querySelector('button'); if(b)b.click(); } else check(); }
+});
+
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.documentElement.setAttribute('data-theme',S.theme);
+  if(!S.onboarded) ob.name=S.name||'';
+  render();
+});
+/* ================= Credo — parcours par chapitres ================= */
+const CHAPTERS=window.CHAPTERS;
+const CH=[];
+CHAPTERS.levels.forEach(lv=>lv.modules.forEach(m=>m.chapters.forEach(c=>{c.level=lv;c.module=m;CH.push(c)})));
+const byN=n=>CH.find(c=>c.n===n);
+S.chapterDone=S.chapterDone||{}; S.answers=S.answers||{};
+const chapDone=()=>Object.keys(S.chapterDone).length;
+const modDone=m=>m.chapters.filter(c=>S.chapterDone[c.n]).length;
+const nextChapter=()=>CH.find(c=>c.ready&&!S.chapterDone[c.n]);
+let expTab='ess';
+
+function viewNav(){
+  const act=["home","module","chapter","retenir","old"].includes(route.name)?"home":route.name;
+  const t=[["home","Parcours",ICON.path],["review","Réviser",ICON.review],["prayers","Prières",ICON.book],["me","Moi",ICON.me]];
+  return "<nav>"+t.map(([k,l,i])=>`<button class="${act===k?"on":""}" onclick="go(\"${k}\")">${i}<span>${l}</span></button>`).join("")+"</nav>";
+}
+
+/* ---------- accueil ---------- */
+function viewHome(){
+  const today=S.days[dayKey()]||0, p=pct(today,S.goal);
+  const nc=nextChapter(); const h=new Date().getHours();
+  const hello=h<6?'Bonne nuit':h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir';
+  const dateStr=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const v=VERSES[Math.floor((new Date().setHours(0,0,0,0))/864e5)%VERSES.length];
+  return `<div class="screen">
+    <div class="top">
+      <div class="row" style="gap:12px">
+        <div class="avatar">${esc((S.name||'A')[0].toUpperCase())}</div>
+        <div><div class="eyebrow">${esc(dateStr)}</div><div style="font-weight:700;font-size:15px">${hello}, ${esc(S.name||'Ami')}</div></div>
+      </div>
+      <div class="row" style="gap:7px">
+        <div class="pill">${SV.flame}<span class="n">${S.streak}</span></div>
+        <div class="pill">${SV.gem}<span class="n">${S.gems}</span></div>
+      </div>
+    </div>
+    <div class="wrap" style="padding-top:8px">
+      <div class="card goal">
+        ${ring(p)}
+        <div style="flex:1">
+          <div class="eyebrow">Objectif du jour</div>
+          <div style="font-family:var(--serif);font-size:21px;margin:2px 0">${today} / ${S.goal} XP</div>
+          <div class="dim" style="font-size:12.5px">${p>=1?'Objectif atteint, bravo.':'Encore '+(S.goal-today)+' XP pour la série.'}</div>
+        </div>
+      </div>
+      ${nc?`<button class="card press hero" style="width:100%;margin-top:14px;padding:18px;text-align:left;background:#141C2C;border:none" onclick="openChapter(${nc.n})">
+        <div class="between">
+          <div style="flex:1">
+            <div class="eyebrow" style="color:var(--gold-2)">Chapitre ${nc.n} · ${esc(nc.module.name)}</div>
+            <div style="font-family:var(--serif);font-size:22px;color:#FAF7F0;margin-top:3px;line-height:1.15">${esc(nc.title)}</div>
+            <div style="color:rgba(250,247,240,.65);font-size:12.5px;margin-top:5px">${esc(nc.ref)} · lecture puis exercices</div>
+          </div>
+          <div class="play" style="width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#E3C766,#B8901F);display:grid;place-items:center;flex:none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#1A1508"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </button>`:`<div class="card" style="margin-top:14px;padding:18px;text-align:center"><div class="serif" style="font-size:20px">Chapitre terminé.</div><p class="dim" style="font-size:13px;margin:6px 0 12px">La suite du parcours est en préparation.</p><button class="btn sm gold" onclick="go('review')" style="margin:0 auto">Réviser</button></div>`}
+
+      <div class="sec">
+        <div class="sec-h"><h2>Le parcours</h2><span class="dim" style="font-size:12px">${chapDone()}/60 chapitres</span></div>
+        ${CHAPTERS.levels.map(lv=>{
+          const tot=lv.modules.reduce((a,m)=>a+m.chapters.length,0);
+          const dn=lv.modules.reduce((a,m)=>a+modDone(m),0);
+          return `<div style="margin-bottom:18px">
+            <div class="between" style="margin:0 2px 9px"><span class="eyebrow">Niveau ${lv.n} · ${esc(lv.name)}</span><span class="dim" style="font-size:11.5px">${dn}/${tot}</span></div>
+            ${lv.modules.map(m=>`<button class="card press" style="width:100%;text-align:left;padding:15px;margin-bottom:9px" onclick="go('module','${m.id}')">
+              <div class="between" style="gap:10px">
+                <div style="flex:1;min-width:0">
+                  <div style="font-weight:600;font-size:15.5px">${esc(m.name)}</div>
+                  <div class="dim" style="font-size:12px;margin-top:2px">${esc(m.ref)} · ${m.chapters.length} chapitres</div>
+                  <div class="bar" style="margin-top:9px;height:5px"><i style="width:${pct(modDone(m),m.chapters.length)*100}%"></i></div>
+                </div>
+                <span class="dim" style="font-size:16px">›</span>
+              </div>
+            </button>`).join('')}
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><h2>Un peu plus</h2></div>
+        <div class="mini">
+          <button class="card press" onclick="go('catechism')" style="text-align:left"><span class="mi">${SV.book}</span><div><b>Catéchisme</b><div class="dim" style="font-size:11.5px">${CATECHISM.length} questions</div></div></button>
+          <button class="card press" onclick="go('prayers')" style="text-align:left"><span class="mi">${SV.candle}</span><div><b>Prières</b><div class="dim" style="font-size:11.5px">${PRAYERS.length} textes</div></div></button>
+          <button class="card press" onclick="go('plan')" style="text-align:left"><span class="mi">${SV.calendar}</span><div><b>Lecture</b><div class="dim" style="font-size:11.5px">${Object.keys(S.planDone).length}/${PLAN.length} jours</div></div></button>
+          <button class="card press" onclick="go('review')" style="text-align:left"><span class="mi">${SV.refresh}</span><div><b>Révision</b><div class="dim" style="font-size:11.5px">${dueCount()?dueCount()+' à revoir':'à jour'}</div></div></button>
+        </div>
+        <button class="btn ghost" style="margin-top:12px" onclick="go('old')">Revoir les 36 leçons thématiques</button>
+      </div>
+
+      ${v?`<div class="sec"><div class="card" style="padding:20px;background:linear-gradient(160deg,var(--card),var(--paper-2))">
+        <div class="eyebrow">Verset du jour</div>
+        <p class="serif" style="font-size:19px;line-height:1.45;margin:8px 0;font-style:italic">« ${esc(v.text)} »</p>
+        <div class="dim" style="font-size:12px;letter-spacing:.04em">${esc(v.ref)}</div>
+      </div></div>`:''}
+      <div style="height:8px"></div>
+    </div>
+  </div>`;
+}
+
+/* ---------- module ---------- */
+function viewModule(mid){
+  let m=null,lv=null;
+  CHAPTERS.levels.forEach(l=>l.modules.forEach(x=>{if(x.id===mid){m=x;lv=l}}));
+  if(!m) return viewHome();
+  return `<div class="screen">
+    <div class="top"><button class="back" onclick="go('home')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="pill">${modDone(m)}/${m.chapters.length}</div></div>
+    <div class="path-head">
+      <div class="eyebrow">Niveau ${lv.n} · ${esc(lv.name)}</div>
+      <h1 style="font-size:31px;margin:7px 0 6px">${esc(m.name)}</h1>
+      <p class="muted" style="font-size:14px;margin:0">${esc(m.ref)} — quatre étapes, un texte à chaque fois.</p>
+      <div class="bar" style="margin-top:14px"><i style="width:${pct(modDone(m),m.chapters.length)*100}%"></i></div>
+    </div>
+    <div class="wrap" style="padding-top:16px">
+      <div class="eyebrow" style="margin-bottom:10px">Chapitres</div>
+      ${m.chapters.map(c=>{
+        const done=!!S.chapterDone[c.n];
+        return `<button class="card press crow ${done?'done':''} ${c.ready?'':'soon'}" onclick="openChapter(${c.n})">
+          <div class="cnum">${done?'✓':c.n}</div>
+          <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">${esc(c.title)}</div><div class="dim" style="font-size:12px;margin-top:2px">${esc(c.ref)}</div></div>
+          <span class="dim" style="font-size:12px">${c.ready?(done?'relire':'lire'):'bientôt'}</span>
+        </button>`;
+      }).join('')}
+      <div class="card" style="padding:15px;margin-top:6px">
+        <div class="row" style="align-items:flex-start;gap:9px"><span style="color:var(--gold);font-size:15px">✦</span>
+        <p class="muted" style="font-size:12.5px;margin:0;line-height:1.5">Chaque chapitre suit le même rythme : un texte, son explication, des questions, un verset à retenir, une question pour vous.</p></div>
+      </div>
+    </div>
+  </div>`;
+}
+function openChapter(n){
+  const c=byN(n); if(!c)return;
+  if(!c.ready){ toast('Ce chapitre arrive bientôt'); return; }
+  go('chapter',n);
+}
+
+/* ---------- chapitre : lecture ---------- */
+function viewChapter(){
+  const n=route.param; const c=byN(n); if(!c) return viewHome();
+  const fs=S.fs||17;
+  return `<div class="screen">
+    <div class="top">
+      <button class="back" onclick="go('module','${c.module.id}')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="pill">Chapitre ${c.n} · ${esc(c.module.name)}</div>
+    </div>
+    <div class="wrap" style="padding-top:6px">
+      <div class="eyebrow">Niveau ${c.level.n} · ${esc(c.level.name)}</div>
+      <h1 style="font-size:32px;margin:8px 0 4px">${esc(c.title)}</h1>
+      <div class="dim" style="font-size:13px;letter-spacing:.03em">${esc(c.ref)}</div>
+      <p class="muted" style="font-size:15px;line-height:1.55;margin:16px 0 18px">${esc(c.open)}</p>
+
+      <div class="card reading" style="padding:18px 18px 10px">
+        <div class="between" style="margin-bottom:10px">
+          <div class="eyebrow">Le texte</div>
+          <div class="row" style="gap:6px">
+            <button class="pill" style="padding:4px 9px" onclick="setFs(${fs-1})">A−</button>
+            <button class="pill" style="padding:4px 9px" onclick="setFs(${fs+1})">A+</button>
+          </div>
+        </div>
+        <div class="verse" style="font-size:${fs}px">
+          ${c.text.map(([v,t])=>`<p style="margin:0 0 11px"><span class="v">${v}</span>${esc(t)}</p>`).join('')}
+        </div>
+        <div class="dim" style="font-size:11.5px;border-top:1px solid var(--line-2);padding-top:10px;margin-top:4px">Traduction Louis Segond 1910.</div>
+      </div>
+
+      <button class="btn gold" style="margin-top:14px" onclick="explain(${n})">Expliquer ce texte</button>
+      <button class="btn ghost" style="margin-top:9px" onclick="startChapter(${n})">Passer aux questions</button>
+      <p class="dim center" style="font-size:11.5px;margin-top:10px">Vous pouvez relire le texte à tout moment.</p>
+    </div>
+  </div>`;
+}
+function setFs(v){ S.fs=Math.max(15,Math.min(22,v)); save(); render(); }
+
+function explain(n,tab){
+  expTab=tab||expTab||'ess';
+  const c=byN(n); const e=c.explain;
+  let body='';
+  if(expTab==='ess') body=e.ess.map(x=>`<p style="font-size:15px;line-height:1.55;margin:0 0 12px">${esc(x)}</p>`).join('');
+  else if(expTab==='mots') body=e.mots.map(([k,v])=>`<div style="margin-bottom:13px"><div style="font-weight:600;font-size:14.5px">${esc(k)}</div><div class="muted" style="font-size:13.5px;line-height:1.5">${esc(v)}</div></div>`).join('');
+  else body=e.ctx.map(x=>`<p style="font-size:15px;line-height:1.55;margin:0 0 12px">${esc(x)}</p>`).join('');
+  openSheet(`<div>
+    <div class="eyebrow">Explication · ${esc(c.ref)}</div>
+    <h2 style="font-size:23px;margin:6px 0 14px">Comprendre le texte</h2>
+    <div class="tabs">
+      <button class="${expTab==='ess'?'on':''}" onclick="explain(${n},'ess')">L'essentiel</button>
+      <button class="${expTab==='mots'?'on':''}" onclick="explain(${n},'mots')">Les mots</button>
+      <button class="${expTab==='ctx'?'on':''}" onclick="explain(${n},'ctx')">Le contexte</button>
+    </div>
+    ${body}
+    <div style="height:6px"></div>
+    <button class="btn gold" onclick="closeSheet();startChapter(${n})">J'ai compris, aux questions</button>
+    <div style="height:8px"></div>
+    <button class="btn ghost" onclick="closeSheet()">Relire le texte</button>
+  </div>`);
+}
+
+/* ---------- lancer les exercices du chapitre ---------- */
+function startChapter(n){
+  const c=byN(n); if(!c||!c.ready){ toast('Chapitre bientôt disponible'); return; }
+  const obj={id:'ch'+n,title:c.title,exercises:c.exercises,course:{id:'chapters',title:'Chapitre '+n}};
+  obj.exercises.forEach((e,i)=>{ if(!e.uid) e.uid='ch'+n+'#'+i; UIDX[e.uid]={lesson:obj,ex:e}; });
+  startLesson(obj,'chapter');
+  L.queue=c.exercises.map(e=>({ex:e,retry:0}));
+  L.total=L.queue.length; L.i=0;
+  render();
+}
+
+/* ---------- fin de chapitre : retenir ---------- */
+function viewRetenir(){
+  const n=route.param; const c=byN(n); if(!c) return viewHome();
+  const ans=S.answers[n]||{}; const done=!!S.chapterDone[n];
+  return `<div class="screen wrap">
+    <div class="eyebrow">Chapitre ${n} · exercices terminés</div>
+    <h1 style="font-size:30px;margin:8px 0 4px">${esc(c.title)}</h1>
+    <div class="dim" style="font-size:13px">${esc(c.ref)}</div>
+    ${(L&&L.mode==="chapter")?`<div class="row" style="gap:7px;margin-top:10px"><span class="pill">${L.total} exercices</span><span class="pill" style="color:var(--ok)">${L.acc}%</span><span class="pill">+${L.gain} XP</span></div>`:""}
+
+    <div class="card" style="padding:18px;margin-top:18px">
+      <div class="eyebrow">À retenir</div>
+      <p class="serif" style="font-size:19px;line-height:1.55;margin:8px 0 12px">${esc(c.verse.blank)}</p>
+      <input id="vinput" class="input" placeholder="Le mot manquant" value="${esc(ans.v||'')}" onkeydown="if(event.key==='Enter')checkVerse(${n})">
+      <button class="btn sm" style="margin-top:10px" onclick="checkVerse(${n})">Vérifier</button>
+      <div id="vmsg" class="dim" style="font-size:12.5px;margin-top:8px">${esc(c.verse.ref)}</div>
+    </div>
+
+    <div class="card" style="padding:18px;margin-top:12px">
+      <div class="eyebrow">Pour vous</div>
+      <p style="font-size:15px;line-height:1.5;margin:6px 0 10px">${esc(c.question)}</p>
+      <textarea class="input" rows="4" placeholder="Votre réponse reste sur votre téléphone." oninput="S.answers[${n}]=Object.assign({},S.answers[${n}],{q:this.value});save()">${esc(ans.q||'')}</textarea>
+    </div>
+
+    <div class="card" style="padding:18px;margin-top:12px;background:linear-gradient(160deg,var(--card),var(--paper-2))">
+      <div class="eyebrow">Prière</div>
+      <p class="serif" style="font-size:17px;line-height:1.6;margin:8px 0 0">${esc(c.prayer)}</p>
+    </div>
+
+    <button class="btn gold" style="margin-top:16px" onclick="finishChapter(${n})">${done?'Revenir à la carte':'Terminer le chapitre'}</button>
+  </div>`;
+}
+function checkVerse(n){
+  const c=byN(n); const el=document.getElementById('vinput'); const msg=document.getElementById('vmsg');
+  if(!el) return;
+  const ok=norm(el.value)===norm(c.verse.answer);
+  S.answers[n]=Object.assign({},S.answers[n],{v:el.value}); save();
+  if(ok){ msg.innerHTML='<span style="color:var(--ok);font-weight:600">Exact. '+esc(c.verse.text)+'</span>'; sGood(); }
+  else { msg.innerHTML='<span style="color:var(--no);font-weight:600">Presque. Relisez '+esc(c.verse.ref)+' et réessayez.</span>'; sBad(); }
+}
+function finishChapter(n){
+  if(!S.chapterDone[n]){ S.chapterDone[n]=1; S.gems+=2; save(); toast('Chapitre '+n+' terminé'); }
+  go('home');
+}
+
+/* ---------- anciennes leçons ---------- */
+function viewOld(){
+  return `<div class="screen wrap">
+    <button class="back" onclick="go('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="eyebrow">Bibliothèque</div>
+    <h1 style="font-size:31px;margin:8px 0 6px">Leçons thématiques</h1>
+    <p class="muted" style="font-size:14px;margin:0 0 16px">L'ancien parcours, à revoir librement, sans ordre imposé.</p>
+    ${COURSES.map(c=>`<button class="card press" style="width:100%;text-align:left;display:flex;gap:13px;align-items:center;padding:15px;margin-bottom:10px" onclick="go('course','${c.id}')">
+      <div class="cnum">${SV[CSVG[c.id]]||'✦'}</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">${esc(c.title)}</div><div class="dim" style="font-size:12px">${doneCount(c)}/${courseLessons(c).length} leçons</div></div>
+      <span class="dim">›</span></button>`).join('')}
+  </div>`;
+}
+
+/* ---------- routeur ---------- */
+function render(){
+  refillHearts();
+  document.documentElement.setAttribute('data-theme',S.theme);
+  const tabRoute=['home','module','chapter','retenir','old'].includes(route.name)?'home':route.name;
+  const nav=S.onboarded&&['home','review','prayers','me'].includes(tabRoute);
+  const app=document.getElementById('app');
+  let html='';
+  if(!S.onboarded) html=viewOnboard();
+  else if(route.name==='home') html=viewHome();
+  else if(route.name==='module') html=viewModule(route.param);
+  else if(route.name==='chapter') html=viewChapter();
+  else if(route.name==='retenir') html=viewRetenir();
+  else if(route.name==='old') html=viewOld();
+  else if(route.name==='course') html=viewCourse(route.param);
+  else if(route.name==='lesson') html=viewLesson();
+  else if(route.name==='result') html=viewResult();
+  else if(route.name==='review') html=viewReview();
+  else if(route.name==='prayers') html=viewPrayers();
+  else if(route.name==='me') html=viewMe();
+  else if(route.name==='catechism') html=viewCatechism();
+  else if(route.name==='plan') html=viewPlan();
+  app.innerHTML=html+(nav?viewNav():'');
+  if(route.name==='lesson') mountLesson();
+  if(route.name==='result') confetti();
+}
+
+/* ---------- fin de séance ---------- */
+function finish(){
+  if(L.mode==='review'){ S.reviews=(S.reviews||0)+1; L.acc=L.total?Math.round(100*(L.total-Math.min(L.total,L.nok))/L.total):100; save(); route={name:'result'}; render(); return; }
+  const acc=L.total?Math.round(100*(L.total-Math.min(L.total,L.nok))/L.total):100;
+  const gain=Math.max(10,L.xp+10);
+  L.acc=acc; L.gain=gain; S.xp+=gain; S.gems+=3;
+  const t=dayKey();
+  if(S.lastDay!==t){ const y=new Date(); y.setDate(y.getDate()-1); S.streak=(S.lastDay===dayKey(y))?S.streak+1:1; S.lastDay=t; }
+  S.best=Math.max(S.best||0,S.streak);
+  S.days[t]=(S.days[t]||0)+gain;
+  if(L.mode==='chapter'){ save(); route={name:'retenir',param:+String(L.lesson.id).replace('ch','')}; render(); return; }
+  const id=L.lesson.id, prev=S.done[id];
+  S.done[id]={best:Math.max(acc,prev?prev.best:0),date:dayKey(),xp:gain};
+  save(); route={name:'result'}; render();
+}
+render();
+</script>
+</body>
+</html>
