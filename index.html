@@ -337,6 +337,13 @@ nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px
 .lv.soon::before{opacity:.45}
 .lv .lvh,.lv .mod,.lv .lvb{position:relative;z-index:1}
 .lv .mod{background:color-mix(in srgb,var(--card) 94%,var(--lv) 6%)}
+.path-head{position:relative;isolation:isolate}
+.path-head::before{content:"";position:absolute;inset:-20px -12px -12px -12px;border-radius:32px;background:radial-gradient(115% 155% at 8% -2%,color-mix(in srgb,var(--halo,#B8901F) 46%,transparent),transparent 64%);filter:blur(18px);z-index:-1;pointer-events:none}
+.path-head>*{position:relative}
+.chead{position:relative;isolation:isolate;padding:10px 2px 6px;margin:-10px -2px 16px}
+.chead::before{content:"";position:absolute;inset:-14px -14px -10px -14px;border-radius:32px;background:radial-gradient(120% 165% at 10% 4%,color-mix(in srgb,var(--halo,#B8901F) 46%,transparent),transparent 64%);filter:blur(18px);z-index:-1;pointer-events:none}
+.dark .path-head::before,[data-theme="dark"] .path-head::before{background:radial-gradient(120% 175% at 6% -22%,color-mix(in srgb,var(--halo,#B8901F) 44%,transparent),transparent 64%)}
+.dark .chead::before,[data-theme="dark"] .chead::before{background:radial-gradient(135% 195% at 6% -26%,color-mix(in srgb,var(--halo,#B8901F) 44%,transparent),transparent 64%)}
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0EAIAAADiP00mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRP///////wlY99wAAALeSURBVHja7d0hThxhAIbhbsMNxo3oASYh4QAoLlDBFdb3BggsGkfSEyBrUcgVJBsEhp5hRX0FF+ClG/5M8zwH+PPNiDf/qNlM0zwvyxeAd/s6egCwPsIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejBzDG09P9/fn5sU7bbq8e9vvd7vn2cBj9ZHwGNw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g20zTPC/L6Bnrc9x/rzLW2dnl5ePj6BVr4sYBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejB6zVdnv1sN+PXvFxd3fXF6enxzrt5ubn99dvLy+/f/z5NfrJ+AzC8UG73fPt4TB6xT+5ON5Rb8n4D94J7+RTBciEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8g20zTPyzJ6BrAmbhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9hepdzHUw8k1vAAAAABJRU5ErkJggg==">
 <meta name="description" content="Credo — apprendre la foi chrétienne, cinq minutes par jour.">
@@ -2389,9 +2396,9 @@ function viewModule(mid){
   return `<div class="screen">
     <div class="top"><button class="back" onclick="go('home')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="pill">${modDone(m)}/${m.chapters.length}</div></div>
-    <div class="path-head">
+    <div class="path-head" style="--halo:${LV[lv.n]||'#B8901F'}">
       <div class="eyebrow">${dot(lv.n)}Niveau ${lv.n} · ${esc(lv.name)}</div>
-      <h1 style="font-size:31px;margin:7px 0 6px">${esc(m.name)}</h1>
+      <h1 class="thalo" style="--halo:${LV[lv.n]||'#B8901F'};font-size:31px;margin:7px 0 6px">${esc(m.name)}</h1>
       <p class="muted" style="font-size:14px;margin:0">${esc(m.ref)} — quatre étapes, un texte à chaque fois.</p>
       <div class="bar" style="margin-top:14px"><i style="width:${pct(modDone(m),m.chapters.length)*100}%"></i></div>
     </div>
@@ -2434,10 +2441,12 @@ function viewChapter(){
       <div class="pill">Chapitre ${c.n} · ${esc(c.module.name)}</div>
     </div>
     <div class="wrap padcta" style="padding-top:6px">
+      <div class="chead" style="--halo:${LV[c.level.n]||'#B8901F'}">
       <div class="eyebrow">${dot(c.level.n)}Niveau ${c.level.n} · ${esc(c.level.name)}</div>
-      <h1 style="font-size:32px;margin:8px 0 4px">${esc(c.title)}</h1>
+      <h1 class="thalo" style="--halo:${LV[c.level.n]||'#B8901F'};font-size:32px;margin:8px 0 4px">${esc(c.title)}</h1>
       <div class="dim" style="font-size:13px;letter-spacing:.03em">${esc(c.ref)}</div>
       <div class="est" style="margin-top:5px">≈ ${estMin(c)} min de lecture · ${c.exercises.length} questions</div>
+      </div>
       <p class="muted" style="font-size:15px;line-height:1.55;margin:16px 0 18px">${esc(c.open)}</p>
 
       <div class="card reading" style="padding:18px 18px 10px">
