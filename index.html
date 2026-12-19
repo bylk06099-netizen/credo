@@ -308,6 +308,16 @@ nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px
 .cta .btn.gold{flex:1.5}
 .padcta{padding-bottom:104px}
 .est{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-3)}
+.mod{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line-2);border-radius:18px;padding:14px 15px;margin-bottom:9px}
+.mod.here{border-color:color-mix(in srgb,var(--gold) 45%,var(--line-2));box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 10%,transparent)}
+.mod .mh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.mod .mn{font-weight:600;font-size:15.5px}
+.mod .mc{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.mod .mr{font-size:12px;color:var(--ink-3);margin-top:2px}
+.dots{display:flex;gap:6px;margin-top:11px}
+.dots i{height:5px;flex:1;border-radius:99px;background:var(--line-2)}
+.dots i.d{background:linear-gradient(90deg,var(--gold-2),var(--gold))}
+.dots i.c{background:var(--ink)}
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0EAIAAADiP00mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRP///////wlY99wAAALeSURBVHja7d0hThxhAIbhbsMNxo3oASYh4QAoLlDBFdb3BggsGkfSEyBrUcgVJBsEhp5hRX0FF+ClG/5M8zwH+PPNiDf/qNlM0zwvyxeAd/s6egCwPsIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejBzDG09P9/fn5sU7bbq8e9vvd7vn2cBj9ZHwGNw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g20zTPC/L6Bnrc9x/rzLW2dnl5ePj6BVr4sYBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejB6zVdnv1sN+PXvFxd3fXF6enxzrt5ubn99dvLy+/f/z5NfrJ+AzC8UG73fPt4TB6xT+5ON5Rb8n4D94J7+RTBciEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8g20zTPyzJ6BrAmbhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9hepdzHUw8k1vAAAAABJRU5ErkJggg==">
 <meta name="description" content="Credo — apprendre la foi chrétienne, cinq minutes par jour.">
@@ -2119,6 +2129,7 @@ function viewHome(){
   const hello=h<6?'Bonne nuit':h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir';
   const dateStr=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
   const v=VERSES[Math.floor((new Date().setHours(0,0,0,0))/864e5)%VERSES.length];
+  const doneAll=chapDone();
   return `<div class="screen">
     <div class="top">
       <div class="row" style="gap:12px">
@@ -2144,7 +2155,7 @@ function viewHome(){
           <div style="flex:1">
             <div class="eyebrow" style="color:var(--gold-2)">Chapitre ${nc.n} · ${esc(nc.module.name)}</div>
             <div style="font-family:var(--serif);font-size:22px;color:#FAF7F0;margin-top:3px;line-height:1.15">${esc(nc.title)}</div>
-            <div style="color:rgba(250,247,240,.65);font-size:12.5px;margin-top:5px">${esc(nc.ref)} · lecture puis exercices</div>
+            <div style="color:rgba(250,247,240,.65);font-size:12.5px;margin-top:5px">${esc(nc.ref)} · ≈ ${estMin(nc)} min · ${modDone(nc.module)}/${nc.module.chapters.length} du module</div>
           </div>
           <div class="play" style="width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#E3C766,#B8901F);display:grid;place-items:center;flex:none">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="#1A1508"><path d="M8 5v14l11-7z"/></svg>
@@ -2153,22 +2164,21 @@ function viewHome(){
       </button>`:`<div class="card" style="margin-top:14px;padding:18px;text-align:center"><div class="serif" style="font-size:20px">Chapitre terminé.</div><p class="dim" style="font-size:13px;margin:6px 0 12px">La suite du parcours est en préparation.</p><button class="btn sm gold" onclick="go('review')" style="margin:0 auto">Réviser</button></div>`}
 
       <div class="sec">
-        <div class="sec-h"><h2>Le parcours</h2><span class="dim" style="font-size:12px">${chapDone()}/60 chapitres</span></div>
+        <div class="sec-h"><h2>Le parcours</h2><span class="dim" style="font-size:12px">${doneAll}/60</span></div>
+        <div class="bar" style="height:5px;margin:0 2px 16px"><i style="width:${pct(doneAll,60)*100}%"></i></div>
         ${CHAPTERS.levels.map(lv=>{
           const tot=lv.modules.reduce((a,m)=>a+m.chapters.length,0);
           const dn=lv.modules.reduce((a,m)=>a+modDone(m),0);
-          return `<div style="margin-bottom:18px">
+          return `<div style="margin-bottom:20px">
             <div class="between" style="margin:0 2px 9px"><span class="eyebrow">Niveau ${lv.n} · ${esc(lv.name)}</span><span class="dim" style="font-size:11.5px">${dn}/${tot}</span></div>
-            ${lv.modules.map(m=>`<button class="card press" style="width:100%;text-align:left;padding:15px;margin-bottom:9px" onclick="go('module','${m.id}')">
-              <div class="between" style="gap:10px">
-                <div style="flex:1;min-width:0">
-                  <div style="font-weight:600;font-size:15.5px">${esc(m.name)}</div>
-                  <div class="dim" style="font-size:12px;margin-top:2px">${esc(m.ref)} · ${m.chapters.length} chapitres</div>
-                  <div class="bar" style="margin-top:9px;height:5px"><i style="width:${pct(modDone(m),m.chapters.length)*100}%"></i></div>
-                </div>
-                <span class="dim" style="font-size:16px">›</span>
-              </div>
-            </button>`).join('')}
+            ${lv.modules.map(m=>{
+              const d=modDone(m), cur=!!nc&&nc.module.id===m.id;
+              return `<button class="mod ${cur?'here':''}" onclick="go('module','${m.id}')">
+                <div class="mh"><span class="mn">${esc(m.name)}</span><span class="mc">${d}/${m.chapters.length}</span></div>
+                <div class="mr">${esc(m.ref)}</div>
+                <div class="dots">${m.chapters.map(c=>`<i class="${S.chapterDone[c.n]?'d':(cur&&nc&&nc.n===c.n?'c':'')}"></i>`).join('')}</div>
+              </button>`;
+            }).join('')}
           </div>`;
         }).join('')}
       </div>
