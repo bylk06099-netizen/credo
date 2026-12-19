@@ -2640,7 +2640,7 @@ function render(){
   else if(route.name==='result') html=viewResult();
   else if(route.name==='review') html=viewReview();
   else if(route.name==='prayers') html=viewPrayers();
-  else if(route.name==='me') html=viewMe();
+  else if(route.name==='me') html=(typeof viewMeSafe==='function'?viewMeSafe():viewMe());
   else if(route.name==='catechism') html=viewCatechism();
   else if(route.name==='plan') html=viewPlan();
   app.innerHTML=html+(nav?viewNav():'');
@@ -3465,6 +3465,46 @@ function copyCode(){
   const el=document.getElementById('acode');if(!el)return;
   el.select();try{document.execCommand('copy');toast('Code copié')}catch(e){}
 }
+
+/* ---------- écran Moi robuste ---------- */
+function viewMeSafe(){
+  try{
+    const nDone=(typeof chapDone==='function')?chapDone():0;
+    const acc=accountCard();
+    return `<div class="screen wrap">
+      <div class="eyebrow">Compte</div>
+      <h1 style="font-size:33px;margin:8px 0 14px">Moi</h1>
+      <div class="card pf-head">
+        <div class="pf-av">${esc((S.name||'A')[0].toUpperCase())}</div>
+        <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:17px">${esc(S.name||'Ami')}</div>
+        <div class="dim" style="font-size:12.5px">${nDone} chapitre${nDone>1?'s':''} terminé${nDone>1?'s':''} sur 60</div></div>
+        <button class="pill" onclick="editName()">Modifier</button>
+      </div>
+      ${acc}
+      <div class="grid2" style="margin-top:11px">
+        <div class="card"><div class="eyebrow">XP</div><div style="font-family:var(--serif);font-size:26px">${S.xp||0}</div></div>
+        <div class="card"><div class="eyebrow">Série</div><div style="font-family:var(--serif);font-size:26px">${S.streak||0} <span style="font-size:13px;color:var(--ink-3)">j</span></div></div>
+        <div class="card"><div class="eyebrow">Gemmes</div><div style="font-family:var(--serif);font-size:26px">${S.gems||0}</div></div>
+        <div class="card"><div class="eyebrow">Parcours</div><div style="font-family:var(--serif);font-size:26px">${Math.round(nDone/60*100)}%</div></div>
+      </div>
+      <div class="sec"><div class="sec-h"><h2>Réglages</h2></div>
+        <div class="card" style="padding:6px 16px">
+          <div class="between" style="padding:13px 0;border-bottom:1px solid var(--line-2)"><span style="font-size:14.5px;font-weight:600">Thème sombre</span>
+            <button class="pill" onclick="S.theme=S.theme==='dark'?'light':'dark';save();render()">${S.theme==='dark'?'Activé':'Désactivé'}</button></div>
+          <div class="between" style="padding:13px 0;border-bottom:1px solid var(--line-2)"><span style="font-size:14.5px;font-weight:600">Sons</span>
+            <button class="pill" onclick="S.sound=!S.sound;save();render()">${S.sound?'Activés':'Coupés'}</button></div>
+          <div class="between" style="padding:13px 0"><span style="font-size:14.5px;font-weight:600">Objectif quotidien</span>
+            <div class="seg-ctrl" style="width:150px">${[20,30,60].map(g=>`<button class="${S.goal===g?'on':''}" onclick="S.goal=${g};save();render()">${g}</button>`).join('')}</div></div>
+        </div>
+      </div>
+      <p class="dim center" style="font-size:11px;margin-top:22px;line-height:1.6">Credo · v3<br>Vos données restent sur cet appareil.</p>
+      <div style="height:14px"></div></div>`;
+  }catch(e){
+    return `<div class="screen wrap"><div class="eyebrow">Compte</div><h1 style="font-size:31px">Moi</h1>
+      ${accountCard()}
+      <p class="dim" style="font-size:12px">${esc(e.message)}</p></div>`;
+  }
+}
 function dot(n){return '<i class="lvd" style="background:'+(LV[n]||'#B8901F')+'"></i>';}
 var LV={1:"#B8901F",2:"#B4643C",3:"#2F6B67"};
 /* ================= Credo — parcours par chapitres ================= */
@@ -3790,7 +3830,7 @@ function render(){
   else if(route.name==='result') html=viewResult();
   else if(route.name==='review') html=viewReview();
   else if(route.name==='prayers') html=viewPrayers();
-  else if(route.name==='me') html=viewMe();
+  else if(route.name==='me') html=(typeof viewMeSafe==='function'?viewMeSafe():viewMe());
   else if(route.name==='catechism') html=viewCatechism();
   else if(route.name==='plan') html=viewPlan();
   app.innerHTML=html+(nav?viewNav():'');
