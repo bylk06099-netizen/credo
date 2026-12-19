@@ -288,6 +288,26 @@ nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px
 .medal{animation:breathe 5s ease-in-out infinite}
 .hero .play{animation:breathe 6s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ---------- chemin ---------- */
+.path{position:relative;padding:2px 0 6px}
+.path::before{content:"";position:absolute;left:29px;top:20px;bottom:26px;width:2px;background:var(--line-2);opacity:.85;border-radius:2px}
+.pnode{display:flex;flex-direction:row;align-items:center;gap:13px;width:100%;padding:10px 10px 10px 12px;background:transparent;border:0;text-align:left;position:relative;border-radius:16px;color:inherit}
+.pnode .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--card);border:1.5px solid var(--line-2);font-weight:600;font-size:13.5px;color:var(--ink-2);position:relative;z-index:2}
+.pnode.done .dot{background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:var(--gold);color:#fff}
+.pnode.cur .dot{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 20%,transparent),0 10px 22px -10px rgba(19,26,42,.6)}
+.pnode.soon{opacity:.5}
+.pnode .t{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.pnode .r{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
+.pnode .tag{margin-left:auto;flex:none;font-size:11.5px;color:var(--ink-3);border:1px solid var(--line-2);padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--card) 80%,transparent)}
+.pnode.cur .tag{border-color:var(--gold);color:var(--gold);font-weight:600}
+.rprog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold));z-index:60;transition:width .12s linear;border-radius:0 3px 3px 0}
+.cta{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));z-index:34;padding:10px 16px 12px;display:flex;gap:9px;max-width:560px;margin:0 auto;background:linear-gradient(180deg,rgba(0,0,0,0),var(--paper) 42%)}
+.cta .btn{flex:1;margin:0}
+.cta .btn.gold{flex:1.5}
+.padcta{padding-bottom:104px}
+.est{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-3)}
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0EAIAAADiP00mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRP///////wlY99wAAALeSURBVHja7d0hThxhAIbhbsMNxo3oASYh4QAoLlDBFdb3BggsGkfSEyBrUcgVJBsEhp5hRX0FF+ClG/5M8zwH+PPNiDf/qNlM0zwvyxeAd/s6egCwPsIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejBzDG09P9/fn5sU7bbq8e9vvd7vn2cBj9ZHwGNw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g20zTPC/L6Bnrc9x/rzLW2dnl5ePj6BVr4sYBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejB6zVdnv1sN+PXvFxd3fXF6enxzrt5ubn99dvLy+/f/z5NfrJ+AzC8UG73fPt4TB6xT+5ON5Rb8n4D94J7+RTBciEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8g20zTPyzJ6BrAmbhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9hepdzHUw8k1vAAAAABJRU5ErkJggg==">
 <meta name="description" content="Credo — apprendre la foi chrétienne, cinq minutes par jour.">
@@ -2175,10 +2195,16 @@ function viewHome(){
 }
 
 /* ---------- module ---------- */
+function estMin(c){
+  const words=((c.text||[]).concat(c.text2||[]).map(x=>x[1]).join(' ')).split(/\s+/).filter(Boolean).length;
+  const ex=(c.exercises||[]).length;
+  return Math.max(3,Math.round(words/200+ex*0.35));
+}
 function viewModule(mid){
   let m=null,lv=null;
   CHAPTERS.levels.forEach(l=>l.modules.forEach(x=>{if(x.id===mid){m=x;lv=l}}));
   if(!m) return viewHome();
+  const nx=nextChapter();
   return `<div class="screen">
     <div class="top"><button class="back" onclick="go('home')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="pill">${modDone(m)}/${m.chapters.length}</div></div>
@@ -2188,23 +2214,27 @@ function viewModule(mid){
       <p class="muted" style="font-size:14px;margin:0">${esc(m.ref)} — quatre étapes, un texte à chaque fois.</p>
       <div class="bar" style="margin-top:14px"><i style="width:${pct(modDone(m),m.chapters.length)*100}%"></i></div>
     </div>
-    <div class="wrap" style="padding-top:16px">
-      <div class="eyebrow" style="margin-bottom:10px">Chapitres</div>
+    <div class="wrap" style="padding-top:18px">
+      <div class="eyebrow" style="margin:0 4px 8px">Chapitres</div>
+      <div class="path">
       ${m.chapters.map(c=>{
         const done=!!S.chapterDone[c.n];
-        return `<button class="card press crow ${done?'done':''} ${c.ready?'':'soon'}" onclick="openChapter(${c.n})">
-          <div class="cnum">${done?'✓':c.n}</div>
-          <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">${esc(c.title)}</div><div class="dim" style="font-size:12px;margin-top:2px">${esc(c.ref)}</div></div>
-          <span class="dim" style="font-size:12px">${c.ready?(done?'relire':'lire'):'bientôt'}</span>
+        const cur=!!nx&&nx.n===c.n;
+        return `<button class="pnode ${done?'done':''} ${cur?'cur':''} ${c.ready?'':'soon'}" onclick="openChapter(${c.n})">
+          <span class="dot">${done?'✓':c.n}</span>
+          <span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(c.title)}</span><span class="r" style="display:block">${esc(c.ref)} · ≈ ${estMin(c)} min</span></span>
+          <span class="tag">${c.ready?(done?'relire':'lire'):'bientôt'}</span>
         </button>`;
       }).join('')}
-      <div class="card" style="padding:15px;margin-top:6px">
+      </div>
+      <div class="card" style="padding:15px;margin-top:14px">
         <div class="row" style="align-items:flex-start;gap:9px"><span style="color:var(--gold);font-size:15px">✦</span>
         <p class="muted" style="font-size:12.5px;margin:0;line-height:1.5">Chaque chapitre suit le même rythme : un texte, son explication, des questions, un verset à retenir, une question pour vous.</p></div>
       </div>
     </div>
   </div>`;
 }
+
 function openChapter(n){
   const c=byN(n); if(!c)return;
   if(!c.ready){ toast('Ce chapitre arrive bientôt'); return; }
@@ -2216,15 +2246,17 @@ function viewChapter(){
   const n=route.param; const c=byN(n); if(!c) return viewHome();
   const fs=S.fs||17;
   const V=([v,t])=>`<p style="margin:0 0 11px"><span class="v">${v}</span>${esc(t)}</p>`;
-  return `<div class="screen">
+  return `<div class="rprog" id="rprog"></div>
+<div class="screen">
     <div class="top">
       <button class="back" onclick="go('module','${c.module.id}')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="pill">Chapitre ${c.n} · ${esc(c.module.name)}</div>
     </div>
-    <div class="wrap" style="padding-top:6px">
+    <div class="wrap padcta" style="padding-top:6px">
       <div class="eyebrow">Niveau ${c.level.n} · ${esc(c.level.name)}</div>
       <h1 style="font-size:32px;margin:8px 0 4px">${esc(c.title)}</h1>
       <div class="dim" style="font-size:13px;letter-spacing:.03em">${esc(c.ref)}</div>
+      <div class="est" style="margin-top:5px">≈ ${estMin(c)} min de lecture · ${c.exercises.length} questions</div>
       <p class="muted" style="font-size:15px;line-height:1.55;margin:16px 0 18px">${esc(c.open)}</p>
 
       <div class="card reading" style="padding:18px 18px 10px">
@@ -2241,11 +2273,11 @@ function viewChapter(){
         <div class="dim" style="font-size:11.5px;border-top:1px solid var(--line-2);padding-top:10px;margin-top:4px">Traduction Louis Segond 1910.</div>
       </div>
 
-      <button class="btn gold" style="margin-top:14px" onclick="explain(${n})">Expliquer ce texte</button>
-      <button class="btn ghost" style="margin-top:9px" onclick="startChapter(${n})">Passer aux questions</button>
+
       <p class="dim center" style="font-size:11.5px;margin-top:10px">Vous pouvez relire le texte à tout moment.</p>
     </div>
-  </div>`;
+  </div>
+  <div class="cta"><button class="btn ghost" onclick="explain(${n})">Expliquer</button><button class="btn gold" onclick="startChapter(${n})">Aux questions</button></div>`;
 }
 function setFs(v){ S.fs=Math.max(15,Math.min(22,v)); save(); render(); }
 
@@ -2370,6 +2402,11 @@ function render(){
   app.innerHTML=html+(nav?viewNav():'');
   if(route.name==='lesson') mountLesson();
   if(route.name==='result') confetti();
+  if(window.__rp&&typeof window.removeEventListener==='function'){ window.removeEventListener('scroll',window.__rp); window.__rp=null; }
+  if(route.name==='chapter'){
+    const up=()=>{ const el=document.getElementById('rprog'); if(!el) return; const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; el.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%'; };
+    if(typeof window.addEventListener==='function'){ window.__rp=up; window.addEventListener('scroll',up,{passive:true}); setTimeout(up,60); }
+  }
 }
 
 /* ---------- fin de séance ---------- */
