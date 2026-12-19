@@ -303,7 +303,7 @@ nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px
 .pnode .tag{margin-left:auto;flex:none;font-size:11.5px;color:var(--ink-3);border:1px solid var(--line-2);padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--card) 80%,transparent)}
 .pnode.cur .tag{border-color:var(--gold);color:var(--gold);font-weight:600}
 .rprog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold));z-index:60;transition:width .12s linear;border-radius:0 3px 3px 0}
-.cta{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));z-index:34;padding:10px 16px 12px;display:flex;gap:9px;max-width:560px;margin:0 auto;background:linear-gradient(180deg,rgba(0,0,0,0),var(--paper) 42%)}
+.cta{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));z-index:34;padding:14px 16px 12px;display:flex;gap:9px;max-width:560px;margin:0 auto;background:linear-gradient(180deg,rgba(0,0,0,0),var(--paper) 26%);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
 .cta .btn{flex:1;margin:0}
 .cta .btn.gold{flex:1.5}
 .padcta{padding-bottom:104px}
@@ -1362,6 +1362,146 @@ M[3]={n:12,title:"Les tentations",ref:"Matthieu 4,1–11",ready:true,
  verse:{text:"L'homme ne vivra pas de pain seulement, mais de toute parole qui sort de la bouche de Dieu.",ref:"Matthieu 4,4",blank:"L'homme ne vivra pas de pain seulement, mais de toute ___ qui sort de la bouche de Dieu.",answer:"parole"},
  question:"Quelle tentation revient le plus souvent chez vous, sous une forme raisonnable ?",
  prayer:"Seigneur, tu as connu la faim et l'épreuve sans céder. Donne-moi de répondre à la tentation par ta parole, et de choisir le service plutôt que le pouvoir. Amen."};
+})();
+/* Chapitres 13 à 16 — module La prière */
+(function(){
+var M=window.CHAPTERS.levels[0].modules[3].chapters;
+M[0]={n:13,title:"Pourquoi prier",ref:"Luc 11,1–4",ready:true,
+ open:"Les disciples ne demandent pas à Jésus de leur apprendre à faire des miracles, mais à prier. Et il répond par une prière très courte, presque une formule de famille.",
+ text:[["1","Jésus priait un jour en un certain lieu. Lorsqu'il eut achevé, un de ses disciples lui dit : Seigneur, enseigne-nous à prier, comme Jean l'a enseigné à ses disciples."],
+  ["2","Il leur dit : Quand vous priez, dites : Père ! Que ton nom soit sanctifié ; que ton règne vienne."],
+  ["3","Donne-nous chaque jour notre pain quotidien ;"],
+  ["4","pardonne-nous nos péchés, car nous aussi nous pardonnons à quiconque nous offense ; et ne nous induis pas en tentation."]],
+ explain:{
+  ess:["La demande naît d'une observation : le disciple voit Jésus prier, et cela lui donne envie. La prière se transmet par contagion avant de s'enseigner.",
+   "« Comme Jean l'a enseigné à ses disciples » : les groupes de disciples avaient leur propre prière. Jésus ne refuse pas ce cadre, il le remplit autrement.",
+   "Luc donne une version courte, en cinq demandes : ton nom, ton règne, le pain, le pardon, l'épreuve. Matthieu en garde sept.",
+   "L'ordre compte : les deux premières demandes concernent Dieu, les trois suivantes nous concernent. On ne commence pas par soi.",
+   "Le premier mot est le plus fort : « Père ». Un mot familier, presque impensable pour un juif pieux, qui devient le cœur de la prière chrétienne."],
+  mots:[["Prier","Parler à Dieu simplement, avec les mots de tous les jours."],
+   ["Sanctifier","Traiter le nom de Dieu comme saint, ne pas le galvauder."],
+   ["Règne","Le gouvernement de Dieu, déjà commencé et pas encore achevé."],
+   ["Pain quotidien","Le pain de ce jour : de quoi vivre, pas de quoi stocker."],
+   ["Tentation","L'épreuve qui pourrait nous faire tomber."]],
+  ctx:["Luc place cette scène au milieu de son voyage vers Jérusalem, quand l'enseignement devient plus dense.",
+   "La Didachè, texte chrétien du Ier siècle, prescrit de dire cette prière trois fois par jour : elle est devenue la prière des heures.",
+   "Les premiers chrétiens l'appelaient « la prière du Seigneur », et on ne la donnait aux catéchumènes qu'après le baptême."],
+  conf:["Toutes les Églises prient le Notre Père, et le tiennent pour la prière modèle.",
+   "La traduction diffère : « ne nous soumets pas à la tentation » chez les catholiques, « ne nous laisse pas entrer en tentation » dans la version œcuménique.",
+   "La manière de prier varie : à genoux, debout, assis, mains ouvertes ou jointes ; les orthodoxes connaissent la prière du cœur, répétée en silence."]},
+ exercises:[
+  {t:"tf",q:"Les disciples demandent à Jésus de leur apprendre à prier.",a:true,why:"Lc 11,1. Ils ne demandent pas un miracle ni une doctrine, mais une pratique."},
+  {t:"mcq",q:"Par quel mot la prière commence-t-elle chez Luc ?",opts:["Père","Seigneur","Dieu","Maître"],a:0,why:"Lc 11,2. Ce mot unique change tout : on ne s'adresse pas à un roi lointain, mais à un père."},
+  {t:"cloze",q:"Complétez : « Que ton nom soit ___. »",opts:["sanctifié","glorifié","célébré","connu"],a:0,why:"Lc 11,2. Sanctifier, c'est reconnaître Dieu comme saint dans sa vie, pas seulement dans les mots."},
+  {t:"match",q:"Associez chaque demande à ce qu'elle vise.",pairs:[["Ton nom","Dieu, avant tout"],["Ton règne","Le monde gouverné par Dieu"],["Notre pain","La vie matérielle de ce jour"],["Nos offenses","La relation avec les autres"]],why:"Cinq demandes, deux directions : Dieu d'abord, puis nous — le pain, le pardon, l'épreuve."},
+  {t:"order",q:"Remettez les demandes dans l'ordre du texte.",a:["Que ton nom soit sanctifié","Que ton règne vienne","Donne-nous notre pain quotidien","Pardonne-nous nos péchés","Ne nous induis pas en tentation"],why:"Le mouvement va de Dieu vers nous, du plus grand au plus quotidien."},
+  {t:"in",q:"Combien de demandes compte la version de Luc ?",a:["5","cinq"],hint:"Un chiffre.",why:"Cinq chez Luc, sept chez Matthieu : le même cœur, deux formulations."}],
+ verse:{text:"Seigneur, enseigne-nous à prier, comme Jean l'a enseigné à ses disciples.",ref:"Luc 11,1",blank:"Seigneur, enseigne-nous à ___, comme Jean l'a enseigné à ses disciples.",answer:"prier"},
+ question:"Qu'est-ce qui vous empêche le plus de prier : le temps, les mots, ou l'idée que ça ne sert à rien ?",
+ prayer:"Seigneur, je ne sais pas toujours prier. Apprends-moi, comme à tes disciples : quelques mots vrais, et le courage de revenir chaque jour. Amen."};
+
+M[1]={n:14,title:"Notre Père, première partie",ref:"Matthieu 6,9–10",ready:true,
+ open:"Avant de demander quoi que ce soit pour nous, la prière s'arrête sur Dieu : son nom, son règne, sa volonté. C'est un renversement de nos habitudes.",
+ text:[["9","Voici donc comment vous devez prier : Notre Père qui es aux cieux ! Que ton nom soit sanctifié ;"],
+  ["10","que ton règne vienne ; que ta volonté soit faite sur la terre comme au ciel."]],
+ explain:{
+  ess:["« Notre Père » : pas « mon Père ». La prière est d'emblée communautaire, même quand on la dit seul.",
+   "« Qui es aux cieux » ne dit pas l'éloignement, mais la différence : Dieu n'est pas une force à notre disposition.",
+   "Sanctifier son nom, c'est refuser de l'utiliser pour appuyer nos causes. Le nom de Dieu n'est pas un slogan.",
+   "« Que ton règne vienne » : le règne est déjà là en Jésus, et il attend encore son achèvement. On prie entre les deux.",
+   "« Sur la terre comme au ciel » : la volonté de Dieu n'est pas une contrainte à subir, c'est ce que nous demandons pour la terre."],
+  mots:[["Notre Père","Le mot de la familiarité et de la fraternité : personne n'est seul à prier."],
+   ["Cieux","Le lieu de Dieu : non pas loin, mais au-delà de notre maîtrise."],
+   ["Sanctifier","Reconnaître la sainteté de Dieu, dans la parole et dans la vie."],
+   ["Règne","La seigneurie de Dieu qui transforme le monde."],
+   ["Volonté","Ce que Dieu veut : notre bien, pas notre écrasement."]],
+  ctx:["Ce passage ouvre le Sermon sur la montagne, juste après les conseils sur l'aumône et le jeûne. Jésus y oppose la prière confiante à la prière spectacle.",
+   "La prière juive du Kaddish demande déjà la sanctification du nom et la venue du règne : Jésus reprend un fonds commun et le recentre sur la filiation.",
+   "Matthieu insère la prière dans un enseignement plus large : ne pas accumuler les paroles, ne pas prier pour être vu."],
+  conf:["Toutes les Églises reconnaissent dans ces mots la prière que le Christ a lui-même enseignée.",
+   "Les catholiques et les orthodoxes demandent aussi l'intercession de Marie et des saints ; les protestants s'adressent directement à Dieu par le Christ, sans passer par les saints.",
+   "Le Notre Père reste le seul texte que toutes les confessions peuvent dire ensemble : c'est le socle œcuménique."]},
+ exercises:[
+  {t:"tf",q:"La prière commence par « mon Père ».",a:false,why:"Mt 6,9 : « Notre Père ». Le pluriel est décisif : la prière chrétienne n'est jamais une affaire privée."},
+  {t:"mcq",q:"Que demandons-nous en premier ?",opts:["Que le nom de Dieu soit sanctifié","Notre pain quotidien","Le pardon de nos fautes","La fin des épreuves"],a:0,why:"Mt 6,9. Avant nos besoins, la prière regarde Dieu : son nom, son règne, sa volonté."},
+  {t:"cloze",q:"Complétez : « Que ta volonté soit faite sur la terre comme au ___. »",opts:["ciel","monde","temps","jourd'hui"],a:0,why:"Mt 6,10. La volonté de Dieu n'est pas réservée au ciel : elle est demandée pour ici-bas."},
+  {t:"match",q:"Associez chaque expression à son sens.",pairs:[["Notre Père","Dieu proche, et tous frères"],["Aux cieux","Dieu au-delà de notre maîtrise"],["Sanctifié","Traité comme saint"],["Ton règne","Le monde gouverné par Dieu"]],why:"Quatre expressions qui tiennent ensemble la proximité et la transcendance."},
+  {t:"order",q:"Remettez la première partie dans l'ordre.",a:["Notre Père qui es aux cieux","Que ton nom soit sanctifié","Que ton règne vienne","Que ta volonté soit faite","Sur la terre comme au ciel"],why:"Trois demandes tournées vers Dieu, dans un ordre de plus en plus concret."},
+  {t:"in",q:"Quel adjectif qualifie le pain dans cette prière ?",a:["quotidien"],hint:"Neuf lettres, au verset 11.",why:"« Notre pain quotidien » : de quoi vivre aujourd'hui, sans stocker pour demain."}],
+ verse:{text:"Notre Père qui es aux cieux ! Que ton nom soit sanctifié ; que ton règne vienne ; que ta volonté soit faite sur la terre comme au ciel.",ref:"Matthieu 6,9–10",blank:"Notre Père qui es aux cieux ! Que ton nom soit ___ ; que ton règne vienne.",answer:"sanctifié"},
+ question:"Qu'est-ce que cela changerait, de commencer vos prières par Dieu plutôt que par vos besoins ?",
+ prayer:"Notre Père, tu es avant tout et au-dessus de tout. Que ton nom soit respecté, que ton règne avance, et que ta volonté se fasse ici comme là-haut. Amen."};
+
+M[2]={n:15,title:"Notre Père, seconde partie",ref:"Matthieu 6,11–15",ready:true,
+ open:"Trois demandes pour nous : le pain, le pardon, l'épreuve. Et une phrase que Jésus commente aussitôt, comme si elle était la plus difficile : le pardon.",
+ text:[["11","Donne-nous aujourd'hui notre pain quotidien ;"],
+  ["12","pardonne-nous nos offenses, comme nous aussi nous pardonnons à ceux qui nous ont offensés ;"],
+  ["13","ne nous induis pas en tentation, mais délivre-nous du malin. Car c'est à toi qu'appartiennent, dans tous les siècles, le règne, la puissance et la gloire. Amen !"],
+  ["14","Si vous pardonnez aux hommes leurs offenses, votre Père céleste vous pardonnera aussi ;"],
+  ["15","mais si vous ne pardonnez pas aux hommes, votre Père ne vous pardonnera pas non plus vos offenses."]],
+ explain:{
+  ess:["« Aujourd'hui » : la prière demande le nécessaire du jour, comme la manne au désert. Pas la sécurité totale, la confiance quotidienne.",
+   "Le pardon est la seule demande que Jésus commente (v.14-15). Ce n'est pas une condition marchandée : celui qui refuse de pardonner se ferme lui-même à la grâce.",
+   "« Ne nous induis pas en tentation » : demander de ne pas être écrasé par l'épreuve, pas de ne jamais être éprouvé.",
+   "« Délivre-nous du malin » : le mal n'est pas seulement une somme d'erreurs, c'est une puissance qui accuse et enferme.",
+   "La doxologie (« car c'est à toi… ») est un ajout liturgique ancien, absent des manuscrits les plus anciens : on ne la trouve pas dans le texte primitif, mais elle conclut la prière dans la liturgie."],
+  mots:[["Pain quotidien","Le nécessaire du jour, à demander chaque jour."],
+   ["Offense","Ce qui blesse l'autre et rompt la relation."],
+   ["Tentation","L'épreuve qui met à nu et peut faire tomber."],
+   ["Malin","Le mal personnifié, l'accusateur."],
+   ["Amen","« Ainsi soit-il » : la signature de celui qui a confiance."]],
+  ctx:["Matthieu termine la prière par deux versets sur le pardon, qui reprennent la demande centrale et la rendent concrète.",
+   "La doxologie finale s'est fixée dans la liturgie dès les premiers siècles ; les Églises orthodoxes en ont une version plus longue.",
+   "Le Notre Père était prié trois fois par jour dans l'Église ancienne, et il reste au cœur de la messe et du culte."],
+  conf:["Les catholiques se confessent à un prêtre, ministère du pardon ; les orthodoxes connaissent la confession devant Dieu en présence du prêtre ; les protestants pratiquent la confession directe à Dieu, parfois devant l'assemblée.",
+   "Les formulations diffèrent encore : « ne nous soumets pas à la tentation » (catholiques) ou « ne nous laisse pas entrer en tentation » (traduction œcuménique).",
+   "Tous tiennent que le pardon reçu de Dieu transforme notre capacité à pardonner : c'est le cœur de la prière."]},
+ exercises:[
+  {t:"tf",q:"Jésus commente plus longuement la demande du pain que celle du pardon.",a:false,why:"Mt 6,14-15. Le seul point qu'il reprend après la prière, c'est le pardon : signe de son importance."},
+  {t:"mcq",q:"Que demandons-nous avec « notre pain quotidien » ?",opts:["Le nécessaire pour aujourd'hui","De l'abondance pour l'avenir","Un signe visible de Dieu","La fin de tout travail"],a:0,why:"Mt 6,11. « Aujourd'hui » : la confiance du jour, comme la manne au désert."},
+  {t:"cloze",q:"Complétez : « Pardonne-nous nos offenses, comme nous aussi nous ___ à ceux qui nous ont offensés. »",opts:["pardonnons","donnons","devons","aimons"],a:0,why:"Mt 6,12. La phrase relie le pardon reçu et le pardon donné : ils sont inséparables."},
+  {t:"match",q:"Associez chaque demande à ce qu'elle vise.",pairs:[["Le pain","La vie matérielle du jour"],["Le pardon","La relation avec les autres"],["La tentation","L'épreuve qui peut faire tomber"],["Le malin","La puissance qui accuse et enferme"]],why:"Quatre besoins réels : manger, être pardonné, tenir, être délivré."},
+  {t:"order",q:"Remettez la seconde partie dans l'ordre.",a:["Donne-nous aujourd'hui notre pain quotidien","Pardonne-nous nos offenses","Comme nous pardonnons à ceux qui nous ont offensés","Ne nous induis pas en tentation","Délivre-nous du malin"],why:"Du plus concret au plus spirituel : le pain, le pardon, l'épreuve, le mal."},
+  {t:"in",q:"Quel mot conclut la prière dans la liturgie ?",a:["amen"],hint:"Quatre lettres.",why:"« Amen » : ainsi soit-il. Ce n'est pas une formule magique, c'est l'adhésion de celui qui a entendu."}],
+ verse:{text:"Pardonne-nous nos offenses, comme nous aussi nous pardonnons à ceux qui nous ont offensés.",ref:"Matthieu 6,12",blank:"Pardonne-nous nos offenses, comme nous aussi nous ___ à ceux qui nous ont offensés.",answer:"pardonnons"},
+ question:"À qui avez-vous du mal à pardonner, et qu'est-ce que cela vous coûte ?",
+ prayer:"Père, donne-moi le pain du jour, le pardon qui relève, et la force de ne pas céder. Et rends mon cœur assez large pour pardonner comme tu me pardonnes. Amen."};
+
+M[3]={n:16,title:"Prier les psaumes",ref:"Psaume 23",ready:true,
+ open:"Le psautier est le livre de prière d'Israël, et l'Église n'a jamais cessé de le chanter. Le psaume 23 tient en six versets, et il traverse les siècles sans vieillir.",
+ text:[["1","Cantique de David. L'Éternel est mon berger : je ne manquerai de rien."],
+  ["2","Il me fait reposer dans de verts pâturages, il me dirige près des eaux paisibles."],
+  ["3","Il restaure mon âme, il me conduit dans les sentiers de la justice, à cause de son nom."],
+  ["4","Quand je marche dans la vallée de l'ombre de la mort, je ne crains aucun mal, car tu es avec moi : ta houlette et ton bâton me rassurent."],
+  ["5","Tu dresses devant moi une table, en face de mes adversaires ; tu oins d'huile ma tête, et ma coupe déborde."],
+  ["6","Oui, le bonheur et la grâce m'accompagneront tous les jours de ma vie, et j'habiterai dans la maison de l'Éternel jusqu'à la fin de mes jours."]],
+ explain:{
+  ess:["Le psaume commence par une affirmation, pas par une demande : « l'Éternel est mon berger ». La confiance précède la prière.",
+   "Le berger fait reposer, conduit, restaure. Ce sont des gestes de soin, pas de pouvoir.",
+   "Au verset 4, le texte passe de « il » à « tu » : dans la vallée sombre, Dieu n'est plus décrit, il est addressé. La proximité change la grammaire.",
+   "La table, l'huile, la coupe : images d'hospitalité. Dieu ne se contente pas de guider, il reçoit.",
+   "« J'habiterai » : le psaume ne finit pas par un départ mais par une demeure. La confiance devient durée."],
+  mots:[["Berger","Celui qui guide, nourrit et défend le troupeau."],
+   ["Pâturages","Les lieux de nourriture et de repos."],
+   ["Houlette","Le bâton recourbé du berger, pour ramener les bêtes."],
+   ["Oindre","Verser l'huile, geste d'accueil et de bénédiction."],
+   ["Demeurer","Habiter, rester : le mot de la fidélité."]],
+  ctx:["Le psautier compte 150 psaumes, prière et chant du temple, attribués pour beaucoup à David.",
+   "Jésus prie les psaumes : il cite le psaume 22 sur la croix, et le psaume 23 a nourri l'image du Bon Pasteur.",
+   "Les premiers chrétiens les ont chantés sans interruption ; ils forment encore l'ossature de la liturgie des heures."],
+  conf:["Toutes les Églises prient les psaumes, mais selon des rythmes différents : cycle quotidien chez les catholiques et les orthodoxes, choix libre chez les protestants.",
+   "La forme varie : chant grégorien, psaumes en métrique chantés à plusieurs voix, lecture simple à voix haute.",
+   "L'image du Bon Pasteur a produit un art immense, des catacombes aux vitraux : elle est commune à toutes les confessions."]},
+ exercises:[
+  {t:"tf",q:"Le psaume 23 commence par une demande.",a:false,why:"Ps 23,1 : « L'Éternel est mon berger : je ne manquerai de rien. » C'est une affirmation de confiance, avant toute demande."},
+  {t:"mcq",q:"À quel verset le psaume passe-t-il du « il » au « tu » ?",opts:["Au verset 4","Au verset 1","Au verset 6","Il ne change pas"],a:0,why:"Ps 23,4 : « car tu es avec moi ». Dans la vallée sombre, Dieu devient celui à qui l'on parle."},
+  {t:"cloze",q:"Complétez : « L'Éternel est mon ___ : je ne manquerai de rien. »",opts:["berger","roi","père","refuge"],a:0,why:"Ps 23,1. L'image du berger dit le soin, la proximité et la conduite."},
+  {t:"match",q:"Associez chaque image à ce qu'elle dit de Dieu.",pairs:[["Verts pâturages","Il nourrit et fait reposer"],["Houlette et bâton","Il guide et protège"],["Table dressée","Il accueille et honore"],["Coupe qui déborde","Il comble au-delà du nécessaire"]],why:"Quatre images concrètes : manger, être guidé, être reçu, être comblé."},
+  {t:"order",q:"Remettez le psaume dans l'ordre.",a:["L'Éternel est mon berger","Il me fait reposer dans de verts pâturages","Il restaure mon âme","Dans la vallée, tu es avec moi","Tu dresses une table devant moi","J'habiterai dans la maison de l'Éternel"],why:"Le psaume avance du soin quotidien à la demeure finale : la confiance devient habitation."},
+  {t:"in",q:"Quel objet de berger rassure le psalmiste ?",a:["la houlette","houlette","le bâton","bâton"],hint:"Au verset 4.",why:"« Ta houlette et ton bâton me rassurent » : les outils du berger, pas des armes."}],
+ verse:{text:"L'Éternel est mon berger : je ne manquerai de rien.",ref:"Psaume 23,1",blank:"L'Éternel est mon ___: je ne manquerai de rien.",answer:"berger"},
+ question:"Quelle image du psaume vous parle le plus : le pâturage, la vallée, la table ou la maison ?",
+ prayer:"Seigneur, tu es mon berger. Fais-moi reposer, conduis-moi, et quand je traverse la vallée, reste avec moi jusqu'à la maison. Amen."};
 })();
 /* ================= Credo — moteur ================= */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
