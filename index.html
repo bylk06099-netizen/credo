@@ -355,6 +355,24 @@ nav{background:color-mix(in srgb,var(--paper) 76%,transparent);box-shadow:0 -1px
 .rsheet-back{position:fixed;inset:0;background:rgba(12,16,26,.42);backdrop-filter:blur(3px);z-index:90;display:flex;align-items:flex-end;justify-content:center;animation:fadeUp .22s ease}
 .rsheet{background:var(--paper);width:100%;max-width:560px;max-height:82vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -18px 40px -20px rgba(0,0,0,.4)}
 .rsheet .x{border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);width:30px;height:30px;border-radius:50%;color:var(--ink-2)}
+.fin .fin-head{display:flex;gap:14px;align-items:center;margin:6px 0 4px}
+.fin .seal{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:600;color:#1A1508;background:linear-gradient(180deg,#E8CF7E,#B8901F);box-shadow:0 10px 22px -12px rgba(184,144,31,.9);flex:none}
+.fin .stats{display:flex;gap:14px;font-size:12.5px;color:var(--ink-3);margin:12px 2px 20px;font-variant-numeric:tabular-nums}
+.fin .stats .ok{color:var(--ok);font-weight:600}
+.fin .vcard{border-radius:22px;padding:22px 20px 18px;background:linear-gradient(165deg,#1B2436,#131A28);color:#FAF7F0;box-shadow:0 22px 40px -26px rgba(19,26,42,.8)}
+.fin .vtext{font-family:var(--serif);font-size:20px;line-height:1.5;margin:10px 0 16px}
+.fin .blank{color:#E8CF7E;letter-spacing:.06em}
+.fin .vrow{display:flex;gap:8px}
+.fin .vinput{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 13px;color:#FAF7F0;font-size:15px;font-family:inherit}
+.fin .vinput::placeholder{color:rgba(250,247,240,.45)}
+.fin .vbtn{border:0;border-radius:12px;padding:0 16px;font-weight:600;font-size:14px;color:#1A1508;background:linear-gradient(180deg,#E8CF7E,#B8901F)}
+.fin .vmsg{font-size:12px;color:rgba(250,247,240,.6);margin-top:9px;letter-spacing:.03em}
+.fin .qblk{margin:26px 2px 0;padding-left:14px;border-left:2px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.fin .qblk p{font-size:15.5px;line-height:1.5;margin:8px 0 10px}
+.fin .qblk textarea{width:100%;border:1px solid var(--line-2);background:var(--card);border-radius:12px;padding:11px 13px;font-family:inherit;font-size:14px;color:var(--ink);resize:vertical}
+.fin .pray{text-align:center;margin:30px 10px 0}
+.fin .pmark{color:var(--gold);font-size:13px;margin-bottom:8px}
+.fin .pray p{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.6;color:var(--ink-2);margin:0}
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0EAIAAADiP00mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRP///////wlY99wAAALeSURBVHja7d0hThxhAIbhbsMNxo3oASYh4QAoLlDBFdb3BggsGkfSEyBrUcgVJBsEhp5hRX0FF+ClG/5M8zwH+PPNiDf/qNlM0zwvyxeAd/s6egCwPsIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejBzDG09P9/fn5sU7bbq8e9vvd7vn2cBj9ZHwGNw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g20zTPC/L6Bnrc9x/rzLW2dnl5ePj6BVr4sYBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZCejB6zVdnv1sN+PXvFxd3fXF6enxzrt5ubn99dvLy+/f/z5NfrJ+AzC8UG73fPt4TB6xT+5ON5Rb8n4D94J7+RTBciEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8g20zTPyzJ6BrAmbhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9hepdzHUw8k1vAAAAABJRU5ErkJggg==">
 <meta name="description" content="Credo — apprendre la foi chrétienne, cinq minutes par jour.">
@@ -2203,6 +2221,163 @@ M[7]={n:32,title:"L'alliance renouvelée",ref:"Exode 34,1–10",ready:true,
  question:"Quelle image de Dieu avez-vous gardée de votre enfance, et tient-elle devant ce nom ?",
  prayer:"Seigneur, ton nom est miséricorde avant d'être jugement. Apprends-moi à te connaître comme tu te nommes, et à pardonner comme tu pardonnes. Amen."};
 })();
+/* Chapitres 33 à 36 — module David et les prophètes */
+(function(){
+var M=window.CHAPTERS.levels[1].modules[2].chapters;
+M[0]={n:33,title:"Samuel écoute",ref:"1 Samuel 3,1–10",ready:true,
+ open:"Un enfant dort dans le temple, près d'une lampe qui va s'éteindre. Trois fois il croit entendre le prêtre l'appeler, et trois fois il se trompe.",
+ text:[["1","Le jeune Samuel était au service de l'Éternel devant Éli. La parole de l'Éternel était rare en ce temps-là, les visions n'étaient pas fréquentes."],
+  ["2","En ce même temps, Éli, qui commençait à avoir les yeux troubles et ne pouvait plus voir, était couché à sa place,"],
+  ["3","la lampe de Dieu n'était pas encore éteinte, et Samuel était couché dans le temple de l'Éternel, où était l'arche de Dieu."],
+  ["4","Alors l'Éternel appela Samuel. Il répondit : Me voici !"],
+  ["5","Et il courut vers Éli, et dit : Me voici, car tu m'as appelé. Éli répondit : Je n'ai point appelé ; retourne te coucher. Et il alla se coucher."],
+  ["6","L'Éternel appela de nouveau Samuel. Et Samuel se leva, alla vers Éli, et dit : Me voici, car tu m'as appelé. Éli répondit : Je n'ai point appelé, mon fils, retourne te coucher."],
+  ["7","Samuel ne connaissait pas encore l'Éternel, et la parole de l'Éternel ne lui avait pas encore été révélée."],
+  ["8","L'Éternel appela de nouveau Samuel, pour la troisième fois. Et Samuel se leva, alla vers Éli, et dit : Me voici, car tu m'as appelé. Éli comprit que c'était l'Éternel qui appelait l'enfant,"],
+  ["9","et il dit à Samuel : Va, couche-toi ; et si l'on t'appelle, tu diras : Parle, Éternel, car ton serviteur écoute. Et Samuel alla se coucher à sa place."],
+  ["10","L'Éternel vint et se présenta, et il appela comme les autres fois : Samuel, Samuel ! Et Samuel répondit : Parle, car ton serviteur écoute."]],
+ explain:{
+  ess:["Le récit commence par une pénurie : « la parole de l'Éternel était rare ». Le silence de Dieu est le vrai cadre de la scène.",
+   "Samuel entend mais ne reconnaît pas : la vocation commence souvent par une erreur d'adresse. Il faut un aîné pour nommer ce qui se passe.",
+   "Éli, dont les yeux sont éteints, devient celui qui voit juste : il comprend que c'est l'Éternel. La lucidité n'est pas une affaire d'organes.",
+   "La réponse demandée n'est pas un discours, c'est une écoute : « parle, ton serviteur écoute ». Dieu ne cherche pas d'abord un volontaire, mais une oreille.",
+   "L'enfant est au service du temple : Dieu appelle quelqu'un qui est déjà là, dans une fidélité ordinaire."],
+  mots:[["Éli","Le prêtre âgé, presque aveugle, qui discerne l'appel."],
+   ["Visions","Les manifestations de Dieu, rares à cette époque."],
+   ["Arche","Le coffre de l'alliance, au cœur du temple."],
+   ["Me voici","La réponse de celui qui se rend disponible."],
+   ["Écouter","Bien plus qu'entendre : accueillir et obéir."]],
+  ctx:["Samuel est offert au service du temple par sa mère Anne, après une longue stérilité (1 Samuel 1).",
+   "La parole rare annonce aussi le jugement sur la maison d'Éli, que Samuel devra transmettre (3,11-18).",
+   "La formule « parle, ton serviteur écoute » est devenue une prière d'ouverture classique dans la liturgie."],
+  conf:["La vocation est comprise comme un appel personnel chez les protestants, et comme une grâce reçue dans l'Église chez les catholiques et les orthodoxes.",
+   "Le rôle des aînés dans le discernement est souligné par toutes les confessions, avec des accents différents sur l'accompagnement spirituel.",
+   "La vie consacrée et le célibat pour le Royaume sont valorisés chez les catholiques et les orthodoxes, moins dans le protestantisme."]},
+ exercises:[
+  {t:"tf",q:"Samuel reconnaît tout de suite que c'est Dieu qui l'appelle.",a:false,why:"1 S 3,5-7. Il court trois fois vers Éli : il ne connaissait pas encore l'Éternel."},
+  {t:"mcq",q:"Combien de fois Samuel est-il appelé avant de comprendre ?",opts:["Trois fois","Deux fois","Une fois","Sept fois"],a:0,why:"1 S 3,8. Il faut trois appels et l'aide d'Éli pour que la voix soit identifiée."},
+  {t:"cloze",q:"Complétez : « Parle, Éternel, car ton serviteur ___. »",opts:["écoute","attend","prie","veille"],a:0,why:"1 S 3,9-10. L'écoute est la première forme de l'obéissance."},
+  {t:"match",q:"Associez chaque élément à son rôle.",pairs:[["La lampe de Dieu","La nuit qui n'est pas encore finie"],["Éli","Celui qui discerne l'appel"],["Samuel","Celui qui apprend à répondre"],["L'arche","La présence de Dieu dans le temple"]],why:"Quatre éléments d'une même nuit : la lumière, l'aîné, l'enfant, la présence."},
+  {t:"order",q:"Remettez la scène dans l'ordre.",a:["Samuel dort dans le temple","L'Éternel appelle Samuel","Samuel court vers Éli","L'appel se répète trois fois","Éli comprend qui appelle","Samuel répond : parle, ton serviteur écoute"],why:"1 S 3,3-10 : l'appel se répète jusqu'à ce que la réponse soit juste."},
+  {t:"in",q:"Quel prêtre aide Samuel à comprendre l'appel ?",a:["Éli","Eli"],hint:"Trois lettres.",why:"1 S 3,8-9. Éli, presque aveugle, voit mieux que l'enfant ce qui se passe."}],
+ verse:{text:"L'Éternel vint et se présenta, et il appela comme les autres fois : Samuel, Samuel !",ref:"1 Samuel 3,10",blank:"L'Éternel vint et se présenta, et il appela comme les autres fois : Samuel, ___ !",answer:"Samuel"},
+ question:"Qu'est-ce que Dieu vous a déjà dit, que vous avez mis sur le compte du hasard ?",
+ prayer:"Seigneur, tu appelles dans la nuit et nous prenons ta voix pour celle d'un autre. Donne-nous des Éli pour discerner, et une oreille qui réponde : parle, ton serviteur écoute. Amen."};
+
+M[1]={n:34,title:"David et Goliath",ref:"1 Samuel 17,45–51",ready:true,
+ open:"Un géant, une armée paralysée, et un berger avec une fronde. David ne parle pas de courage, il parle d'un nom.",
+ text:[["45","David dit au Philistin : Tu marches contre moi avec l'épée, la lance et le javelot ; et moi, je marche contre toi au nom de l'Éternel des armées, du Dieu de l'armée d'Israël, que tu as insultée."],
+  ["46","Aujourd'hui l'Éternel te livrera entre mes mains, je t'abattrai et je te couperai la tête ; aujourd'hui je donnerai les cadavres du camp des Philistins aux oiseaux du ciel et aux animaux de la terre. Et toute la terre saura qu'Israël a un Dieu."],
+  ["47","Et toute cette multitude saura que ce n'est ni par l'épée ni par la lance que l'Éternel sauve. Car la victoire appartient à l'Éternel. Et il vous livre entre nos mains."],
+  ["48","Aussitôt que le Philistin se mit en mouvement pour marcher au-devant de David, David courut sur le champ de bataille à la rencontre du Philistin."],
+  ["49","Il mit la main dans sa gibecière, y prit une pierre, et la lança avec sa fronde ; il frappa le Philistin au front, et la pierre s'enfonça dans le front du Philistin, qui tomba le visage contre terre."],
+  ["50","Ainsi, avec une fronde et une pierre, David fut plus fort que le Philistin ; il le terrassa et lui ôta la vie, sans avoir d'épée à la main."],
+  ["51","Il courut, s'arrêta près du Philistin, se saisit de son épée qu'il tira du fourreau, le tua et lui coupa la tête. Les Philistins, voyant que leur héros était mort, prirent la fuite."]],
+ explain:{
+  ess:["David nomme l'enjeu : ce n'est pas sa force contre celle du géant, c'est le nom de Dieu insulté. Le combat change de nature dès la première phrase.",
+   "Il refuse l'armure de Saül (17,38-39) : les moyens d'emprunt ne servent à rien quand la confiance est ailleurs.",
+   "« Ce n'est ni par l'épée ni par la lance que l'Éternel sauve » : la victoire n'est pas un exploit personnel, elle est un signe pour tous.",
+   "Le détail de la fronde compte : une arme de berger, pas de soldat. Dieu se sert de ce que l'on est déjà.",
+   "Le récit est brutal, et il faut le dire : tête coupée, cadavres. C'est une scène de guerre antique, pas une leçon de douceur."],
+  mots:[["Philistin","Le peuple ennemi, dont Goliath est le champion."],
+   ["Fronde","L'arme du berger : une lanière et une pierre."],
+   ["Javelot","L'arme de jet du soldat, que David n'a pas."],
+   ["Oint","Saül, choisi par Dieu, dont David refuse de se moquer."],
+   ["Victoire","Ce qui appartient à l'Éternel, pas au plus fort."]],
+  ctx:["Goliath mesure environ trois mètres selon le texte, et il défie l'armée d'Israël depuis quarante jours.",
+   "David arrive au camp pour apporter du pain à ses frères : il n'était pas envoyé pour se battre.",
+   "Le récit sert de modèle culturel du petit contre le grand, souvent détaché de son sens religieux."],
+  conf:["Toutes les confessions y voient un récit de confiance en Dieu plutôt qu'en la force, mais l'usage moral varie : courage des jeunes, foi dans l'épreuve, ou critique de la violence.",
+   "Les lectures pacifistes relisent ce texte avec prudence, en rappelant que la Bible ne fait pas de la guerre un idéal.",
+   "L'onction de Saül et de David fonde la royauté messianique : le Christ est « l'oint », et toutes les confessions le confessent."]},
+ exercises:[
+  {t:"tf",q:"David affronte Goliath avec l'armure de Saül.",a:false,why:"1 S 17,38-39 : il la refuse, trop lourde. Il garde sa fronde et sa confiance."},
+  {t:"mcq",q:"Au nom de qui David marche-t-il contre le Philistin ?",opts:["L'Éternel des armées","Saül, le roi","Son père Jessé","L'armée d'Israël"],a:0,why:"1 S 17,45. Le nom de Dieu est le cœur du combat, avant l'arme."},
+  {t:"cloze",q:"Complétez : « La ___ appartient à l'Éternel. »",opts:["victoire","gloire","force","paix"],a:0,why:"1 S 17,47. La victoire est un signe, pas une performance."},
+  {t:"match",q:"Associez chaque arme à celui qui la porte.",pairs:[["L'épée et la lance","Goliath"],["La fronde et la pierre","David"],["L'armure","Saül, proposée à David"],["Le nom de l'Éternel","Ce qui décide du combat"]],why:"Le récit oppose des moyens, et tranche par ce qui n'est pas une arme."},
+  {t:"order",q:"Remettez le combat dans l'ordre.",a:["David parle au Philistin","Il annonce que la victoire vient de Dieu","Le Philistin s'avance","David court à sa rencontre","La pierre frappe le front","Les Philistins fuient"],why:"1 S 17,45-51 : la parole précède le geste, et le geste confirme la parole."},
+  {t:"in",q:"Quelle arme David utilise-t-il pour frapper Goliath ?",a:["une fronde","fronde"],hint:"Une lanière et une pierre.",why:"1 S 17,49-50. L'arme du berger, celle qu'il sait manier depuis toujours."}],
+ verse:{text:"Ce n'est ni par l'épée ni par la lance que l'Éternel sauve. Car la victoire appartient à l'Éternel.",ref:"1 Samuel 17,47",blank:"Ce n'est ni par l'épée ni par la lance que l'Éternel ___. Car la victoire appartient à l'Éternel.",answer:"sauve"},
+ question:"Quel géant vous fait peur aujourd'hui, et avec quoi l'affrontez-vous ?",
+ prayer:"Seigneur, tu ne sauves pas par la force. Quand la peur est plus grande que moi, rappelle-moi que la victoire t'appartient, et donne-moi de marcher avec ton nom. Amen."};
+
+M[2]={n:35,title:"David épargne Saül",ref:"1 Samuel 24,4–13",ready:true,
+ open:"Saül poursuit David pour le tuer. Le hasard les met dans la même caverne, et David a l'occasion parfaite. Il coupe un pan de manteau.",
+ text:[["4","Il arriva à des parcs de brebis, qui étaient près du chemin ; et là se trouvait une caverne, où il entra pour se couvrir les pieds. David et ses gens étaient au fond de la caverne."],
+  ["5","Les gens de David lui dirent : Voici le jour où l'Éternel te dit : Je livre ton ennemi entre tes mains ; traite-le comme bon te semblera. David se leva, et coupa doucement le pan du manteau de Saül."],
+  ["6","Après cela le cœur lui battit, parce qu'il avait coupé le pan du manteau de Saül."],
+  ["7","Et il dit à ses gens : Que l'Éternel me garde de commettre contre mon seigneur, l'oint de l'Éternel, une action telle que de porter ma main sur lui ! car il est l'oint de l'Éternel."],
+  ["8","Par ces paroles David arrêta ses gens, et les empêcha de se jeter sur Saül. Puis Saül se leva pour sortir de la caverne, et continua son chemin."],
+  ["9","Après cela, David se leva et sortit de la caverne. Il se mit alors à crier après Saül : Ô roi, mon seigneur ! Saül regarda derrière lui, et David s'inclina le visage contre terre et se prosterna."],
+  ["11","Tu vois maintenant de tes propres yeux que l'Éternel t'avait livré aujourd'hui entre mes mains dans la caverne. On m'excitait à te tuer ; mais je t'ai épargné, et j'ai dit : Je ne porterai pas la main sur mon seigneur, car il est l'oint de l'Éternel."],
+  ["12","Vois, mon père, vois donc le pan de ton manteau dans ma main. Puisque j'ai coupé le pan de ton manteau et que je ne t'ai pas tué, sache et reconnais qu'il n'y a dans ma conduite ni méchanceté ni révolte, et que je n'ai point péché contre toi. Et toi, tu me dresses des embûches, pour m'ôter la vie !"],
+  ["13","L'Éternel sera juge entre moi et toi, et l'Éternel me vengera de toi ; mais je ne porterai point la main sur toi."]],
+ explain:{
+  ess:["Le hasard semble une permission : Saül entre seul dans la caverne où David se cache. Les compagnons y voient un signe de Dieu.",
+   "David coupe le manteau, puis son cœur lui bat : le geste symbolique lui paraît déjà de trop. Sa conscience est fine, plus fine que son droit.",
+   "Son argument n'est pas la peur mais le respect de l'onction : Saül reste le roi choisi, même devenu injuste.",
+   "Il refuse de se faire justice et remet le jugement à Dieu : « l'Éternel sera juge entre moi et toi ».",
+   "Le pan de manteau devient une preuve et un symbole : la royauté de Saül est déjà déchirée, mais David ne la prend pas de ses mains."],
+  mots:[["Caverne","Le lieu du hasard, qui devient celui de l'épreuve morale."],
+   ["Oint","Celui que Dieu a consacré : son autorité ne vient pas de ses mérites."],
+   ["Pan du manteau","Le morceau coupé, preuve de ce qui aurait pu être fait."],
+   ["Venger","Rendre justice ; David confie cette tâche à Dieu."],
+   ["Se prosterner","Le geste de respect devant le roi, malgré la persécution."]],
+  ctx:["Saül poursuit David parce qu'il le voit comme un rival, après la victoire sur Goliath.",
+   "Le même épisode est raconté une seconde fois au chapitre 26, avec une lance et une cruche d'eau.",
+   "David refusera aussi de faire mourir le messager qui se vante d'avoir achevé Saül (2 Samuel 1)."],
+  conf:["Le respect de l'autorité légitime, même injuste, est souligné par les traditions catholique et orthodoxe ; les protestants insistent davantage sur la liberté de conscience et la résistance au tyran.",
+   "Le refus de la vengeance personnelle est commun, et souvent cité dans la doctrine de la guerre juste comme dans le pacifisme.",
+   "La figure de David comme roi selon le cœur de Dieu est lue par toutes les confessions comme une préfiguration du Christ."]},
+ exercises:[
+  {t:"tf",q:"David tue Saül dans la caverne.",a:false,why:"1 S 24,5-7. Il coupe seulement le pan de son manteau, et son cœur lui bat ensuite."},
+  {t:"mcq",q:"Pourquoi David refuse-t-il de toucher à Saül ?",opts:["Parce qu'il est l'oint de l'Éternel","Parce qu'il a peur de son armée","Parce qu'il veut devenir roi autrement","Parce qu'il ne le reconnaît pas"],a:0,why:"1 S 24,7. Le respect de l'onction, et non la peur, motive son geste."},
+  {t:"cloze",q:"Complétez : « L'Éternel sera ___ entre moi et toi. »",opts:["juge","témoin","roi","père"],a:0,why:"1 S 24,13. David remet la justice à Dieu plutôt que de la prendre."},
+  {t:"match",q:"Associez chaque élément à son sens.",pairs:[["La caverne","L'occasion offerte"],["Le pan du manteau","La preuve du renoncement"],["Le cœur qui bat","La conscience qui veille"],["La prosternation","Le respect du roi"]],why:"Quatre détails qui transforment une occasion de meurtre en leçon de conscience."},
+  {t:"order",q:"Remettez la scène dans l'ordre.",a:["Saül entre dans la caverne","Les gens de David l'encouragent à le tuer","David coupe le pan du manteau","Son cœur lui bat","Il retient ses hommes","Il parle à Saül et se prosterne"],why:"1 S 24,4-9 : du geste à la parole, la conscience reprend le dessus."},
+  {t:"in",q:"Quel morceau de vêtement David coupe-t-il ?",a:["le pan du manteau","manteau"],hint:"Au verset 5.",why:"1 S 24,5. Un geste minuscule, qui dit tout ce qu'il aurait pu faire."}],
+ verse:{text:"L'Éternel sera juge entre moi et toi, et l'Éternel me vengera de toi ; mais je ne porterai point la main sur toi.",ref:"1 Samuel 24,13",blank:"L'Éternel sera ___ entre moi et toi, et l'Éternel me vengera de toi.",answer:"juge"},
+ question:"Quelle revanche vous semble aujourd'hui légitime, et qu'est-ce qu'elle vous coûterait ?",
+ prayer:"Seigneur, tu connais les occasions que tu sembles me laisser. Garde ma main de prendre ce qui ne m'appartient pas, et apprends-moi à te confier la justice. Amen."};
+
+M[3]={n:36,title:"La promesse à David",ref:"2 Samuel 7,8–16",ready:true,
+ open:"David veut bâtir une maison à Dieu. Dieu répond en promettant de bâtir une maison à David : le mot change de sens en chemin.",
+ text:[["8","Maintenant tu diras à mon serviteur David : Ainsi parle l'Éternel des armées : Je t'ai pris au pâturage, derrière les brebis, pour que tu fusses chef sur mon peuple, sur Israël ;"],
+  ["9","j'ai été avec toi partout où tu as marché, j'ai exterminé tous tes ennemis devant toi, et j'ai rendu ton nom grand comme le nom des grands qui sont sur la terre ;"],
+  ["11","et comme à l'époque où j'avais établi des juges sur mon peuple d'Israël. Je t'ai accordé du repos en te délivrant de tous tes ennemis. Et l'Éternel t'annonce qu'il te créera une maison."],
+  ["12","Quand tes jours seront accomplis et que tu seras couché avec tes pères, j'élèverai ta postérité après toi, celui qui sera sorti de tes entrailles, et j'affermirai son règne."],
+  ["13","Ce sera lui qui bâtira une maison à mon nom, et j'affermirai pour toujours le trône de son royaume."],
+  ["14","Je serai pour lui un père, et il sera pour moi un fils. S'il fait le mal, je le châtierai avec la verge des hommes et avec les coups des enfants des hommes ;"],
+  ["15","mais ma grâce ne se retirera point de lui, comme je l'ai retirée de Saül, que j'ai rejeté devant toi."],
+  ["16","Ta maison et ton règne seront pour toujours assurés, ton trône sera pour toujours affermi."]],
+ explain:{
+  ess:["David veut construire un temple ; Dieu refuse poliment et renverse la proposition : c'est lui qui bâtit, et sa maison sera une dynastie.",
+   "Le mot « maison » glisse du bâtiment à la famille : en hébreu, c'est le même terme, et tout le passage joue sur ce double sens.",
+   "Dieu rappelle l'origine : « je t'ai pris au pâturage ». La promesse ne récompense pas une grandeur, elle prolonge une élection gratuite.",
+   "« Je serai pour lui un père » : la royauté devient filiation. C'est ce verset que la tradition appliquera au Christ, Fils de David.",
+   "La promesse est inconditionnelle pour la dynastie, mais pas pour chaque roi : la grâce demeure, la discipline aussi."],
+  mots:[["Maison","Le temple, puis la dynastie : le mot porte les deux sens."],
+   ["Postérité","Le descendant qui continuera le règne."],
+   ["Trône","Le siège du pouvoir, promis pour toujours."],
+   ["Père et fils","La relation qui définit le roi, et le Messie."],
+   ["Grâce","La faveur qui ne se retire pas, malgré les fautes."]],
+  ctx:["Nathan le prophète transmet la parole : c'est Dieu qui parle, pas le roi qui décide.",
+   "Salomon construira le temple, mais la dynastie finira par tomber en 587 avant notre ère.",
+   "L'ange Gabriel annoncera à Marie un fils à qui Dieu donnera « le trône de David, son père » (Luc 1,32)."],
+  conf:["Toutes les confessions lisent cette promesse comme messianique, accomplie en Jésus, Fils de David.",
+   "Le rapport au temple divise : les orthodoxes et les catholiques gardent des lieux sacrés, les protestants insistent sur le Christ seul temple.",
+   "L'interprétation politique de la dynastie varie : lecture littérale chez certains évangéliques, symbolique chez d'autres."]},
+ exercises:[
+  {t:"tf",q:"Dieu accepte que David lui bâtisse un temple.",a:false,why:"2 S 7,5-7 : Dieu refuse, et renverse la proposition. C'est lui qui bâtira une maison à David."},
+  {t:"mcq",q:"Que signifie « maison » dans la réponse de Dieu ?",opts:["Une dynastie","Un palais","Une ville","Une armée"],a:0,why:"2 S 7,11-13. Le mot glisse du bâtiment à la famille royale."},
+  {t:"cloze",q:"Complétez : « Je serai pour lui un ___, et il sera pour moi un fils. »",opts:["père","roi","berger","maître"],a:0,why:"2 S 7,14. La royauté est redéfinie comme filiation."},
+  {t:"match",q:"Associez chaque promesse à son contenu.",pairs:[["Je t'ai pris au pâturage","L'élection gratuite"],["J'ai été avec toi","La présence dans les combats"],["Je te créerai une maison","La dynastie"],["Ma grâce ne se retirera point","La fidélité malgré les fautes"]],why:"Quatre promesses qui rappellent le passé et engagent l'avenir."},
+  {t:"order",q:"Remettez la prophétie dans l'ordre.",a:["Dieu rappelle qu'il a pris David au pâturage","Il rappelle sa présence et ses victoires","Il promet une maison","Il annonce un descendant","Il promet un trône affermi","Il promet une grâce qui ne se retire pas"],why:"2 S 7,8-15 : du passé au futur, la promesse se déploie."},
+  {t:"in",q:"Qui transmet la parole de Dieu à David ?",a:["Nathan"],hint:"Le prophète, au début du chapitre.",why:"2 S 7,4-5. Nathan reçoit la parole et la porte au roi."}],
+ verse:{text:"Ta maison et ton règne seront pour toujours assurés, ton trône sera pour toujours affermi.",ref:"2 Samuel 7,16",blank:"Ta maison et ton règne seront pour toujours ___, ton trône sera pour toujours affermi.",answer:"assurés"},
+ question:"Qu'est-ce que vous voudriez construire pour Dieu, et qu'attend-il de vous à la place ?",
+ prayer:"Seigneur, tu renverses nos projets pour donner mieux. Bâtis ta maison en moi, et garde ta grâce sur ma maison, malgré mes fautes. Amen."};
+})();
 /* ================= Credo — moteur ================= */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const KEY='credo.v3';
@@ -3186,32 +3361,41 @@ function startChapter(n){
 function viewRetenir(){
   const n=route.param; const c=byN(n); if(!c) return viewHome();
   const ans=S.answers[n]||{}; const done=!!S.chapterDone[n];
-  return `<div class="screen wrap">
-    <div class="eyebrow">Chapitre ${n} · exercices terminés</div>
-    <h1 style="font-size:30px;margin:8px 0 4px">${esc(c.title)}</h1>
-    <div class="dim" style="font-size:13px">${esc(c.ref)}</div>
-    ${(L&&L.mode==="chapter")?`<div class="row" style="gap:7px;margin-top:10px"><span class="pill">${L.total} exercices</span><span class="pill" style="color:var(--ok)">${L.acc}%</span><span class="pill">+${L.gain} XP</span></div>`:""}
+  const stats=(L&&L.mode==='chapter')?`<div class="stats"><span>${L.total} exercices</span><span class="ok">${L.acc}%</span><span>+${L.gain} XP</span></div>`:'';
+  return `<div class="screen wrap fin">
+    <div class="fin-head">
+      <div class="seal">${n}</div>
+      <div>
+        <div class="eyebrow">Chapitre terminé</div>
+        <h1 style="font-size:29px;margin:6px 0 3px">${esc(c.title)}</h1>
+        <div class="dim" style="font-size:13px">${esc(c.ref)}</div>
+      </div>
+    </div>
+    ${stats}
 
-    <div class="card" style="padding:18px;margin-top:18px">
-      <div class="eyebrow">À retenir</div>
-      <p class="serif" style="font-size:19px;line-height:1.55;margin:8px 0 12px">${esc(c.verse.blank)}</p>
-      <input id="vinput" class="input" placeholder="Le mot manquant" value="${esc(ans.v||'')}" onkeydown="if(event.key==='Enter')checkVerse(${n})">
-      <button class="btn sm" style="margin-top:10px" onclick="checkVerse(${n})">Vérifier</button>
-      <div id="vmsg" class="dim" style="font-size:12.5px;margin-top:8px">${esc(c.verse.ref)}</div>
+    <div class="vcard">
+      <div class="eyebrow" style="color:rgba(250,247,240,.72)">À retenir</div>
+      <p class="vtext">${esc(c.verse.blank).replace('___','<span class="blank">___</span>').replace('___','<span class="blank">___</span>')}</p>
+      <div class="vrow">
+        <input id="vinput" class="vinput" placeholder="Le mot manquant" value="${esc(ans.v||'')}" onkeydown="if(event.key==='Enter')checkVerse(${n})">
+        <button class="vbtn" onclick="checkVerse(${n})">Vérifier</button>
+      </div>
+      <div id="vmsg" class="vmsg">${esc(c.verse.ref)}</div>
     </div>
 
-    <div class="card" style="padding:18px;margin-top:12px">
+    <div class="qblk">
       <div class="eyebrow">Pour vous</div>
-      <p style="font-size:15px;line-height:1.5;margin:6px 0 10px">${esc(c.question)}</p>
-      <textarea class="input" rows="4" placeholder="Votre réponse reste sur votre téléphone." oninput="S.answers[${n}]=Object.assign({},S.answers[${n}],{q:this.value});save()">${esc(ans.q||'')}</textarea>
+      <p>${esc(c.question)}</p>
+      <textarea rows="3" placeholder="Votre réponse reste sur votre téléphone." oninput="S.answers[${n}]=Object.assign({},S.answers[${n}],{q:this.value});save()">${esc(ans.q||'')}</textarea>
     </div>
 
-    <div class="card" style="padding:18px;margin-top:12px;background:linear-gradient(160deg,var(--card),var(--paper-2))">
-      <div class="eyebrow">Prière</div>
-      <p class="serif" style="font-size:17px;line-height:1.6;margin:8px 0 0">${esc(c.prayer)}</p>
+    <div class="pray">
+      <div class="pmark">✦</div>
+      <p>${esc(c.prayer)}</p>
     </div>
 
-    <button class="btn gold" style="margin-top:16px" onclick="finishChapter(${n})">${done?'Revenir à la carte':'Terminer le chapitre'}</button>
+    <button class="btn gold" style="margin-top:18px" onclick="finishChapter(${n})">${done?'Revenir à la carte':'Terminer le chapitre'}</button>
+    <div style="height:10px"></div>
   </div>`;
 }
 function checkVerse(n){
@@ -3305,5 +3489,3 @@ function revoirTexte(){
 </script>
 </body>
 </html>
-
-<!-- rebuild 2 -->
