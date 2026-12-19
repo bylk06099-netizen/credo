@@ -3113,7 +3113,7 @@ function viewReview(){
     <div class="card" style="padding:18px;margin-top:12px">
       <div class="row" style="align-items:flex-start;gap:10px"><span style="color:var(--gold);font-size:17px">✦</span><p class="muted" style="font-size:13px;margin:0;line-height:1.5">Une bonne réponse repousse la question : 1 jour, 3 jours, une semaine, puis un mois. Une erreur la ramène au lendemain.</p></div>
     </div>
-    <div class="sec"><div class="sec-h"><h2>Par thème</h2></div>
+    ${reviewParcours()}<div class="sec"><div class="sec-h"><h2>Leçons thématiques</h2></div>
       ${COURSES.map(c=>{const ls=courseLessons(c);const d=ls.filter(l=>S.done[l.id]).length;return `<div class="between" style="padding:11px 2px;border-bottom:1px solid var(--line-2)"><span class="row" style="font-size:14px;gap:7px">${SV[CSVG[c.id]]||''} ${esc(c.title)}</span><span class="dim" style="font-size:12px">${d}/${ls.length}</span></div>`}).join('')}
     </div>
   </div>`;
@@ -3223,7 +3223,7 @@ function viewMe(){
     <h1 style="font-size:33px;margin:8px 0 16px">Moi</h1>
     <div class="card pf-head">
       <div class="pf-av">${esc((S.name||'A')[0].toUpperCase())}</div>
-      <div style="flex:1"><div style="font-weight:700;font-size:17px">${esc(S.name||'Ami')}</div><div class="dim" style="font-size:12.5px">Objectif ${S.goal} XP · ${totalDone()} leçons</div></div>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px">${esc(S.name||'Ami')}</div><div class="dim" style="font-size:12.5px">Objectif ${S.goal} XP · ${chapDone()}/60 chapitres</div></div>
       <button class="pill" onclick="editName()">Modifier</button>
     </div>
     ${accountCard()}
@@ -3260,7 +3260,7 @@ function viewMe(){
           <button class="pill" style="color:var(--no)" onclick="resetAll()">Effacer</button></div>
       </div>
     </div>
-    <p class="dim center" style="font-size:11px;margin-top:22px;line-height:1.6">Credo · contenu œcuménique · v2<br>Vos données restent sur cet appareil.</p>
+    <p class="dim center" style="font-size:11px;margin-top:22px;line-height:1.6">Credo · contenu œcuménique · v3<br>Vos données restent sur cet appareil.</p>
   </div>`;
 }
 function achievements(){
@@ -3593,7 +3593,7 @@ function viewHome(){
             <svg width="20" height="20" viewBox="0 0 24 24" fill="#1A1508"><path d="M8 5v14l11-7z"/></svg>
           </div>
         </div>
-      </button>`:`<div class="card" style="margin-top:14px;padding:18px;text-align:center"><div class="serif" style="font-size:20px">Chapitre terminé.</div><p class="dim" style="font-size:13px;margin:6px 0 12px">La suite du parcours est en préparation.</p><button class="btn sm gold" onclick="go('review')" style="margin:0 auto">Réviser</button></div>`}
+      </button>`:`<div class="card" style="margin-top:14px;padding:20px;background:linear-gradient(150deg,#6C63FF,#9A7BFF);border:none;color:#fff;text-align:center;box-shadow:0 18px 38px -20px rgba(76,64,180,.75)"><div class="eyebrow" style="color:rgba(255,255,255,.82)">Parcours accompli</div><div class="serif" style="font-size:25px;margin:6px 0 5px;line-height:1.15">Les 60 chapitres sont terminés</div><p style="font-size:13px;margin:0 0 15px;color:rgba(255,255,255,.88);line-height:1.5">De la Genèse au Credo, vous avez tout lu et tout répondu. Relisez, révisez, gardez.</p><button class="btn sm" onclick="go('review')" style="margin:0 auto;background:#fff;color:#5B4BE8;font-weight:700">Réviser</button></div>`}
 
       <div class="sec">
         <div class="sec-h"><h2>Le parcours</h2><span class="dim" style="font-size:12px">${doneAll}/60</span></div>
@@ -3901,6 +3901,37 @@ function revoirTexte(){
     back.innerHTML='<div class="rsheet"><div class="between"><div class="eyebrow">'+esc(ch.ref)+'</div><button class="x" onclick="this.closest(\'.rsheet-back\').remove()">✕</button></div><h3 style="font-family:var(--serif);font-size:20px;margin:8px 0 14px">'+esc(ch.title)+'</h3>'+ch.text.map(([v,t])=>'<p style="margin:0 0 10px"><span class="v">'+v+'</span>'+esc(t)+'</p>').join('')+'</div>';
     document.body.appendChild(back);
   }catch(e){}
+}
+/* ================= Credo — finitions du parcours ================= */
+function reviewParcours(){
+  var total=0, done=0;
+  CHAPTERS.levels.forEach(function(lv){lv.modules.forEach(function(m){total+=m.chapters.length;done+=modDone(m);});});
+  var html='<div class="sec"><div class="sec-h"><h2>Parcours biblique</h2><span class="dim" style="font-size:12px">'+done+'/'+total+' chapitres</span></div>';
+  CHAPTERS.levels.forEach(function(lv){
+    var tot=0,dn=0; lv.modules.forEach(function(m){tot+=m.chapters.length;dn+=modDone(m);});
+    var col=LV[lv.n]||'#6C63FF';
+    html+='<div class="card" style="padding:15px 16px;margin-bottom:10px">'
+      +'<div class="between"><div class="row" style="gap:10px;min-width:0"><span style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:12px;flex:none;background:'+col+';color:'+(lv.n===1?'#1A1508':'#fff')+'">'+lv.n+'</span>'
+      +'<div style="min-width:0"><div style="font-weight:700;font-size:14.5px">'+esc(lv.name)+'</div><div class="dim" style="font-size:11.5px">'+esc(lv.sub)+'</div></div></div>'
+      +'<span class="pill">'+dn+'/'+tot+'</span></div>'
+      +'<div style="margin-top:8px">'+lv.modules.map(function(m){
+        return '<div class="between" style="padding:7px 0;border-top:1px solid var(--line-2)"><span style="font-size:13.5px">'+esc(m.name)+'</span><span class="dim" style="font-size:12px">'+modDone(m)+'/'+m.chapters.length+'</span></div>';
+      }).join('')+'</div></div>';
+  });
+  return html+'</div>';
+}
+function achievements(){
+  var t=totalDone(), ch=chapDone();
+  return [
+    {ic:'star',t:'Premier pas',on:(t+ch)>=1},
+    {ic:'book',t:'Cinq chapitres',on:ch>=5},
+    {ic:'crown',t:'Quinze chapitres',on:ch>=15},
+    {ic:'medal',t:'Parcours fini',on:ch>=CH.length||COURSES.some(function(c){return doneCount(c)===courseLessons(c).length;})},
+    {ic:'flame',t:'3 jours',on:(S.best||0)>=3},
+    {ic:'flame',t:'7 jours',on:(S.best||0)>=7},
+    {ic:'sun',t:'30 jours',on:(S.best||0)>=30},
+    {ic:'bolt',t:'500 XP',on:S.xp>=500},
+  ];
 }
 </script>
 <script>
