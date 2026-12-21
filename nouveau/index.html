@@ -2,9 +2,14 @@
 <html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Credo — apprendre la foi</title>
 <meta name="theme-color" content="#FAF7F0">
+<meta name="description" content="Credo — apprendre la foi chrétienne en 60 chapitres : texte biblique, explication, questions et exercices.">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Credo">
@@ -128,6 +133,10 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 .seg i b{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
 .seg i.full b{width:100%} .seg i.cur b{width:55%}
 .hearts{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px;color:var(--terra)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.vgap{text-align:center;color:var(--ink-3);font-size:14px;letter-spacing:.35em;margin:0 0 10px;user-select:none}
+.extraits{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--gold-soft);color:var(--ink-2);font-size:10.5px;letter-spacing:.02em;vertical-align:middle}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
 .qwrap{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:14px 20px 40px;animation:fadeUp .3s}
 .qt{font-family:var(--serif);font-size:26px;line-height:1.22;letter-spacing:-.02em;margin:6px 0 18px}
 .qt em{font-style:normal;border-bottom:2.5px solid var(--gold-2);padding-bottom:1px}
@@ -888,7 +897,7 @@ window.CHAPTERS={levels:[
     {t:"match",q:"Associez chaque mot du texte à ce qu'il désigne.",pairs:[["Informe et vide","L'état de la terre avant la parole"],["Ténèbres","Ce qui couvre l'abîme"],["Esprit de Dieu","La présence qui se meut sur les eaux"],["Abîme","Les eaux profondes"]],why:"Le texte oppose deux mondes : le chaos, décrit par quatre mots, et la parole de Dieu qui vient le mettre en ordre."},
     {t:"cloze",q:"Complétez le verset : « Dieu dit : Que la ___ soit ! Et la lumière fut. »",opts:["lumière","terre","nuit","vie"],a:0,why:"Gn 1,3. La phrase est devenue la formule même de la création par la parole : Dieu dit, et cela est."},
     {t:"order",q:"Remettez les étapes du récit dans l'ordre.",a:["Dieu crée les cieux et la terre","La terre est informe et vide","Dieu dit : Que la lumière soit","Dieu sépare la lumière d'avec les ténèbres","Dieu appelle la lumière jour"],why:"Le récit avance du tout vers le détail, puis nomme ce qu'il a séparé."},
-    {t:"tf",q:"Dans ce chapitre, la lumière est créée après le soleil.",a:false,why:"Le soleil n'apparaît qu'au quatrième jour (v.14-19). L'auteur place la lumière avant les astres : elle vient de Dieu, pas d'abord du ciel."},
+    {t:"tf",q:"Dans ce chapitre, la lumière est créée après le soleil.",a:false,why:"Le soleil n'apparaît qu'au quatrième jour (Gn 1,14-19, hors de ce passage). L'auteur place la lumière avant les astres : elle vient de Dieu, pas d'abord du ciel."},
     {t:"in",q:"Quel mot du texte désigne les eaux profondes ?",a:["abîme","l'abîme"],hint:"Cinq lettres, au verset 2.",why:"« Les ténèbres à la surface de l'abîme. » Le mot évoque une profondeur inquiétante, que Dieu ne craint pas."}],
    verse:{text:"Au commencement, Dieu créa les cieux et la terre.",ref:"Genèse 1,1",blank:"Au ___, Dieu créa les cieux et la terre.",answer:"commencement"},
    question:"Où, dans votre vie, avez-vous besoin que Dieu mette de l'ordre ?",
@@ -1048,7 +1057,7 @@ M[2]={n:3,title:"La chute",ref:"Genèse 3,1–13",ready:true,
   {t:"cloze",q:"Complétez : « L'Éternel Dieu appela l'homme, et lui dit : Où ___ ? »",opts:["es-tu","vas-tu","est-il","suis-je"],a:0,why:"Gn 3,9. Cette question est un appel : Dieu cherche l'homme qui se cache, il ne le poursuit pas comme un juge."},
   {t:"match",q:"Associez chaque mot à son sens dans le récit.",pairs:[["Séduire","Détourner de la vérité"],["Nu","Exposé au regard, sans protection"],["Se cacher","Se soustraire à celui qui aime"],["Connaître","Faire l'expérience de"]],why:"Le vocabulaire du texte décrit une relation qui se défait : tromper, exposer, fuir, éprouver."},
   {t:"order",q:"Remettez le récit dans l'ordre.",a:["Le serpent met la parole de Dieu en doute","La femme mange du fruit","Elle en donne à son mari","Ils se cachent parmi les arbres","Dieu appelle l'homme : où es-tu ?"],why:"Le récit suit une pente : le doute, l'acte, le partage, la fuite, puis l'appel de Dieu qui interrompt la fuite."},
-  {t:"in",q:"Quel arbre se trouve au milieu du jardin ?",a:["l'arbre de la connaissance du bien et du mal","de la connaissance du bien et du mal","la connaissance du bien et du mal","l'arbre de la connaissance"],hint:"Deux mots après « arbre de la ».",why:"L'arbre de la connaissance du bien et du mal (Gn 2,9 ; 3,3). Ce n'est pas la science qui est interdite, c'est de vouloir décider seul de ce qui est bien."}],
+  {t:"in",q:"Quel arbre se trouve au milieu du jardin ?",a:["l'arbre de la connaissance du bien et du mal","de la connaissance du bien et du mal","la connaissance du bien et du mal","l'arbre de la connaissance"],hint:"Au verset 3 : « l'arbre qui est au milieu du jardin » ; au verset 11, Dieu l'appelle l'arbre dont il avait défendu de manger.",why:"Son nom est donné en Gn 2,9 : l'arbre de la connaissance du bien et du mal. Ce n'est pas la science qui est interdite, c'est de vouloir décider seul de ce qui est bien."}],
  verse:{text:"L'Éternel Dieu appela l'homme, et lui dit : Où es-tu ?",ref:"Genèse 3,9",blank:"L'Éternel Dieu appela l'homme, et lui dit : ___ es-tu ?",answer:"Où"},
  question:"Quelle parole sur Dieu as-tu eu du mal à croire, comme si tu étais certain qu'il te privait de quelque chose ?",
  prayer:"Seigneur, quand je me cache, tu me cherches encore. Donne-moi de revenir à toi sans peur, et de croire à ton intention avant de douter de ta parole. Amen."};
@@ -1512,7 +1521,7 @@ M[1]={n:14,title:"Notre Père, première partie",ref:"Matthieu 6,9–10",ready:t
   {t:"cloze",q:"Complétez : « Que ta volonté soit faite sur la terre comme au ___. »",opts:["ciel","monde","temps","jourd'hui"],a:0,why:"Mt 6,10. La volonté de Dieu n'est pas réservée au ciel : elle est demandée pour ici-bas."},
   {t:"match",q:"Associez chaque expression à son sens.",pairs:[["Notre Père","Dieu proche, et tous frères"],["Aux cieux","Dieu au-delà de notre maîtrise"],["Sanctifié","Traité comme saint"],["Ton règne","Le monde gouverné par Dieu"]],why:"Quatre expressions qui tiennent ensemble la proximité et la transcendance."},
   {t:"order",q:"Remettez la première partie dans l'ordre.",a:["Notre Père qui es aux cieux","Que ton nom soit sanctifié","Que ton règne vienne","Que ta volonté soit faite","Sur la terre comme au ciel"],why:"Trois demandes tournées vers Dieu, dans un ordre de plus en plus concret."},
-  {t:"in",q:"Quel adjectif qualifie le pain dans cette prière ?",a:["quotidien"],hint:"Neuf lettres, au verset 11.",why:"« Notre pain quotidien » : de quoi vivre aujourd'hui, sans stocker pour demain."}],
+  {t:"in",q:"Que demandons-nous en premier dans cette prière ?",a:["que ton nom soit sanctifié","ton nom soit sanctifié","que ton nom soit sanctifie"],hint:"Au verset 9 : « Que ton nom... ».",why:"Mt 6,9. Avant tout besoin, la prière demande que Dieu soit reconnu pour ce qu'il est ; la demande du pain vient au verset 11, dans la suite du chapitre."}],
  verse:{text:"Notre Père qui es aux cieux ! Que ton nom soit sanctifié ; que ton règne vienne ; que ta volonté soit faite sur la terre comme au ciel.",ref:"Matthieu 6,9–10",blank:"Notre Père qui es aux cieux ! Que ton nom soit ___ ; que ton règne vienne.",answer:"sanctifié"},
  question:"Qu'est-ce que cela changerait, de commencer vos prières par Dieu plutôt que par vos besoins ?",
  prayer:"Notre Père, tu es avant tout et au-dessus de tout. Que ton nom soit respecté, que ton règne avance, et que ta volonté se fasse ici comme là-haut. Amen."};
@@ -2123,7 +2132,7 @@ M[4]={n:29,title:"Le Sinaï",ref:"Exode 19,1–19",ready:true,
   {t:"cloze",q:"Complétez : « je vous ai portés sur des ailes d'___ et amenés vers moi. »",opts:["aigle","colombe","vautour","hirondelle"],a:0,why:"Ex 19,4. L'image du portage dit la tendresse de Dieu."},
   {t:"match",q:"Associez chaque élément de la théophanie à ce qu'il produit.",pairs:[["Les tonnerres et les éclairs","La puissance qui impressionne"],["La nuée épaisse","La présence qui cache et révèle"],["La trompette","L'appel qui rassemble"],["La montagne qui tremble","La création qui reconnaît son Dieu"]],why:"Ex 19,16-19 : quatre signes, une seule présence."},
   {t:"order",q:"Remettez la scène dans l'ordre.",a:["Israël campe au pied de la montagne","Moïse monte vers Dieu","Dieu rappelle ce qu'il a fait en Égypte","Le peuple promet d'obéir","La montagne tremble et fume","Moïse parle et Dieu répond"],why:"Ex 19,1-19 : de la parole à la théophanie, la même rencontre monte en intensité."},
-  {t:"in",q:"Combien de mois après la sortie d'Égypte Israël arrive-t-il au Sinaï ?",a:["3","trois"],hint:"Au verset 1.",why:"Ex 19,1. Trois mois : le temps d'un trajet qui aurait pu durer quelques semaines."}],
+  {t:"in",q:"Combien de mois après la sortie d'Égypte Israël arrive-t-il au Sinaï ?",a:["3","trois","troisième"],hint:"Au verset 1.",why:"Ex 19,1. Trois mois : le temps d'un trajet qui aurait pu durer quelques semaines."}],
  verse:{text:"Vous serez pour moi un royaume de sacrificateurs et une nation sainte.",ref:"Exode 19,6",blank:"Vous serez pour moi un royaume de ___ et une nation sainte.",answer:"sacrificateurs"},
  question:"Qu'est-ce que Dieu a fait pour vous, que vous avez peut-être oublié ?",
  prayer:"Seigneur, tu parles avant de demander. Rappelle-moi ce que tu as fait, et rends-moi capable d'écouter avant de promettre. Amen."};
@@ -2575,7 +2584,7 @@ M[7]={"n":48,"title":"La vie éternelle","ref":"1 Corinthiens 15,12–26","ready
 /* Chapitres 49 à 52 — module Sacrements et liturgie */
 (function(){
 var M=window.CHAPTERS.levels[2].modules[1].chapters;
-M[0]={"n":49,"title":"Le baptême","ref":"Romains 6,1–11","ready":true,"open":"Paul répond à une objection : si la grâce abonde là où le péché abonde, pourquoi ne pas pécher davantage ? Sa réponse tient en une image : un baptême, une mort, une vie nouvelle.","text":[["1","Que dirons-nous donc ? Demeurerions-nous dans le péché, afin que la grâce abonde ?"],["2","Loin de là ! Nous qui sommes morts au péché, comment vivrions-nous encore dans le péché ?"],["3","Ignorez-vous que nous tous qui avons été baptisés en Jésus-Christ, c’est en sa mort que nous avons été baptisés ?"],["4","Nous avons donc été ensevelis avec lui par le baptême en sa mort, afin que, comme Christ est ressuscité des morts par la gloire du Père, de même nous aussi nous marchions en nouveauté de vie."],["8","Or, si nous sommes morts avec Christ, nous croyons que nous vivrons aussi avec lui,"],["11","Ainsi vous-mêmes, regardez-vous comme morts au péché, et comme vivants pour Dieu en Jésus-Christ."]],"explain":{"ess":["« Demeurerions-nous dans le péché ? » : la grâce n'est pas une permission de mal faire, elle arrache à ce qui nous tenait.","« Nous avons été baptisés en sa mort » : le baptême plonge dans la mort du Christ, non dans un simple rituel de purification.","« Comme Christ est ressuscité… nous aussi nous marchions en nouveauté de vie » : la sortie de l'eau est une sortie de tombeau.","« Une fois pour toutes » : le baptême n'est pas répété, parce qu'il est l'entrée dans une vie, non une cérémonie à refaire.","« Vivants pour Dieu en Jésus-Christ » : la vie nouvelle n'est pas un effort moral, c'est une appartenance."],"mots":[["Baptême","Du grec baptizein, plonger : l'immersion dans la mort et la résurrection du Christ."],["Grâce","La faveur gratuite de Dieu, qui ne dispense pas de vivre autrement."],["Nouveauté de vie","Une vie renouvelée, non un simple pardon du passé."],["Vieux homme","L'humanité ancienne, esclave du péché, laissée dans l'eau."],["Une fois pour toutes","Le caractère définitif du don, qui ne se répète pas."]],"ctx":["Romains 6 suit le grand chapitre 5 sur la grâce : Paul anticipe l'objection qu'on lui fera.","Le baptême des adultes était la règle dans les premières communautés ; celui des enfants s'est répandu très tôt.","La nuit de Pâques reste le moment privilégié des baptêmes dans la liturgie ancienne."],"conf":["Toutes les confessions baptisent au nom du Père, du Fils et du Saint-Esprit, et y voient l'entrée dans l'Église.","La forme et l'âge diffèrent : immersion chez les baptistes et les évangéliques, aspersion fréquente ailleurs ; baptême des petits enfants chez les catholiques, les orthodoxes et les luthériens.","Le baptême est reçu comme nécessaire au salut par la plupart ; les quakers et l'Armée du salut le comprennent comme une réalité spirituelle sans rite."]},"exercises":[{"t":"tf","q":"Pour Paul, la grâce permet de pécher sans conséquence.","a":false,"why":"Rm 6,1-2 : « Nous qui sommes morts au péché, comment vivrions-nous encore dans le péché ? »"},{"t":"mcq","q":"Dans quoi le baptême nous plonge-t-il ?","opts":["La mort et la résurrection du Christ","Une purification morale","Une nouvelle naissance naturelle","Une promesse de richesse"],"a":0,"why":"Rm 6,3-4. Le baptême unit au Christ mort et ressuscité."},{"t":"cloze","q":"Complétez : « nous aussi nous marchions en ___ de vie. »","opts":["nouveauté","liberté","pureté","paix"],"a":0,"why":"Rm 6,4. La vie nouvelle est le fruit de la résurrection."},{"t":"match","q":"Associez chaque étape à son sens.","pairs":[["L'immersion","La mort au péché"],["La sortie de l'eau","La résurrection avec le Christ"],["Le nom du Christ","L'appartenance"],["La foi","La réception du don"]],"why":"Quatre aspects du même baptême."},{"t":"order","q":"Remettez l'argumentation de Paul dans l'ordre.","a":["Demeurerions-nous dans le péché ?","Nous sommes morts au péché","Nous avons été baptisés en sa mort","Nous avons été ensevelis avec lui","Nous marchons en nouveauté de vie","Nous vivons pour Dieu en Jésus-Christ"],"why":"Rm 6,1-11 : de l'objection à la vie nouvelle."},{"t":"in","q":"Par qui le baptême est-il administré dans l'Église ?","a":["au nom du Père","Père"],"hint":"Trois mots, au nom des trois personnes.","why":"Mt 28,19. Le baptême se donne au nom du Père, du Fils et du Saint-Esprit."}],"verse":{"text":"Nous avons donc été ensevelis avec lui par le baptême en sa mort, afin que, comme Christ est ressuscité des morts, nous aussi nous marchions en nouveauté de vie.","ref":"Romains 6,4","blank":"Nous avons donc été ensevelis avec lui par le baptême en sa mort, afin que nous marchions en ___ de vie.","answer":"nouveauté"},"question":"Que signifie pour vous d'avoir été plongé dans la mort et la résurrection du Christ ?","prayer":"Seigneur, tu m'as fait passer par l'eau et par la mort avec toi. Fais-moi marcher chaque jour dans la nouveauté de vie, et non dans les habitudes anciennes. Amen."};
+M[0]={"n":49,"title":"Le baptême","ref":"Romains 6,1–11","ready":true,"open":"Paul répond à une objection : si la grâce abonde là où le péché abonde, pourquoi ne pas pécher davantage ? Sa réponse tient en une image : un baptême, une mort, une vie nouvelle.","text":[["1","Que dirons-nous donc ? Demeurerions-nous dans le péché, afin que la grâce abonde ?"],["2","Loin de là ! Nous qui sommes morts au péché, comment vivrions-nous encore dans le péché ?"],["3","Ignorez-vous que nous tous qui avons été baptisés en Jésus-Christ, c’est en sa mort que nous avons été baptisés ?"],["4","Nous avons donc été ensevelis avec lui par le baptême en sa mort, afin que, comme Christ est ressuscité des morts par la gloire du Père, de même nous aussi nous marchions en nouveauté de vie."],["8","Or, si nous sommes morts avec Christ, nous croyons que nous vivrons aussi avec lui,"],["11","Ainsi vous-mêmes, regardez-vous comme morts au péché, et comme vivants pour Dieu en Jésus-Christ."]],"explain":{"ess":["« Demeurerions-nous dans le péché ? » : la grâce n'est pas une permission de mal faire, elle arrache à ce qui nous tenait.","« Nous avons été baptisés en sa mort » : le baptême plonge dans la mort du Christ, non dans un simple rituel de purification.","« Comme Christ est ressuscité… nous aussi nous marchions en nouveauté de vie » : la sortie de l'eau est une sortie de tombeau.","« Une fois pour toutes » : le baptême n'est pas répété, parce qu'il est l'entrée dans une vie, non une cérémonie à refaire.","« Vivants pour Dieu en Jésus-Christ » : la vie nouvelle n'est pas un effort moral, c'est une appartenance."],"mots":[["Baptême","Du grec baptizein, plonger : l'immersion dans la mort et la résurrection du Christ."],["Grâce","La faveur gratuite de Dieu, qui ne dispense pas de vivre autrement."],["Nouveauté de vie","Une vie renouvelée, non un simple pardon du passé."],["Vieux homme","L'humanité ancienne, esclave du péché, laissée dans l'eau."],["Une fois pour toutes","Le caractère définitif du don, qui ne se répète pas."]],"ctx":["Romains 6 suit le grand chapitre 5 sur la grâce : Paul anticipe l'objection qu'on lui fera.","Le baptême des adultes était la règle dans les premières communautés ; celui des enfants s'est répandu très tôt.","La nuit de Pâques reste le moment privilégié des baptêmes dans la liturgie ancienne."],"conf":["Toutes les confessions baptisent au nom du Père, du Fils et du Saint-Esprit, et y voient l'entrée dans l'Église.","La forme et l'âge diffèrent : immersion chez les baptistes et les évangéliques, aspersion fréquente ailleurs ; baptême des petits enfants chez les catholiques, les orthodoxes et les luthériens.","Le baptême est reçu comme nécessaire au salut par la plupart ; les quakers et l'Armée du salut le comprennent comme une réalité spirituelle sans rite."]},"exercises":[{"t":"tf","q":"Pour Paul, la grâce permet de pécher sans conséquence.","a":false,"why":"Rm 6,1-2 : « Nous qui sommes morts au péché, comment vivrions-nous encore dans le péché ? »"},{"t":"mcq","q":"Dans quoi le baptême nous plonge-t-il ?","opts":["La mort et la résurrection du Christ","Une purification morale","Une nouvelle naissance naturelle","Une promesse de richesse"],"a":0,"why":"Rm 6,3-4. Le baptême unit au Christ mort et ressuscité."},{"t":"cloze","q":"Complétez : « nous aussi nous marchions en ___ de vie. »","opts":["nouveauté","liberté","pureté","paix"],"a":0,"why":"Rm 6,4. La vie nouvelle est le fruit de la résurrection."},{"t":"match","q":"Associez chaque étape à son sens.","pairs":[["L'immersion","La mort au péché"],["La sortie de l'eau","La résurrection avec le Christ"],["Le nom du Christ","L'appartenance"],["La foi","La réception du don"]],"why":"Quatre aspects du même baptême."},{"t":"order","q":"Remettez l'argumentation de Paul dans l'ordre.","a":["Demeurerions-nous dans le péché ?","Nous sommes morts au péché","Nous avons été baptisés en sa mort","Nous avons été ensevelis avec lui","Nous marchons en nouveauté de vie","Nous vivons pour Dieu en Jésus-Christ"],"why":"Rm 6,1-11 : de l'objection à la vie nouvelle."},{"t":"in","q":"En qui avons-nous été baptisés, selon Paul ?","a":["Jésus-Christ","Jésus","le Christ","Christ"],"hint":"Au verset 3.","why":"Rm 6,3. Le baptême plonge dans la mort du Christ, pour partager sa résurrection."}],"verse":{"text":"Nous avons donc été ensevelis avec lui par le baptême en sa mort, afin que, comme Christ est ressuscité des morts, nous aussi nous marchions en nouveauté de vie.","ref":"Romains 6,4","blank":"Nous avons donc été ensevelis avec lui par le baptême en sa mort, afin que nous marchions en ___ de vie.","answer":"nouveauté"},"question":"Que signifie pour vous d'avoir été plongé dans la mort et la résurrection du Christ ?","prayer":"Seigneur, tu m'as fait passer par l'eau et par la mort avec toi. Fais-moi marcher chaque jour dans la nouveauté de vie, et non dans les habitudes anciennes. Amen."};
 M[1]={"n":50,"title":"La confirmation","ref":"Actes 8,14–17","ready":true,"open":"À Samarie, des gens sont baptisés. Pierre et Jean viennent, prient, imposent les mains : l'Esprit est donné, et quelque chose de nouveau se passe.","text":[["14","Les apôtres, qui étaient à Jérusalem, ayant appris que la Samarie avait reçu la parole de Dieu, y envoyèrent Pierre et Jean."],["15","Ceux-ci, arrivés chez les Samaritains, prièrent pour eux, afin qu’ils reçussent le Saint-Esprit."],["16","Car il n’était encore descendu sur aucun d’eux ; ils avaient seulement été baptisés au nom du Seigneur Jésus."],["17","Alors Pierre et Jean leur imposèrent les mains , et ils reçurent le Saint-Esprit."]],"explain":{"ess":["Les Samaritains ont été baptisés « au nom du Seigneur Jésus », et pourtant les apôtres viennent pour qu'ils reçoivent l'Esprit.","L'imposition des mains n'est pas un supplément décoratif : elle transmet ce que le baptême demandait.","Pierre et Jean prient d'abord : le don est demandé à Dieu, il ne s'administre pas comme un produit.","Ce récit a fondé la distinction entre baptême et confirmation, sans séparer les deux : l'un appelle l'autre.","L'Esprit donné est le même qu'à la Pentecôte : il rend témoins, il affermit."],"mots":[["Confirmation","L'affermissement dans l'Esprit, par l'onction et l'imposition des mains."],["Imposition des mains","Le geste biblique de la transmission et de la bénédiction."],["Chrême","L'huile parfumée consacrée, signe du don de l'Esprit."],["Samarie","La ville où l'Évangile passe des Juifs aux Samaritains."],["Affermir","Rendre solide, donner de la force pour témoigner."]],"ctx":["Actes 8 raconte l'évangélisation de Samarie par Philippe, puis l'arrivée de Pierre et Jean.","L'épisode de Simon le magicien suit immédiatement : on ne peut pas acheter l'Esprit.","La chrismation orthodoxe est donnée juste après le baptême, parfois au même enfant."],"conf":["Catholiques et orthodoxes font de la confirmation ou chrismation un sacrement distinct du baptême.","Les orthodoxes l'administrent immédiatement après le baptême ; les catholiques plus tard, avec une profession de foi personnelle.","Les protestants connaissent souvent une confirmation ou une profession de foi, sans y voir un sacrement ; les Églises baptistes la pratiquent comme engagement personnel."]},"exercises":[{"t":"tf","q":"À Samarie, les baptisés avaient déjà reçu l'Esprit avant l'arrivée des apôtres.","a":false,"why":"Ac 8,16 : « l'Esprit n'était encore tombé sur aucun d'eux »."},{"t":"mcq","q":"Que font Pierre et Jean en arrivant ?","opts":["Ils prient et imposent les mains","Ils rebaptisent tout le monde","Ils nomment des évêques","Ils écrivent une lettre"],"a":0,"why":"Ac 8,15-17. La prière et l'imposition des mains."},{"t":"cloze","q":"Complétez : « Alors Pierre et Jean leur imposèrent les ___. »","opts":["mains","mains sur la tête","paroles","vêtements"],"a":0,"why":"Ac 8,17. Le geste qui accompagne le don de l'Esprit."},{"t":"match","q":"Associez chaque élément à son rôle.","pairs":[["Philippe","Il annonce l'Évangile et baptise"],["Pierre et Jean","Ils viennent prier et imposer les mains"],["Les Samaritains","Ils reçoivent l'Esprit"],["L'Esprit","Il est donné, non acheté"]],"why":"Quatre acteurs du même récit."},{"t":"order","q":"Remettez l'épisode dans l'ordre.","a":["Philippe annonce l'Évangile à Samarie","Les Samaritains croient et sont baptisés","Les apôtres apprennent la nouvelle","Pierre et Jean sont envoyés","Ils prient pour eux","L'Esprit est donné par l'imposition des mains"],"why":"Ac 8,5-17 : de l'annonce au don de l'Esprit."},{"t":"in","q":"Quel homme veut acheter le don de l'Esprit juste après ?","a":["Simon","Simon le magicien"],"hint":"Un magicien de Samarie, qui propose de l'argent.","why":"Ac 8,18-20. Pierre lui répond que le don de Dieu ne s'achète pas."}],"verse":{"text":"Alors Pierre et Jean leur imposèrent les mains, et ils reçurent le Saint-Esprit.","ref":"Actes 8,17","blank":"Alors Pierre et Jean leur imposèrent les mains, et ils reçurent le ___-Esprit.","answer":"Saint"},"question":"Quel soutien avez-vous reçu pour tenir dans la foi après votre engagement ?","prayer":"Esprit Saint, affermis ce que tu as commencé en moi. Donne-moi la force de témoigner, et la fidélité de ceux qui prient pour moi. Amen."};
 M[2]={"n":51,"title":"L'eucharistie","ref":"1 Corinthiens 11,23–29","ready":true,"open":"Paul rappelle ce qu'il a reçu : une nuit, un pain rompu, une coupe, et des mots qui ont traversé vingt siècles.","text":[["23","Car j’ai reçu du Seigneur ce que je vous ai enseigné ; c’est que le Seigneur Jésus, dans la nuit où il fut livré, prit du pain,"],["24","et, après avoir rendu grâces, le rompit, et dit : Ceci est mon corps, qui est rompu pour vous ; faites ceci en mémoire de moi."],["25","De même, après avoir soupé, il prit la coupe, et dit : Cette coupe est la nouvelle alliance en mon sang ; faites ceci en mémoire de moi toutes les fois que vous en boirez."],["26","Car toutes les fois que vous mangez ce pain et que vous buvez cette coupe, vous annoncez la mort du Seigneur, jusqu’à ce qu’il vienne."],["27","C’est pourquoi celui qui mangera le pain ou boira la coupe du Seigneur indignement, sera coupable envers le corps et le sang du Seigneur."],["28","Que chacun donc s’éprouve soi-même, et qu’ainsi il mange du pain et boive de la coupe ;"],["29","car celui qui mange et boit sans discerner le corps du Seigneur, mange et boit un jugement contre lui-même."]],"explain":{"ess":["« La nuit où il fut livré » : l'institution se situe au cœur de la Passion, pas dans un moment paisible.","« Ceci est mon corps » : le pain dit un don total, livré pour nous.","« La nouvelle alliance en mon sang » : la coupe scelle l'alliance annoncée par les prophètes.","« Faites ceci en mémoire de moi » : la Cène n'est pas un souvenir vague, c'est l'actualisation d'un don.","« Qu'il s'éprouve lui-même » : l'assemblée est appelée à la dignité et à l'unité, non à la peur."],"mots":[["Eucharistie","Action de grâce : le nom habituel de la Cène dans l'Église ancienne."],["Alliance","Le lien scellé par le sang, entre Dieu et son peuple."],["Mémoire","Dans la Bible, rendre présent le don, non le rappeler seulement."],["Corps","L'humanité livrée du Christ, offerte pour nous."],["Éprouver","Examiner sa vie, sa foi et son rapport aux autres."]],"ctx":["Paul écrit vers 55 : c'est le plus ancien récit de l'institution de la Cène que nous ayons.","À Corinthe, les repas communautaires étaient devenus des occasions de division entre riches et pauvres.","Le nom grec eucharistia, action de grâce, est employé dès le IIe siècle."],"conf":["Toutes les confessions célèbrent la Cène comme le repas du Seigneur, et y reconnaissent sa présence.","Le mode de présence divise : transsubstantiation chez les catholiques, consubstantiation luthérienne, présence spirituelle et mémorial chez les réformés.","La fréquence et l'accès varient : messe quotidienne chez les catholiques, cène fréquente ou mensuelle chez les protestants, communion des baptisés selon des règles propres à chaque Église."]},"exercises":[{"t":"tf","q":"Paul situe l'institution de la Cène la nuit où Jésus fut livré.","a":true,"why":"1 Co 11,23. Le don se donne au moment de la trahison."},{"t":"mcq","q":"Que dit Jésus sur le pain ?","opts":["Ceci est mon corps","Ceci est ma parole","Ceci est mon alliance","Ceci est ma promesse"],"a":0,"why":"1 Co 11,24. Le don de son humanité."},{"t":"cloze","q":"Complétez : « Faites ceci en ___ de moi. »","opts":["mémoire","souvenir","attente","signe"],"a":0,"why":"1 Co 11,24-25. La mémoire biblique rend présent le don."},{"t":"match","q":"Associez chaque élément à son sens.","pairs":[["Le pain","Le corps livré"],["La coupe","La nouvelle alliance"],["La mémoire","Le don rendu présent"],["L'examen","La dignité de celui qui communie"]],"why":"Quatre mots du récit de Paul."},{"t":"order","q":"Remettez le récit de l'institution dans l'ordre.","a":["La nuit où il fut livré","Jésus prit le pain et rendit grâces","Il le rompit et dit : ceci est mon corps","Il prit la coupe après le repas","Il dit : cette coupe est la nouvelle alliance","Faites ceci en mémoire de moi"],"why":"1 Co 11,23-25. Le récit que Paul a reçu et transmis."},{"t":"in","q":"Quel nom grec signifie « action de grâce » ?","a":["eucharistie"],"hint":"Le nom de la Cène dans l'Église ancienne.","why":"Le mot vient de eucharistia, action de grâce."}],"verse":{"text":"Et il prit du pain, et après avoir rendu grâces, il le rompit, et dit : Ceci est mon corps, qui est rompu pour vous ; faites ceci en mémoire de moi.","ref":"1 Corinthiens 11,24","blank":"Ceci est mon corps, qui est rompu pour vous ; faites ceci en ___ de moi.","answer":"mémoire"},"question":"Que représente pour vous le fait de recevoir le pain et la coupe avec d'autres ?","prayer":"Seigneur Jésus, la nuit où tu fus livré, tu as donné ton corps et ton sang. Fais de nous un seul corps, et de nos repas une action de grâce. Amen."};
 M[3]={"n":52,"title":"La réconciliation","ref":"Jean 20,19–23","ready":true,"open":"Le soir de Pâques, portes verrouillées, peur. Jésus se tient au milieu d'eux, et sa première parole n'est pas un reproche.","text":[["19","Le soir de ce jour, qui était le premier de la semaine, les portes du lieu où se trouvaient les disciples étant fermées, à cause de la crainte qu’ils avaient des Juifs, Jésus vint, se présenta au milieu d’eux, et leur dit : La paix soit avec vous !"],["20","Et quand il eut dit cela, il leur montra ses mains et son côté. Les disciples furent dans la joie en voyant le Seigneur."],["21","Jésus leur dit de nouveau : La paix soit avec vous ! Comme le Père m’a envoyé, moi aussi je vous envoie."],["22","Après ces paroles, il souffla sur eux, et leur dit : Recevez le Saint-Esprit."],["23","Ceux à qui vous pardonnerez les péchés, ils leur seront pardonnés ; et ceux à qui vous les retiendrez, ils leur seront retenus."]],"explain":{"ess":["« La paix soit avec vous » : la première parole du Ressuscité à des traîtres est une paix, non une leçon.","Il montre ses mains et son côté : ce n'est pas un fantôme, c'est celui qui a souffert.","« Comme le Père m'a envoyé, moi aussi je vous envoie » : le pardon est confié à une mission.","« Recevez le Saint-Esprit » : le souffle de la création est redonné, l'humanité est reprise.","« Ceux à qui vous remettrez les péchés… » : l'Église reçoit le pouvoir de dire le pardon, non de le garder."],"mots":[["Réconciliation","Le rétablissement de la relation rompue, avec Dieu et entre nous."],["Pardon","La remise de la dette, annoncée au nom du Christ."],["Absolution","La parole qui déclare le péché remis."],["Mission","L'envoi, qui donne au pardon sa direction : aller vers les autres."],["Souffle","Le même mot que l'Esprit : la vie rendue."]],"ctx":["Ce récit se passe le soir de Pâques, dans le même chapitre que l'incrédulité de Thomas.","La pratique de la confession remonte aux premiers siècles, avec des formes très différentes selon les époques.","Le Concile de Trente a fixé la forme catholique du sacrement ; la Réforme a contesté son caractère obligatoire."],"conf":["Catholiques et orthodoxes font de la réconciliation un sacrement, avec confession au prêtre et absolution.","Les protestants pratiquent la confession à Dieu, souvent dans la prière commune, et l'annonce du pardon ; l'aveu détaillé à un pasteur reste possible.","La confession fréquente, les indulgences et le jeûne pénitentiel sont propres à certaines traditions et inconnus dans d'autres."]},"exercises":[{"t":"tf","q":"La première parole de Jésus ressuscité aux disciples est un reproche.","a":false,"why":"Jn 20,19 : « La paix soit avec vous ! »"},{"t":"mcq","q":"Que montre Jésus à ses disciples ?","opts":["Ses mains et son côté","Son visage transfiguré","Le tombeau vide","Les Écritures"],"a":0,"why":"Jn 20,20. Les marques de la Passion, dans un corps vivant."},{"t":"cloze","q":"Complétez : « Recevez le ___-Esprit. »","opts":["Saint","doux","nouveau","vrai"],"a":0,"why":"Jn 20,22. Le souffle donné, comme à la création."},{"t":"match","q":"Associez chaque parole du Christ à son effet.","pairs":[["La paix","La peur apaisée"],["Les mains et le côté","La reconnaissance du Crucifié"],["L'envoi","La mission"],["Le souffle","Le don de l'Esprit"]],"why":"Quatre gestes du soir de Pâques."},{"t":"order","q":"Remettez la scène dans l'ordre.","a":["Les disciples sont enfermés par peur","Jésus se tient au milieu d'eux","Il dit : la paix soit avec vous","Il montre ses mains et son côté","Il souffle et donne l'Esprit","Il confie le pardon des péchés"],"why":"Jn 20,19-23 : de la peur à la mission."},{"t":"in","q":"Quel disciple n'est pas là ce soir-là ?","a":["Thomas"],"hint":"Celui qui doutera huit jours plus tard.","why":"Jn 20,24. Son absence prépare la scène suivante."}],"verse":{"text":"Jésus leur dit de nouveau : La paix soit avec vous ! Comme le Père m'a envoyé, moi aussi je vous envoie.","ref":"Jean 20,21","blank":"Comme le Père m'a envoyé, moi aussi je vous ___.","answer":"envoie"},"question":"Quelle paix attendez-vous, et à qui devez-vous annoncer le pardon ?","prayer":"Seigneur ressuscité, tu entres malgré les portes fermées et tu dis la paix. Souffle sur moi ton Esprit, et fais-moi instrument de réconciliation. Amen."};
@@ -2591,7 +2600,7 @@ M[5]={"n":54,"title":"Pâques et Pentecôte","ref":"Jean 20,1–9","ready":true,
 var M=window.CHAPTERS.levels[2].modules[2].chapters;
 M[0]={"n":55,"title":"Les Béatitudes","ref":"Matthieu 5,1–12","ready":true,"open":"Jésus monte sur la montagne, s'assied, et commence non par des ordres mais par des félicitations : heureux.","text":[["1","Voyant la foule, Jésus monta sur la montagne ; et, après qu’il se fut assis, ses disciples s’approchèrent de lui."],["2","Puis, ayant ouvert la bouche , il les enseigna, et dit :"],["3","Heureux les pauvres en esprit, car le royaume des cieux est à eux !"],["4","Heureux les affligés, car ils seront consolés !"],["5","Heureux les débonnaires, car ils hériteront la terre !"],["6","Heureux ceux qui ont faim et soif de la justice, car ils seront rassasiés !"],["7","Heureux les miséricordieux, car ils obtiendront miséricorde !"],["8","Heureux ceux qui ont le cœur pur, car ils verront Dieu !"],["9","Heureux ceux qui procurent la paix, car ils seront appelés fils de Dieu !"],["10","Heureux ceux qui sont persécutés pour la justice, car le royaume des cieux est à eux !"],["11","Heureux serez-vous, lorsqu’on vous outragera, qu’on vous persécutera et qu’on dira faussement de vous toute sorte de mal, à cause de moi."],["12","Réjouissez-vous et soyez dans l’allégresse, parce que votre récompense sera grande dans les cieux ; car c’est ainsi qu’on a persécuté les prophètes qui ont été avant vous."]],"explain":{"ess":["« Heureux » traduit un mot grec qui dit plus que le bonheur : une joie donnée, qui vient de Dieu.","Les béatitudes ne décrivent pas des personnes parfaites, mais des situations où le Royaume est proche.","« Pauvres en esprit » : ceux qui n'ont rien à faire valoir, et qui attendent tout de Dieu.","La deuxième partie de chaque béatitude donne la raison : le Royaume, la consolation, la terre, la vision de Dieu.","La dernière béatitude est au présent : « réjouissez-vous », même dans la persécution."],"mots":[["Béatitude","Une parole qui déclare heureux, non une loi à accomplir."],["Pauvres en esprit","Ceux qui reconnaissent leur dénuement devant Dieu."],["Doux","Ceux qui renoncent à la violence pour obtenir ce qu'ils veulent."],["Miséricordieux","Ceux qui donnent ce qu'ils n'ont pas reçu en mérite."],["Cœur pur","Un cœur sans partage, tourné vers un seul."]],"ctx":["Le sermon sur la montagne occupe les chapitres 5 à 7 de Matthieu : c'est le grand discours du Royaume.","Jésus s'assied : dans la tradition juive, la position du maître qui enseigne.","Les béatitudes reprennent des promesses d'Isaïe, appliquées aux petits et aux humiliés."],"conf":["Toutes les confessions lisent les béatitudes comme le cœur de la vie chrétienne.","Leur interprétation varie : exigence radicale réservée aux religieux chez certains catholiques, appel pour tous chez les protestants, programme social chez d'autres.","La sainteté et la pauvreté évangélique prennent des formes différentes : vœux religieux, engagement diaconal, simplicité de vie."]},"exercises":[{"t":"tf","q":"Jésus commence le sermon par une liste d'interdits.","a":false,"why":"Mt 5,3-12 : il commence par des béatitudes, des paroles de joie."},{"t":"mcq","q":"À qui appartient le royaume des cieux selon la première béatitude ?","opts":["Aux pauvres en esprit","Aux riches","Aux savants","Aux puissants"],"a":0,"why":"Mt 5,3. Le Royaume est donné à ceux qui n'ont rien à revendiquer."},{"t":"cloze","q":"Complétez : « Heureux ceux qui ont le cœur ___, car ils verront Dieu. »","opts":["pur","bon","grand","simple"],"a":0,"why":"Mt 5,8. La vision de Dieu est promise aux cœurs sans partage."},{"t":"match","q":"Associez chaque béatitude à sa promesse.","pairs":[["Les pauvres en esprit","Le royaume des cieux"],["Les affligés","La consolation"],["Les miséricordieux","La miséricorde"],["Les artisans de paix","Le nom de fils de Dieu"]],"why":"Quatre béatitudes et leur promesse."},{"t":"order","q":"Remettez le début du sermon dans l'ordre.","a":["Jésus monte sur la montagne","Il s'assied et ouvre la bouche","Il prononce les béatitudes","Il annonce la persécution","Il appelle ses disciples sel de la terre","Il les appelle lumière du monde"],"why":"Mt 5,1-14 : de la montagne au témoignage."},{"t":"in","q":"Sur quoi Jésus monte-t-il pour enseigner ?","a":["la montagne","montagne"],"hint":"Le lieu du sermon, dans le titre du passage.","why":"Mt 5,1. La montagne rappelle le Sinaï, mais la loi y est différente."}],"verse":{"text":"Heureux ceux qui ont le cœur pur, car ils verront Dieu !","ref":"Matthieu 5,8","blank":"Heureux ceux qui ont le cœur ___, car ils verront Dieu !","answer":"pur"},"question":"Laquelle des béatitudes vous rejoint le plus aujourd'hui, et pourquoi ?","prayer":"Seigneur, tu appelles heureux ceux que le monde oublie. Purifie mon cœur, et apprends-moi à chercher ton Royaume avant le reste. Amen."};
 M[1]={"n":56,"title":"Les œuvres de miséricorde","ref":"Matthieu 25,31–46","ready":true,"open":"À la fin, un roi sépare les nations, et le critère surprend tout le monde : six gestes très ordinaires.","text":[["31","Lorsque le Fils de l’homme viendra dans sa gloire, avec tous les anges , il s’assiéra sur le trône de sa gloire."],["34","Alors le roi dira à ceux qui seront à sa droite : Venez, vous qui êtes bénis de mon Père ; prenez possession du royaume qui vous a été préparé dès la fondation du monde."],["35","Car j’ai eu faim, et vous m’avez donné à manger ; j’ai eu soif, et vous m’avez donné à boire ; j’étais étranger, et vous m’avez recueilli ;"],["36","j’étais nu, et vous m’avez vêtu ; j’étais malade, et vous m’avez visité ; j’étais en prison, et vous êtes venus vers moi."],["40","Et le roi leur répondra : Je vous le dis en vérité, toutes les fois que vous avez fait ces choses à l’un de ces plus petits de mes frères, c’est à moi que vous les avez faites."],["45","Et il leur répondra : Je vous le dis en vérité, toutes les fois que vous n’avez pas fait ces choses à l’un de ces plus petits, c’est à moi que vous ne les avez pas faites."],["46","Et ceux-ci iront au châtiment éternel, mais les justes à la vie éternelle."]],"explain":{"ess":["Le Fils de l'homme vient juger, mais le jugement porte sur des gestes concrets, non sur des intentions.","« J'ai eu faim, et vous m'avez donné à manger » : la charité est matérielle avant d'être sentimentale.","« L'un de ces plus petits » : le Christ se rend présent dans celui qui n'a rien à offrir en retour.","Les justes sont surpris : ils n'ont pas vu le Christ, ils ont simplement vu un pauvre.","La tradition a retenu sept œuvres corporelles et sept spirituelles, du vêtement à l'ensevelissement."],"mots":[["Miséricorde","La pitié qui se traduit en actes, envers celui qui souffre."],["Plus petits","Les sans-pouvoir, ceux dont personne ne s'occupe."],["Jugement","Le moment où la vérité des vies apparaît."],["Œuvres corporelles","Nourrir, vêtir, abreuver, loger, visiter, soigner, ensevelir."],["Œuvres spirituelles","Conseiller, enseigner, consoler, corriger, pardonner, supporter, prier."]],"ctx":["Ce passage clôt le dernier grand discours de Jésus en Matthieu.","Il fait écho au jeûne d'Isaïe 58 : le jeûne qui plaît à Dieu est de partager son pain.","Les Pères de l'Église ont très tôt organisé ces gestes en listes, pour la catéchèse."],"conf":["Toutes les confessions voient dans la charité concrète une exigence évangélique.","Le lien entre foi et œuvres divise depuis la Réforme : les protestants insistent sur le salut par grâce seule, les œuvres comme fruits ; catholiques et orthodoxes les tiennent comme inséparables de la foi.","La diaconie s'organise différemment : Caritas, Secours catholique, diaconie orthodoxe, associations évangéliques."]},"exercises":[{"t":"tf","q":"Dans ce passage, le critère du jugement est la fidélité aux rites.","a":false,"why":"Mt 25,35-36 : le critère est la charité envers les plus petits."},{"t":"mcq","q":"Que dit le roi aux justes ?","opts":["Ce que vous avez fait à l'un de ces plus petits, vous me l'avez fait","Vous avez bien observé la loi","Vous avez cru sans voir","Vous avez prié chaque jour"],"a":0,"why":"Mt 25,40. Le Christ s'identifie aux plus petits."},{"t":"cloze","q":"Complétez : « J'ai eu ___, et vous m'avez donné à manger. »","opts":["faim","soif","peur","froid"],"a":0,"why":"Mt 25,35. Le premier des gestes énumérés."},{"t":"match","q":"Associez chaque besoin à l'œuvre correspondante.","pairs":[["Avoir faim","Nourrir"],["Être nu","Vêtir"],["Être malade","Visiter et soigner"],["Être étranger","Accueillir"]],"why":"Quatre œuvres corporelles du passage."},{"t":"order","q":"Remettez la scène du jugement dans l'ordre.","a":["Le Fils de l'homme vient dans sa gloire","Il sépare les nations","Il bénit ceux qui ont nourri, vêtu, visité","Les justes demandent quand ils l'ont fait","Il répond : à l'un de ces plus petits","Les autres vont au châtiment éternel"],"why":"Mt 25,31-46 : de la gloire au verdict."},{"t":"in","q":"À qui le roi s'identifie-t-il ?","a":["aux plus petits","plus petits"],"hint":"Ceux qui n'ont rien à rendre.","why":"Mt 25,40.45. Le critère n'est pas la dévotion, mais la charité."}],"verse":{"text":"Et le roi leur répondra : Je vous le dis en vérité, toutes les fois que vous avez fait ces choses à l'un de ces plus petits de mes frères, c'est à moi que vous les avez faites.","ref":"Matthieu 25,40","blank":"Toutes les fois que vous avez fait ces choses à l'un de ces plus ___, c'est à moi que vous les avez faites.","answer":"petits"},"question":"Quelle œuvre de miséricorde pourriez-vous commencer cette semaine ?","prayer":"Seigneur, tu te caches dans ceux qui n'ont rien. Ouvre mes yeux sur le plus petit que je croise, et fais de mes mains les tiennes. Amen."};
-M[2]={"n":57,"title":"Le pardon","ref":"Matthieu 18,15–22","ready":true,"open":"Que faire quand un frère a fauté ? Jésus donne une méthode en trois étapes, puis il enlève toute limite au pardon.","text":[["15","Si ton frère a péché , va et reprends-le entre toi et lui seul. S’il t’écoute, tu as gagné ton frère."],["16","Mais, s’il ne t’écoute pas, prends avec toi une ou deux personnes, afin que toute l’affaire se règle sur la déclaration de deux ou de trois témoins."],["17","S’il refuse de les écouter, dis-le à l’Église ; et s’il refuse aussi d’écouter l’Église, qu’il soit pour toi comme un païen et un publicain."],["21","Alors Pierre s’approcha de lui, et dit : Seigneur, combien de fois pardonnerai-je à mon frère, lorsqu’il péchera contre moi ? Sera-ce jusqu’à sept fois ?"],["22","Jésus lui dit : Je ne te dis pas jusqu’à sept fois, mais jusqu’à septante fois sept fois."]],"explain":{"ess":["« Va et reprends-le seul à seul » : la première démarche protège la réputation de l'autre.","« Si ton frère t'écoute, tu as gagné ton frère » : le but n'est pas d'avoir raison, mais de retrouver la relation.","Les témoins, puis l'assemblée : la communauté est le dernier recours, non le premier tribunal.","« Septante fois sept fois » : Jésus ne fixe pas un nouveau plafond, il supprime le comptage.","Le pardon n'est pas l'oubli : c'est renoncer à se faire justice soi-même."],"mots":[["Reprendre","Dire la faute à celui qui l'a commise, sans la publier."],["Témoins","Ceux qui garantissent la parole, selon la loi ancienne."],["Assemblée","L'Église rassemblée, dernier recours de la correction."],["Pardon","La remise de la dette, qui libère les deux."],["Septante fois sept","Une manière de dire : sans compter."]],"ctx":["Matthieu 18 réunit des paroles sur la vie fraternelle : brebis perdue, correction, pardon.","Le v. 18 reprend le pouvoir de lier et de délier, donné à Pierre au chapitre 16.","La parabole des deux débiteurs suit immédiatement, pour illustrer l'exigence."],"conf":["Toutes les confessions pratiquent la correction fraternelle et le pardon sans limite.","La discipline ecclésiale varie : excommunication rare chez les catholiques et les orthodoxes, discipline d'assemblée chez les protestants évangéliques.","Le lien entre pardon et sacrement de réconciliation est propre aux catholiques et aux orthodoxes."]},"exercises":[{"t":"tf","q":"Jésus conseille de porter d'abord la faute devant toute l'assemblée.","a":false,"why":"Mt 18,15 : d'abord seul à seul, puis avec un ou deux témoins."},{"t":"mcq","q":"Quel est le but de la démarche ?","opts":["Gagner son frère","Avoir raison","Punir la faute","Se protéger"],"a":0,"why":"Mt 18,15. La relation retrouvée, non la victoire."},{"t":"cloze","q":"Complétez : « jusqu'à septante fois ___ fois. »","opts":["sept","cent","mille","dix"],"a":0,"why":"Mt 18,22. La formule supprime toute limite."},{"t":"match","q":"Associez chaque étape au nombre de personnes.","pairs":[["Seul à seul","Deux"],["Avec des témoins","Trois ou plus"],["Devant l'assemblée","Toute la communauté"],["Le pardon","Sans compter"]],"why":"Une progression, du plus discret au plus large."},{"t":"order","q":"Remettez la démarche dans l'ordre.","a":["Va et reprends-le seul à seul","S'il ne t'écoute pas, prends des témoins","S'il refuse, dis-le à l'assemblée","Pierre demande combien de fois pardonner","Jésus répond : septante fois sept fois"],"why":"Mt 18,15-22 : de la correction au pardon illimité."},{"t":"in","q":"Quel disciple pose la question du nombre de pardons ?","a":["Pierre"],"hint":"Celui qui parle souvent le premier.","why":"Mt 18,21. Sa question sincère reçoit une réponse démesurée."}],"verse":{"text":"Jésus lui dit : Je ne te dis pas jusqu'à sept fois, mais jusqu'à septante fois sept fois.","ref":"Matthieu 18,22","blank":"Je ne te dis pas jusqu'à sept fois, mais jusqu'à septante fois ___ fois.","answer":"sept"},"question":"Vers qui devez-vous faire le premier pas, seul à seul ?","prayer":"Seigneur, tu m'as cherché quand je m'étais éloigné. Donne-moi d'aller vers mon frère sans le juger, et de pardonner sans tenir de comptes. Amen."};
+M[2]={"n":57,"title":"Le pardon","ref":"Matthieu 18,15–22","ready":true,"open":"Que faire quand un frère a fauté ? Jésus donne une méthode en trois étapes, puis il enlève toute limite au pardon.","text":[["15","Si ton frère a péché , va et reprends-le entre toi et lui seul. S’il t’écoute, tu as gagné ton frère."],["16","Mais, s’il ne t’écoute pas, prends avec toi une ou deux personnes, afin que toute l’affaire se règle sur la déclaration de deux ou de trois témoins."],["17","S’il refuse de les écouter, dis-le à l’Église ; et s’il refuse aussi d’écouter l’Église, qu’il soit pour toi comme un païen et un publicain."],["21","Alors Pierre s’approcha de lui, et dit : Seigneur, combien de fois pardonnerai-je à mon frère, lorsqu’il péchera contre moi ? Sera-ce jusqu’à sept fois ?"],["22","Jésus lui dit : Je ne te dis pas jusqu’à sept fois, mais jusqu’à septante fois sept fois."]],"explain":{"ess":["« Va et reprends-le seul à seul » : la première démarche protège la réputation de l'autre.","« Si ton frère t'écoute, tu as gagné ton frère » : le but n'est pas d'avoir raison, mais de retrouver la relation.","Les témoins, puis l'assemblée : la communauté est le dernier recours, non le premier tribunal.","« Septante fois sept fois » : Jésus ne fixe pas un nouveau plafond, il supprime le comptage.","Le pardon n'est pas l'oubli : c'est renoncer à se faire justice soi-même."],"mots":[["Reprendre","Dire la faute à celui qui l'a commise, sans la publier."],["Témoins","Ceux qui garantissent la parole, selon la loi ancienne."],["Assemblée","L'Église rassemblée, dernier recours de la correction."],["Pardon","La remise de la dette, qui libère les deux."],["Septante fois sept","Une manière de dire : sans compter."]],"ctx":["Matthieu 18 réunit des paroles sur la vie fraternelle : brebis perdue, correction, pardon.","Le v. 18 reprend le pouvoir de lier et de délier, donné à Pierre au chapitre 16.","La parabole des deux débiteurs suit immédiatement, pour illustrer l'exigence."],"conf":["Toutes les confessions pratiquent la correction fraternelle et le pardon sans limite.","La discipline ecclésiale varie : excommunication rare chez les catholiques et les orthodoxes, discipline d'assemblée chez les protestants évangéliques.","Le lien entre pardon et sacrement de réconciliation est propre aux catholiques et aux orthodoxes."]},"exercises":[{"t":"tf","q":"Jésus conseille de porter d'abord la faute devant toute l'assemblée.","a":false,"why":"Mt 18,15 : d'abord seul à seul, puis avec un ou deux témoins."},{"t":"mcq","q":"Quel est le but de la démarche ?","opts":["Gagner son frère","Avoir raison","Punir la faute","Se protéger"],"a":0,"why":"Mt 18,15. La relation retrouvée, non la victoire."},{"t":"cloze","q":"Complétez : « Va et reprends-le entre toi et lui ___. »","opts":["seul","deux","tous","trois"],"a":0,"why":"Mt 18,15. La première démarche se fait sans témoin, pour protéger la réputation de l'autre."},{"t":"match","q":"Associez chaque étape au nombre de personnes.","pairs":[["Seul à seul","Deux"],["Avec des témoins","Trois ou plus"],["Devant l'assemblée","Toute la communauté"],["Le pardon","Sans compter"]],"why":"Une progression, du plus discret au plus large."},{"t":"order","q":"Remettez la démarche dans l'ordre.","a":["Va et reprends-le seul à seul","S'il ne t'écoute pas, prends des témoins","S'il refuse, dis-le à l'assemblée","Pierre demande combien de fois pardonner","Jésus répond : septante fois sept fois"],"why":"Mt 18,15-22 : de la correction au pardon illimité."},{"t":"in","q":"Quel disciple pose la question du nombre de pardons ?","a":["Pierre"],"hint":"Celui qui parle souvent le premier.","why":"Mt 18,21. Sa question sincère reçoit une réponse démesurée."}],"verse":{"text":"Jésus lui dit : Je ne te dis pas jusqu'à sept fois, mais jusqu'à septante fois sept fois.","ref":"Matthieu 18,22","blank":"Je ne te dis pas jusqu'à sept fois, mais jusqu'à septante fois ___ fois.","answer":"sept"},"question":"Vers qui devez-vous faire le premier pas, seul à seul ?","prayer":"Seigneur, tu m'as cherché quand je m'étais éloigné. Donne-moi d'aller vers mon frère sans le juger, et de pardonner sans tenir de comptes. Amen."};
 })();
 /* Chapitres 58 à 60 — module Vivre en chrétien */
 (function(){
@@ -2844,7 +2853,7 @@ function viewCourse(cid){
   const ls=courseLessons(c); const done=doneCount(c);
   let idx=0;
   return `<div class="screen">
-    <div class="top"><button class="back" onclick="go('home')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="top"><button class="back" aria-label="Retour" onclick="go('home')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="pill">${done}/${ls.length} · ${Math.round(coursePct(c)*100)}%</div></div>
     <div class="path-head">
       <div class="eyebrow">Parcours</div>
@@ -2900,10 +2909,10 @@ function viewLesson(){
   if(!L) return viewHome();
   return `<div class="screen lesson">
     <div class="lhead">
-      <button onclick="quitLesson()" style="color:var(--ink-3);padding:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="seg" id="seg"></div>
+      <button aria-label="Quitter la leçon" onclick="quitLesson()" style="color:var(--ink-3);padding:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="seg" id="seg" role="progressbar" aria-label="Progression de la leçon"></div>
       <div class="dim" id="chline" style="font-size:11px;letter-spacing:.04em;white-space:nowrap"></div>
-      <div class="hearts">❤ ${S.hearts}</div>
+      <div class="hearts" aria-label="Cœurs restants : ${S.hearts}"><span aria-hidden="true">❤</span> ${S.hearts}</div>
     </div>
     <div class="qwrap" id="qwrap"></div>
   </div>`;
@@ -2912,10 +2921,11 @@ function mountLesson(){ renderExercise(); paintSeg(); }
 function paintSeg(){
   const seg=$('#seg'); if(!seg)return;
   seg.innerHTML=L.queue.map((_,i)=>`<i class="${i<L.i?'full':i===L.i?'cur':''}"><b></b></i>`).join('');
+  seg.setAttribute('aria-valuemin',1); seg.setAttribute('aria-valuemax',L.total); seg.setAttribute('aria-valuenow',Math.min(L.i+1,L.total));
   const cl=$('#chline'); if(cl){ cl.textContent = (L.mode==='chapter') ? ('Chapitre '+String(L.lesson.id||'').replace(/^ch/,'')+' · '+(Math.min(L.i+1,L.total))+' / '+L.total) : ''; }
 }
 function renderExercise(){
-  const it=L.queue[L.i]; const wrap=$('#qwrap');
+  const it=L.queue[L.i]; const wrap=$('#qwrap'); persistLesson();
   if(!it){ finish(); return; }
   L.st={sel:null,multi:new Set(),order:[],bank:null,matched:new Set(),left:null,checked:false};
   const e=it.ex;
@@ -3012,10 +3022,10 @@ function check(){
     ok=true; good=e.pairs.map(p=>p[0]+' → '+p[1]).join(' · ');
     if(document.getElementById('vbtn'))document.getElementById('vbtn').disabled=true;
   }
-  if(!ok){ L.nok++; L.lost++; S.hearts=Math.max(0,S.hearts-1); if(S.hearts<5&&!S.heartsAt)S.heartsAt=now(); }
+  if(!ok){ L.nok++; if(L.mode!=='review'){ L.lost++; S.hearts=Math.max(0,S.hearts-1); if(S.hearts<5&&!S.heartsAt)S.heartsAt=now(); } }
   else { L.ok++; L.answered++; L.xp+=Math.max(1,3-it.retry); }
   save(); if(L.lesson) {/* noop */}
-  const hearts=$('.hearts'); if(hearts)hearts.textContent='❤ '+S.hearts;
+  const hearts=$('.hearts'); if(hearts){hearts.textContent='❤ '+S.hearts; hearts.setAttribute('aria-label','Cœurs restants : '+S.hearts);}
   ok?sGood():sBad();
   showFb(ok,e,good,it);
 }
@@ -3029,16 +3039,16 @@ function showFb(ok,e,good,it){
 function nextQ(ok){
   const it=L.queue[L.i];
   document.getElementById('fb').className='fb';
-  if(!ok){ it.retry++; if(it.retry<=2 && S.hearts>0){ L.queue.push({ex:it.ex,retry:it.retry}); } }
+  if(!ok){ it.retry++; if(it.retry<=2 && (S.hearts>0||L.mode==='review')){ L.queue.push({ex:it.ex,retry:it.retry}); } }
   L.i++;
-  if(S.hearts<=0){ noHearts(); return; }
+  if(S.hearts<=0 && L.mode!=='review'){ noHearts(); return; }
   renderExercise();
 }
 function noHearts(){
   openSheet(`<div class="center" style="padding:6px 4px">
     <div style="font-size:34px;margin-bottom:8px">🤍</div>
     <h2 style="font-size:24px;margin-bottom:8px">Plus de cœurs</h2>
-    <p class="muted" style="font-size:14px;margin:0 0 18px">Un cœur revient toutes les 18 minutes. Une révision en rend un immédiatement.</p>
+    <p class="muted" style="font-size:14px;margin:0 0 18px">Un cœur revient toutes les 18 minutes. Les révisions ne consomment pas de cœurs, et une révision terminée en rend un.</p>
     <button class="btn gold" onclick="closeSheet();go('review')">Réviser pour un cœur</button>
     <div style="height:9px"></div>
     <button class="btn ghost" onclick="buyHeart()">Échanger 30 gemmes · ${S.gems} 💎</button>
@@ -3052,7 +3062,7 @@ function buyHeart(){
 }
 function quitLesson(){
   openSheet(`<div class="center" style="padding:6px 4px"><h2 style="font-size:23px;margin-bottom:8px">Quitter la leçon ?</h2><p class="muted" style="font-size:14px;margin:0 0 18px">Votre progression sur cette leçon ne sera pas enregistrée.</p>
-  <button class="btn" onclick="closeSheet();go('home')">Oui, quitter</button><div style="height:9px"></div><button class="btn ghost" onclick="closeSheet()">Continuer la leçon</button></div>`);
+  <button class="btn" onclick="clearLesson();closeSheet();go('home')">Oui, quitter</button><div style="height:9px"></div><button class="btn ghost" onclick="closeSheet()">Continuer la leçon</button></div>`);
 }
 function finish(){
   if(L.mode==='review'){ S.reviews=(S.reviews||0)+1; save(); route={name:'result'}; render(); return; }
@@ -3182,7 +3192,7 @@ let catQ='';
 function viewCatechism(){
   const list=CATECHISM.filter(c=>!catQ||norm(c.q+' '+c.a).includes(norm(catQ)));
   return `<div class="screen wrap">
-    <button class="back" onclick="go('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="back" aria-label="Retour" onclick="go('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="eyebrow">Bibliothèque</div>
     <h1 style="font-size:33px;margin:8px 0 6px">Catéchisme</h1>
     <p class="muted" style="font-size:14px;margin:0 0 16px">Les grandes questions de la foi, en réponses courtes.</p>
@@ -3198,7 +3208,7 @@ function viewCatechism(){
 function viewPlan(){
   const done=Object.keys(S.planDone).length;
   return `<div class="screen wrap">
-    <button class="back" onclick="go('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="back" aria-label="Retour" onclick="go('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="eyebrow">Bibliothèque</div>
     <h1 style="font-size:33px;margin:8px 0 6px">Lecture</h1>
     <p class="muted" style="font-size:14px;margin:0 0 14px">Trente jours pour traverser la Bible, un passage à la fois.</p>
@@ -3347,7 +3357,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 const AKEY='credo.accounts.v1';
 const getAccounts=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'{}')}catch(e){return{}}};
 const setAccounts=a=>{try{localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}};
-const acctHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'h'+(h>>>0)};
+const acctLegacyHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'h'+(h>>>0)};
+const acctSalt=()=>{let s=null;try{s=localStorage.getItem('credo_acct_salt')}catch(e){}if(!s){s='';try{const b=new Uint8Array(16);(self.crypto||window.crypto).getRandomValues(b);for(const x of b)s+=x.toString(16).padStart(2,'0');localStorage.setItem('credo_acct_salt',s)}catch(e){s='credo-local-salt'}}return s};
+const acctHash=async s=>{const salted=acctSalt()+'|'+s;try{if(self.crypto&&crypto.subtle&&crypto.subtle.digest){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salted));return 's'+Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join('')}}catch(e){}let h=acctLegacyHash(salted);for(let i=0;i<20000;i++)h=acctLegacyHash(h+salted);return 'i'+h};
 const acctMail=s=>String(s||'').trim().toLowerCase();
 
 function accountCard(){
@@ -3369,7 +3381,7 @@ function viewCompte(){
   const mode=(route.param==='login')?'login':'signup';
   const a=S.account;
   const head=`<div class="screen wrap">
-    <button class="back" onclick="go('me')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="back" aria-label="Retour" onclick="go('me')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="eyebrow">Compte</div>
     <h1 style="font-size:31px;margin:8px 0 6px">${a?'Mon compte':'Votre compte'}</h1>`;
   if(a){
@@ -3429,7 +3441,7 @@ function viewCompte(){
 
 function acctMsg(t,ok){const el=document.getElementById('amsg');if(el){el.style.color=ok?'var(--ok)':'var(--no)';el.textContent=t;}}
 
-function signupAccount(){
+async function signupAccount(){
   const name=(document.getElementById('aname')||{}).value||'';
   const mail=acctMail((document.getElementById('amail')||{}).value);
   const pass=(document.getElementById('apass')||{}).value||'';
@@ -3438,7 +3450,7 @@ function signupAccount(){
   if(pass.length<4) return acctMsg('Mot de passe trop court, 4 caractères minimum.');
   const acc=getAccounts();
   if(acc[mail]) return acctMsg('Un compte existe déjà avec cette adresse.');
-  acc[mail]={name:name.trim(),email:mail,pass:acctHash(pass),since:Date.now(),state:JSON.stringify(S)};
+  acc[mail]={name:name.trim(),email:mail,pass:await acctHash(pass),since:Date.now(),state:JSON.stringify(S)};
   setAccounts(acc);
   S.account={name:name.trim(),email:mail,since:acc[mail].since};
   save();
@@ -3446,13 +3458,14 @@ function signupAccount(){
   go('compte');
 }
 
-function loginAccount(){
+async function loginAccount(){
   const mail=acctMail((document.getElementById('lmail')||{}).value);
   const pass=(document.getElementById('lpass')||{}).value||'';
   const acc=getAccounts();
   const a=acc[mail];
   if(!a) return acctMsg('Aucun compte avec cette adresse sur cet appareil.');
-  if(a.pass!==acctHash(pass)) return acctMsg('Mot de passe incorrect.');
+  const h=await acctHash(pass);
+  if(a.pass!==h){ if(a.pass!==acctLegacyHash(pass)) return acctMsg('Mot de passe incorrect.'); a.pass=h; setAccounts(acc); }
   let st={};try{st=JSON.parse(a.state||'{}')}catch(e){}
   S=Object.assign({},DEF,st);
   S.account={name:a.name,email:mail,since:a.since};
@@ -3527,7 +3540,14 @@ function viewMeSafe(){
             <div class="seg-ctrl" style="width:150px">${[20,30,60].map(g=>`<button class="${S.goal===g?'on':''}" onclick="S.goal=${g};save();render()">${g}</button>`).join('')}</div></div>
         </div>
       </div>
-      <p class="dim center" style="font-size:11px;margin-top:22px;line-height:1.6">Credo · v3<br>Vos données restent sur cet appareil.</p>
+      <div class="sec"><div class="sec-h"><h2>Application</h2></div>
+        <div class="card" style="padding:6px 16px">
+          <div class="between" style="padding:13px 0;border-bottom:1px solid var(--line-2)"><span style="font-size:14.5px;font-weight:600">Confidentialité</span><button class="pill" onclick="legalSheet('priv')">Lire</button></div>
+          <div class="between" style="padding:13px 0;border-bottom:1px solid var(--line-2)"><span style="font-size:14.5px;font-weight:600">Mentions légales</span><button class="pill" onclick="legalSheet('legal')">Lire</button></div>
+          <div class="between" style="padding:13px 0"><span style="font-size:14.5px;font-weight:600">À propos</span><button class="pill" onclick="legalSheet('about')">Lire</button></div>
+        </div>
+      </div>
+      <p class="dim center" style="font-size:11px;margin-top:22px;line-height:1.6">Credo · v4 · fonctionne hors connexion<br>Vos données restent sur cet appareil.</p>
       <div style="height:14px"></div></div>`;
   }catch(e){
     return `<div class="screen wrap"><div class="eyebrow">Compte</div><h1 style="font-size:31px">Moi</h1>
@@ -3535,13 +3555,37 @@ function viewMeSafe(){
       <p class="dim" style="font-size:12px">${esc(e.message)}</p></div>`;
   }
 }
-function dot(n){return '<i class="lvd" style="background:'+(LV[n]||'#B8901F')+'"></i>';}
 var LV={1:"#6C63FF",2:"#8B7BFF",3:"#B49BFF"};
 /* ================= Credo — parcours par chapitres ================= */
 const CHAPTERS=window.CHAPTERS;
 const CH=[];
 CHAPTERS.levels.forEach(lv=>lv.modules.forEach(m=>m.chapters.forEach(c=>{c.level=lv;c.module=m;CH.push(c)})));
 const byN=n=>CH.find(c=>c.n===n);
+function allVerses(c){return [...(c.text||[]),...(c.text2||[])];}
+function hasGaps(c){const v=allVerses(c).map(x=>parseInt(x[0],10)).filter(n=>!isNaN(n));for(let i=1;i<v.length;i++){if(v[i]-v[i-1]>1)return true;}return false;}
+function extraitsTag(c){return hasGaps(c)?' <span class="extraits" title="Passage cité en extraits : les versets omis sont signalés par ⋯">extraits</span>':'';}
+function persistLesson(){try{if(!L||!L.lesson||L.mode!=='chapter')return;sessionStorage.setItem('credo_lesson',JSON.stringify({id:L.lesson.id,i:L.i,ok:L.ok,nok:L.nok,lost:L.lost,answered:L.answered,qs:L.queue.map(x=>x.ex.q)}));}catch(e){}}
+function clearLesson(){try{sessionStorage.removeItem('credo_lesson')}catch(e){}}
+function resumeLesson(){try{const r=JSON.parse(sessionStorage.getItem('credo_lesson')||'null'); if(!r||!r.qs||!r.qs.length)return false; const n=parseInt(String(r.id).replace(/^ch/,''),10); const c=byN(n); if(!c||!c.ready)return false; if(!(r.i>=0&&r.i<r.qs.length))return false; const items=r.qs.map(q=>{const e=c.exercises.find(x=>x.q===q);return e?{ex:e,retry:0}:null}); if(items.some(x=>!x))return false; const obj={id:'ch'+n,title:c.title,exercises:c.exercises,course:{id:'chapters',title:'Chapitre '+n}}; obj.exercises.forEach((e,i)=>{if(!e.uid)e.uid='ch'+n+'#'+i;UIDX[e.uid]={lesson:obj,ex:e};}); L={lesson:obj,mode:'chapter',queue:items,i:r.i,ok:r.ok||0,nok:r.nok||0,xp:0,lost:r.lost||0,st:{},locked:false,total:items.length,answered:r.answered||0}; return true;}catch(e){return false;}}
+function legalSheet(k){
+  var t = k==='priv' ? 'Confidentialité' : (k==='legal' ? 'Mentions légales' : 'À propos de Credo');
+  var b = k==='priv' ? [
+   '<p style="font-size:15px;line-height:1.55;margin:0 0 12px">Credo fonctionne entièrement sur votre appareil. Aucune donnée n\'est envoyée à un serveur de notre part : votre prénom, vos comptes locaux, votre progression, vos séries et vos statistiques sont enregistrés dans la mémoire locale du navigateur (localStorage).</p>',
+   '<p style="font-size:15px;line-height:1.55;margin:0 0 12px">Ni cookie de suivi, ni mesure d\'audience, ni publicité, ni profilage. L\'adresse demandée à la création d\'un compte local sert seulement à distinguer les comptes sur cet appareil, et le mot de passe y est conservé sous forme d\'empreinte chiffrée, jamais en clair.</p>',
+   '<p style="font-size:15px;line-height:1.55;margin:0 0 12px">Le texte biblique provient de la traduction Louis Segond 1910, dans le domaine public. Les polices de caractères sont chargées depuis Google Fonts : ce chargement transmet votre adresse IP à Google, sans autre information.</p>',
+   '<p style="font-size:15px;line-height:1.55;margin:0 0 12px">Vous gardez la main : « Effacer définitivement » dans votre compte supprime la progression enregistrée sur cet appareil, et vider les données du site dans le navigateur produit le même effet.</p>'
+  ] : k==='legal' ? [
+   '<p style="font-size:15px;line-height:1.55;margin:0 0 12px">Éditeur : Credo est une application personnelle éditée à titre non commercial. Contact : dépôt du projet bylk06099-netizen/credo.</p>',
+   '<p style="font-size:15px;line-height:1.55;margin:0 0 12px">Hébergeur : GitHub Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>',
+   '<p style="font-size:15px;line-height:1.55;margin:0 0 12px">Contenu : citations bibliques issues de la traduction Louis Segond 1910, domaine public ; explications, exercices et prières rédigés pour cette application.</p>',
+   '<p style="font-size:15px;line-height:1.55;margin:0 0 12px">Cette application est un outil d\'apprentissage : elle ne remplace ni la lecture de la Bible, ni l\'enseignement d\'une Église, ni un accompagnement pastoral.</p>'
+  ] : [
+   '<p style="font-size:15px;line-height:1.55;margin:0 0 12px">Credo propose 60 chapitres pour découvrir la foi chrétienne : un texte biblique, son explication, des questions, des exercices, un verset à retenir et une prière.</p>',
+   '<p style="font-size:15px;line-height:1.55;margin:0 0 12px">Les textes bibliques sont donnés en extraits : les versets omis sont signalés par ⋯ dans le texte.</p>'
+  ].join('');
+  openSheet('<div><div class="eyebrow">Credo</div><h2 style="font-size:22px;margin:6px 0 14px">'+t+'</h2>'+b+'<div style="height:6px"></div><button class="btn ghost" onclick="closeSheet()">Fermer</button></div>');
+}
+function dot(n){return '<i class="lvd" style="background:'+(LV[n]||'#B8901F')+'"></i>';}
 S.chapterDone=S.chapterDone||{}; S.answers=S.answers||{};
 const chapDone=()=>Object.keys(S.chapterDone).length;
 const modDone=m=>m.chapters.filter(c=>S.chapterDone[c.n]).length;
@@ -3551,7 +3595,7 @@ let expTab='ess';
 function viewNav(){
   const act=["home","module","chapter","retenir","old"].includes(route.name)?"home":route.name;
   const t=[["home","Parcours",ICON.path],["review","Réviser",ICON.review],["prayers","Prières",ICON.book],["me","Moi",ICON.me]];
-  return "<nav>"+t.map(([k,l,i])=>`<button class="${act===k?"on":""}" data-go="${k}">${i}<span>${l}</span></button>`).join("")+"</nav>";
+  return "<nav aria-label=\"Navigation principale\">"+t.map(([k,l,i])=>`<button class="${act===k?"on":""}" data-go="${k}" aria-label="${l}"${act===k?' aria-current="page"':''}>${i}<span>${l}</span></button>`).join("")+"</nav>";
 }
 
 /* ---------- accueil ---------- */
@@ -3658,7 +3702,7 @@ function viewModule(mid){
   if(!m) return viewHome();
   const nx=nextChapter();
   return `<div class="screen">
-    <div class="top"><button class="back" onclick="go('home')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="top"><button class="back" aria-label="Retour" onclick="go('home')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="pill">${modDone(m)}/${m.chapters.length}</div></div>
     <div class="path-head" style="--halo:${LV[lv.n]||'#B8901F'}">
       <div class="eyebrow">${dot(lv.n)}Niveau ${lv.n} · ${esc(lv.name)}</div>
@@ -3697,18 +3741,19 @@ function openChapter(n){
 function viewChapter(){
   const n=route.param; const c=byN(n); if(!c) return viewHome();
   const fs=S.fs||17;
-  const V=([v,t])=>`<p style="margin:0 0 11px"><span class="v">${v}</span>${esc(t)}</p>`;
+  let lastN=null;
+  const V=([v,t])=>{const num=parseInt(v,10);let out='';if(lastN!==null&&!isNaN(num)&&num-lastN>1)out+='<div class="vgap" aria-hidden="true">⋯</div>';if(!isNaN(num))lastN=num;return out+`<p style="margin:0 0 11px"><span class="v">${v}</span>${esc(t)}</p>`;};
   return `<div class="rprog" id="rprog"></div>
 <div class="screen">
     <div class="top">
-      <button class="back" onclick="go('module','${c.module.id}')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="back" aria-label="Retour" onclick="go('module','${c.module.id}')" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="pill">Chapitre ${c.n} · ${esc(c.module.name)}</div>
     </div>
     <div class="wrap padcta" style="padding-top:6px">
       <div class="chead" style="--halo:${LV[c.level.n]||'#B8901F'}">
       <div class="eyebrow">${dot(c.level.n)}Niveau ${c.level.n} · ${esc(c.level.name)}</div>
       <h1 class="thalo" style="--halo:${LV[c.level.n]||'#B8901F'};font-size:32px;margin:8px 0 4px">${esc(c.title)}</h1>
-      <div class="dim" style="font-size:13px;letter-spacing:.03em">${esc(c.ref)}</div>
+      <div class="dim" style="font-size:13px;letter-spacing:.03em">${esc(c.ref)}${extraitsTag(c)}</div>
       <div class="est" style="margin-top:5px">≈ ${estMin(c)} min de lecture · ${c.exercises.length} questions</div>
       </div>
       <p class="muted" style="font-size:15px;line-height:1.55;margin:16px 0 18px">${esc(c.open)}</p>
@@ -3722,7 +3767,7 @@ function viewChapter(){
           </div>
         </div>
         <div class="verse" style="font-size:${fs}px">
-          ${c.text.map(V).join('')}${c.pause?`<div class="pause">${esc(c.pause)}</div>`:''}${(c.text2||[]).map(V).join('')}
+          ${c.text.map(V).join('')}${c.pause?`<div class="pause">${esc(c.pause)}</div>`:''}${(c.text2||[]).map(V).join('')}${hasGaps(c)?`<p class="dim" style="font-size:11.5px;margin:6px 0 4px">Passage cité en extraits : les versets omis sont signalés par ⋯.</p>`:''}
         </div>
         <div class="dim" style="font-size:11.5px;border-top:1px solid var(--line-2);padding-top:10px;margin-top:4px">Traduction Louis Segond 1910.</div>
       </div>
@@ -3766,7 +3811,7 @@ function startChapter(n){
   const c=byN(n); if(!c||!c.ready){ toast('Chapitre bientôt disponible'); return; }
   const obj={id:'ch'+n,title:c.title,exercises:c.exercises,course:{id:'chapters',title:'Chapitre '+n}};
   obj.exercises.forEach((e,i)=>{ if(!e.uid) e.uid='ch'+n+'#'+i; UIDX[e.uid]={lesson:obj,ex:e}; });
-  startLesson(obj,'chapter');
+  startLesson(obj,'chapter'); persistLesson();
   L.queue=c.exercises.map(e=>({ex:e,retry:0}));
   L.total=L.queue.length; L.i=0;
   render();
@@ -3829,7 +3874,7 @@ function finishChapter(n){
 /* ---------- anciennes leçons ---------- */
 function viewOld(){
   return `<div class="screen wrap">
-    <button class="back" onclick="go('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="back" aria-label="Retour" onclick="go('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="eyebrow">Bibliothèque</div>
     <h1 style="font-size:31px;margin:8px 0 6px">Leçons thématiques</h1>
     <p class="muted" style="font-size:14px;margin:0 0 16px">L'ancien parcours, à revoir librement, sans ordre imposé.</p>
@@ -3883,7 +3928,7 @@ function finish(){
   if(S.lastDay!==t){ const y=new Date(); y.setDate(y.getDate()-1); S.streak=(S.lastDay===dayKey(y))?S.streak+1:1; S.lastDay=t; }
   S.best=Math.max(S.best||0,S.streak);
   S.days[t]=(S.days[t]||0)+gain;
-  if(L.mode==='chapter'){ save(); route={name:'retenir',param:+String(L.lesson.id).replace('ch','')}; render(); return; }
+  if(L.mode==='chapter'){ clearLesson(); save(); route={name:'retenir',param:+String(L.lesson.id).replace('ch','')}; render(); return; }
   const id=L.lesson.id, prev=S.done[id];
   S.done[id]={best:Math.max(acc,prev?prev.best:0),date:dayKey(),xp:gain};
   save(); route={name:'result'}; render();
@@ -3898,7 +3943,7 @@ function revoirTexte(){
     const back=document.createElement('div');
     back.className='rsheet-back';
     back.addEventListener('click',ev=>{ if(ev.target===back) back.remove(); });
-    back.innerHTML='<div class="rsheet"><div class="between"><div class="eyebrow">'+esc(ch.ref)+'</div><button class="x" onclick="this.closest(\'.rsheet-back\').remove()">✕</button></div><h3 style="font-family:var(--serif);font-size:20px;margin:8px 0 14px">'+esc(ch.title)+'</h3>'+ch.text.map(([v,t])=>'<p style="margin:0 0 10px"><span class="v">'+v+'</span>'+esc(t)+'</p>').join('')+'</div>';
+    back.innerHTML='<div class="rsheet"><div class="between"><div class="eyebrow">'+esc(ch.ref)+extraitsTag(ch)+'</div><button class="x" aria-label="Fermer" onclick="this.closest(\'.rsheet-back\').remove()">✕</button></div><h3 style="font-family:var(--serif);font-size:20px;margin:8px 0 14px">'+esc(ch.title)+'</h3>'+ch.text.map(([v,t])=>'<p style="margin:0 0 10px"><span class="v">'+v+'</span>'+esc(t)+'</p>').join('')+(ch.pause?'<div class="pause">'+esc(ch.pause)+'</div>':'')+(ch.text2||[]).map(([v,t])=>'<p style="margin:0 0 10px"><span class="v">'+v+'</span>'+esc(t)+'</p>').join('')+(hasGaps(ch)?'<p class="dim" style="font-size:11.5px">Passage cité en extraits : les versets omis sont signalés par ⋯.</p>':'')+'</div>';
     document.body.appendChild(back);
   }catch(e){}
 }
@@ -3966,9 +4011,30 @@ window.__credoErrors=1;
   window.addEventListener('error',function(e){ fatal((e.message||'erreur')+(e.lineno?' ligne '+e.lineno:'')); });
   document.addEventListener('click',function(e){var n=e.target;while(n&&n!==document){if(n.getAttribute&&n.getAttribute('data-go')){go(n.getAttribute('data-go'));return;}n=n.parentNode;}},true);
   window.addEventListener('unhandledrejection',function(e){ fatal((e.reason&&e.reason.message)||e.reason||'promesse'); });
-  try{ if(typeof render==='function'){ render(); var a=document.getElementById('app'); if(a && !a.querySelector('.screen')){ fatal('écran vide : '+(typeof route!=='undefined'&&route.name)); } } }catch(e){ fatal(e.message); }
+  try{ try{ if(typeof resumeLesson==='function'&&resumeLesson()) go('lesson'); }catch(e){} if(typeof render==='function'){ render(); var a=document.getElementById('app'); if(a && !a.querySelector('.screen')){ fatal('écran vide : '+(typeof route!=='undefined'&&route.name)); } } }catch(e){ fatal(e.message); }
 })();
 </script>
 
+<script>
+/* ---------- PWA : service worker et état hors connexion ---------- */
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',function(){ try{ navigator.serviceWorker.register('sw.js'); }catch(e){} });
+}
+(function(){
+  function mount(){
+    try{
+      if(document.getElementById('offbar')) return;
+      var off=document.createElement('div');
+      off.id='offbar'; off.className='dim center';
+      off.style.cssText='position:fixed;left:0;right:0;top:0;z-index:60;background:var(--terra);color:#fff;font-size:12px;padding:6px 10px;display:none';
+      off.textContent='Hors connexion : le contenu déjà chargé reste disponible.';
+      document.body.appendChild(off);
+      function upd(){ off.style.display=navigator.onLine?'none':'block'; }
+      window.addEventListener('online',upd); window.addEventListener('offline',upd); upd();
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
 </body>
 </html>
